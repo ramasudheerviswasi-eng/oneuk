@@ -262,3 +262,37 @@ export async function createAndAttachCustomProduct(
 
   return addInventoryItem(masterProduct.id, price);
 }
+
+/**
+ * Update fulfillment status for a store order (pending -> accepted -> ready -> completed / rejected)
+ */
+export async function updateStoreOrderStatus(
+  orderId: string,
+  newStatus: "pending" | "accepted" | "ready" | "completed" | "rejected",
+  rejectionReason?: string
+): Promise<ActionResult> {
+  const store = await getCurrentStore();
+  if (!store) return { success: false, message: "Unauthorized store session." };
+
+  const supabase = await createClient();
+  const updateData: any = {
+    status: newStatus,
+    updated_at: new Date().toISOString(),
+  };
+
+  if (rejectionReason) {
+    updateData.rejection_reason = rejectionReason;
+  }
+
+  const { error } = await supabase
+    .from("store_orders")
+    .update(updateData)
+    .eq("id", orderId)
+    .eq("store_id", store.id);
+
+  if (error) return { success: false, message: error.message };
+
+  revalidatePath("/store/orders");
+  revalidatePath(`/order`);
+  return { success: true };
+}
