@@ -1,0 +1,264 @@
+"use server";
+
+import { createClient } from "@/lib/supabase/server";
+import { geocodeUkPostcode } from "@/lib/geo";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+
+export interface ActionResult<T = unknown> {
+  success: boolean;
+  message?: string;
+  data?: T;
+}
+
+/**
+ * Register a new store owner and their physical store location.
+ */
+export async function registerStoreOwner(formData: FormData): Promise<ActionResult> {
+  const email = (formData.get("email") as string)?.trim();
+  const password = (formData.get("password") as string)?.trim();
+  const fullName = (formData.get("fullName") as string)?.trim();
+  const storeName = (formData.get("storeName") as string)?.trim();
+  const addressLine1 = (formData.get("addressLine1") as string)?.trim();
+  const city = (formData.get("city") as string)?.trim();
+  const postcode = (formData.get("postcode") as string)?.trim();
+  const phone = (formData.get("phone") as string)?.trim();
+
+  if (!email || !password || !storeName || !postcode || !phone) {
+    return { success: false, message: "Please fill in all required fields." };
+  }
+
+  // 1. Geocode the UK Postcode
+  const geo = await geocodeUkPostcode(postcode);
+  if (!geo) {
+    return {
+      success: false,
+      message: "Invalid UK postcode. Please check the postcode and try again.",
+    };
+  }
+
+  const supabase = await createClient();
+
+  // 2. Sign up the user with metadata
+  const { data: authData, error: authError } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        full_name: fullName,
+        role: "store_owner",
+      },
+    },
+  });
+
+  if (authError || !authData.user) {
+    return { success: false, message: authError?.message || "Registration failed." };
+  }
+
+  // 3. Create the Store Record
+  const { error: storeError } = await supabase.from("stores").insert({
+    owner_id: authData.user.id,
+    name: storeName,
+    address_line1: addressLine1 || geo.city,
+    city: city || geo.city,
+    postcode: geo.postcode,
+    lat: geo.lat,
+    lng: geo.lng,
+    phone,
+    status: "approved", // Default approved for MVP pilot
+  });
+
+  if (storeError) {
+    return { success: false, message: `Store setup error: ${storeError.message}` };
+  }
+
+  revalidatePath("/store");
+  return { success: true };
+}
+
+/**
+ * Log in store owner
+ */
+export async function loginStoreOwner(formData: FormData): Promise<ActionResult> {
+  const email = (formData.get("email") as string)?.trim();
+  const password = (formData.get("password") as string)?.trim();
+
+  if (!email || !password) {
+    return { success: false, message: "Please enter your email and password." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+
+  if (error) {
+    return { success: false, message: error.message };
+  }
+
+  revalidatePath("/store");
+  return { success: true };
+}
+
+/**
+ * Log out
+ */
+export async function logoutStoreOwner() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/store/login");
+}
+
+/**
+ * Get active logged-in store for the current session
+ */
+export async function getCurrentStore() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) return null;
+
+  const { data: store } = await supabase
+    .from("stores")
+    .select("*")
+    .eq("owner_id", user.id)
+    .single();
+
+  return store;
+}
+
+/**
+ * Add or update an inventory item
+ */
+export async function addInventoryItem(masterProductId: string, price: number): Promise<ActionResult> {
+  const store = await getCurrentStore();
+  if (!store) return { success: false, message: "Unauthorized store session." };
+
+  if (price < 0) return { success: false, message: "Price cannot be negative." };
+
+  const supabase = await createClient();
+  const { error } = await supabase.from("store_inventory").upsert(
+    {
+      store_id: store.id,
+      master_product_id: masterProductId,
+      price,
+      is_available: true,
+    },
+    { onConflict: "store_id, master_product_id" }
+  );
+
+  if (error) return { success: false, message: error.message };
+
+  revalidatePath("/store/inventory");
+  return { success: true };
+}
+
+/**
+ * Toggle product availability (In Stock / Out of Stock)
+ */
+export async function toggleInventoryStock(inventoryId: string, isAvailable: boolean): Promise<ActionResult> {
+  const store = await getCurrentStore();
+  if (!store) return { success: false, message: "Unauthorized store session." };
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("store_inventory")
+    .update({ is_available: isAvailable })
+    .eq("id", inventoryId)
+    .eq("store_id", store.id);
+
+  if (error) return { success: false, message: error.message };
+
+  revalidatePath("/store/inventory");
+  return { success: true };
+}
+
+/**
+ * Update product price
+ */
+export async function updateInventoryPrice(inventoryId: string, newPrice: number): Promise<ActionResult> {
+  const store = await getCurrentStore();
+  if (!store) return { success: false, message: "Unauthorized store session." };
+
+  if (newPrice < 0) return { success: false, message: "Price cannot be negative." };
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("store_inventory")
+    .update({ price: newPrice })
+    .eq("id", inventoryId)
+    .eq("store_id", store.id);
+
+  if (error) return { success: false, message: error.message };
+
+  revalidatePath("/store/inventory");
+  return { success: true };
+}
+
+/**
+ * Remove product from store shelf
+ */
+export async function deleteInventoryItem(inventoryId: string): Promise<ActionResult> {
+  const store = await getCurrentStore();
+  if (!store) return { success: false, message: "Unauthorized store session." };
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("store_inventory")
+    .delete()
+    .eq("id", inventoryId)
+    .eq("store_id", store.id);
+
+  if (error) return { success: false, message: error.message };
+
+  revalidatePath("/store/inventory");
+  return { success: true };
+}
+
+/**
+ * Create a new custom Master Product if not present in default catalog, then immediately link to inventory
+ */
+export async function createAndAttachCustomProduct(
+  name: string,
+  brand: string,
+  category: string,
+  packSize: string,
+  price: number
+): Promise<ActionResult> {
+  const store = await getCurrentStore();
+  if (!store) return { success: false, message: "Unauthorized store session." };
+
+  const supabase = await createClient();
+
+  // Insert master product (or return existing)
+  const { data: masterProduct, error: masterError } = await supabase
+    .from("master_products")
+    .insert({
+      name: name.trim(),
+      brand: brand.trim() || "Standard",
+      category: category.trim() || "General",
+      pack_size: packSize.trim() || "Standard",
+      category_icon: "package",
+    })
+    .select()
+    .single();
+
+  if (masterError) {
+    // If conflict, find the existing one
+    const { data: existing } = await supabase
+      .from("master_products")
+      .select("id")
+      .eq("name", name.trim())
+      .eq("brand", brand.trim() || "Standard")
+      .eq("pack_size", packSize.trim() || "Standard")
+      .single();
+
+    if (!existing) return { success: false, message: masterError.message };
+    return addInventoryItem(existing.id, price);
+  }
+
+  return addInventoryItem(masterProduct.id, price);
+}
