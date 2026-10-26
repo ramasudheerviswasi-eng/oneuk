@@ -6,24 +6,27 @@ import { useLocation } from "@/context/LocationContext";
 import { useCart } from "@/context/CartContext";
 import { LocationModal } from "./LocationModal";
 import { CartDrawer } from "./CartDrawer";
+import { AboutModal } from "./AboutModal";
 import { OneUKLogo } from "@/components/brand/OneUKLogo";
 import {
   ShoppingBag,
   MapPin,
   ChevronDown,
   Store,
+  HelpCircle,
 } from "lucide-react";
 
 export function CustomerHeader() {
   const { location, radiusMiles } = useLocation();
   const { totalItemCount, grandTotal, setIsCartOpen } = useCart();
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
+  const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
 
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
         <div className="max-w-5xl mx-auto px-3 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Logo: Mobile renders compact sm logo without tagline; Desktop renders md logo with tagline */}
+          {/* Logo: Mobile renders compact sm logo; Desktop renders md logo */}
           <Link href="/" className="flex items-center flex-shrink-0 active:scale-98 transition-transform">
             <div className="sm:hidden">
               <OneUKLogo size="sm" showTagline={false} />
@@ -52,24 +55,34 @@ export function CustomerHeader() {
             <ChevronDown className="w-3 h-3 text-slate-400 flex-shrink-0 ml-0.5" />
           </button>
 
-          {/* Right: Cart Button & Store Login */}
-          <div className="flex items-center gap-2 flex-shrink-0">
+          {/* Right Actions: How it works + For Stores + Basket */}
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+            {/* How it works info modal trigger */}
+            <button
+              onClick={() => setIsAboutModalOpen(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#0F2747] hover:bg-[#F2F4F7] transition-colors cursor-pointer"
+              title="How OneUK works"
+            >
+              <HelpCircle className="w-4 h-4 text-slate-400" />
+              <span className="hidden md:inline">How it works</span>
+            </button>
+
             <Link
               href="/store"
-              className="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-[#0F2747] hover:bg-[#F2F4F7] transition-colors"
+              className="hidden lg:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#0F2747] hover:bg-[#F2F4F7] transition-colors"
             >
-              <Store className="w-3.5 h-3.5 text-slate-500" />
+              <Store className="w-3.5 h-3.5 text-slate-400" />
               <span>For Stores</span>
             </Link>
 
             {/* Tactile Basket Button */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-black text-xs shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer"
+              className="relative flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-bold text-xs shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer"
               aria-label="View Shopping Basket"
             >
               <ShoppingBag className="w-4 h-4" />
-              <span className="hidden sm:inline font-bold">
+              <span className="hidden sm:inline">
                 {totalItemCount > 0 ? `£${grandTotal.toFixed(2)}` : "Basket"}
               </span>
 
@@ -83,10 +96,14 @@ export function CustomerHeader() {
         </div>
       </header>
 
-      {/* Location Modal & Cart Drawer */}
+      {/* Location Modal, Cart Drawer & About Modal */}
       <LocationModal
         isOpen={isLocationModalOpen}
         onClose={() => setIsLocationModalOpen(false)}
+      />
+      <AboutModal
+        isOpen={isAboutModalOpen}
+        onClose={() => setIsAboutModalOpen(false)}
       />
       <CartDrawer />
     </>

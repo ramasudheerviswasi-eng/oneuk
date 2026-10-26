@@ -10,7 +10,6 @@ import {
   Store,
   Plus,
   Minus,
-  Sparkles,
   TrendingDown,
   Tag,
   Loader2,
@@ -21,7 +20,6 @@ import {
   Package,
   ShoppingBag,
   ArrowRight,
-  ShieldCheck,
 } from "lucide-react";
 
 interface NearbyProductRow {
@@ -54,15 +52,15 @@ interface GroupedComparisonProduct {
 
 export function ProductComparisonFeed() {
   const { location, radiusMiles } = useLocation();
-  const { items, totalItemCount, grandTotal, setIsCartOpen, addItem, updateQuantity, getItemQuantity } = useCart();
+  const { totalItemCount, grandTotal, setIsCartOpen, addItem, updateQuantity, getItemQuantity } = useCart();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [loading, setLoading] = useState(true);
   const [rawProducts, setRawProducts] = useState<NearbyProductRow[]>([]);
 
-  // PhonePe-style Visual Category Action Tiles (matching C2 Brand Board taxonomy)
-  const categoryTiles = [
+  // Category filter chips
+  const categoryChips = [
     { label: "All Items", icon: ShoppingBag, categoryMatch: "All" },
     { label: "Dairy & Eggs", icon: Milk, categoryMatch: "Dairy & Eggs" },
     { label: "Bakery", icon: Wheat, categoryMatch: "Bakery" },
@@ -70,7 +68,7 @@ export function ProductComparisonFeed() {
     { label: "Pantry", icon: Package, categoryMatch: "Pantry" },
   ];
 
-  // Fetch nearby products whenever location, radius, or search changes
+  // Fetch nearby products
   useEffect(() => {
     if (!location) return;
 
@@ -111,12 +109,11 @@ export function ProductComparisonFeed() {
     };
   }, [location, radiusMiles, searchTerm]);
 
-  // Group multiple store inventory rows by canonical Master Product
+  // Group by canonical master product
   const groupedProducts: GroupedComparisonProduct[] = useMemo(() => {
     const map = new Map<string, GroupedComparisonProduct>();
 
     rawProducts.forEach((row) => {
-      // Category filter matching
       if (selectedCategory !== "All") {
         const isProduceMatch =
           (selectedCategory === "Fruits & Veg" && row.category === "Fresh Produce") ||
@@ -147,7 +144,7 @@ export function ProductComparisonFeed() {
       if (p > item.maxPrice) item.maxPrice = p;
     });
 
-    // Ensure store listings for each product are strictly sorted lowest-price first
+    // Sort listings lowest-price first
     map.forEach((item) => {
       item.listings.sort((a, b) => Number(a.price) - Number(b.price));
     });
@@ -156,94 +153,90 @@ export function ProductComparisonFeed() {
   }, [rawProducts, selectedCategory]);
 
   return (
-    <div className="space-y-4 sm:space-y-5 pb-20 sm:pb-6">
-      {/* Search Input Bar (Apple/Deliveroo Style) */}
+    <div className="space-y-4 pb-20 sm:pb-6">
+      {/* Google-Grade Clean Search Bar */}
       <div className="relative">
-        <Search className="w-4 h-4 sm:w-5 sm:h-5 absolute left-3.5 top-3 sm:top-3.5 text-slate-400" />
+        <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" />
         <input
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Search groceries (e.g. Milk, Bread, Lurpak, Eggs)..."
-          className="w-full bg-white rounded-2xl border border-slate-200/90 pl-10 pr-10 py-2.5 sm:py-3.5 text-xs sm:text-sm text-[#0F2747] placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:ring-2 focus:ring-[#0B8E3B]/15 shadow-2xs transition-all"
+          placeholder="Search milk, bread, eggs, apples, Lurpak..."
+          className="w-full bg-white rounded-2xl border border-slate-200/90 pl-10 pr-10 py-3 text-xs sm:text-sm text-[#0F2747] placeholder:text-slate-400 shadow-2xs hover:border-slate-300 focus:outline-none focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 transition-all"
         />
         {searchTerm && (
           <button
             onClick={() => setSearchTerm("")}
-            className="absolute right-3.5 top-3 sm:top-3.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+            className="absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         )}
       </div>
 
-      {/* PhonePe-Style Visual Category Action Tiles */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none pt-0.5">
-        {categoryTiles.map((tile) => {
-          const Icon = tile.icon;
+      {/* Segmented Category Filter Chips */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+        {categoryChips.map((chip) => {
+          const Icon = chip.icon;
           const isActive =
-            selectedCategory === tile.categoryMatch ||
-            (tile.categoryMatch === "Fresh Produce" && selectedCategory === "Fruits & Veg");
+            selectedCategory === chip.categoryMatch ||
+            (chip.categoryMatch === "Fresh Produce" && selectedCategory === "Fruits & Veg");
 
           return (
             <button
-              key={tile.label}
+              key={chip.label}
               onClick={() =>
                 setSelectedCategory(
-                  tile.categoryMatch === "Fresh Produce" ? "Fruits & Veg" : tile.categoryMatch
+                  chip.categoryMatch === "Fresh Produce" ? "Fruits & Veg" : chip.categoryMatch
                 )
               }
-              className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all active:scale-95 cursor-pointer shadow-2xs border ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all active:scale-95 cursor-pointer shadow-2xs border ${
                 isActive
-                  ? "bg-[#0B8E3B] text-white border-[#0B8E3B] shadow-xs"
-                  : "bg-white text-[#0F2747] border-slate-200/80 hover:border-[#0B8E3B]/40 hover:bg-slate-50"
+                  ? "bg-[#0F2747] text-white border-[#0F2747] shadow-xs"
+                  : "bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50 hover:border-slate-300"
               }`}
             >
-              <div
-                className={`w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                  isActive ? "bg-white/20 text-white" : "bg-[#F2F4F7] text-[#0B8E3B]"
+              <Icon
+                className={`w-3.5 h-3.5 ${
+                  isActive ? "text-[#A7D949]" : "text-slate-400"
                 }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-              </div>
-              <span>{tile.label}</span>
+              />
+              <span>{chip.label}</span>
             </button>
           );
         })}
       </div>
 
       {/* Feed Status Summary */}
-      <div className="flex items-center justify-between text-xs text-slate-500 px-1 pt-1">
+      <div className="flex items-center justify-between text-xs text-slate-400 px-1 pt-0.5">
         <span>
-          Showing <strong className="text-[#0F2747]">{groupedProducts.length}</strong> items nearby
+          <strong className="text-[#0F2747] font-bold">{groupedProducts.length}</strong> items available nearby
         </span>
-        <span className="text-[11px] font-bold text-[#0B8E3B] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/70 flex items-center gap-1">
-          <TrendingDown className="w-3 h-3" />
-          Lowest price first
+        <span className="text-[11px] font-semibold text-[#0B8E3B] flex items-center gap-1">
+          <TrendingDown className="w-3.5 h-3.5" />
+          Sorted by lowest price
         </span>
       </div>
 
       {/* Feed Items (Big-Tech Comparison Cards) */}
       {loading ? (
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-12 text-center space-y-3">
-          <Loader2 className="w-7 h-7 animate-spin text-[#0B8E3B] mx-auto" />
-          <p className="text-xs sm:text-sm font-semibold text-slate-600">
-            Scanning nearby stores within {radiusMiles} miles...
+        <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center space-y-3">
+          <Loader2 className="w-6 h-6 animate-spin text-[#0B8E3B] mx-auto" />
+          <p className="text-xs font-semibold text-slate-500">
+            Checking nearby store shelves...
           </p>
         </div>
       ) : groupedProducts.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-3">
-          <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+        <div className="bg-white rounded-2xl border border-dashed border-slate-200 p-8 text-center space-y-2">
+          <div className="w-10 h-10 rounded-full bg-slate-50 text-slate-400 flex items-center justify-center mx-auto">
             <Tag className="w-5 h-5" />
           </div>
-          <div>
-            <h3 className="text-sm font-bold text-[#0F2747]">
-              No products found in this radius
-            </h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
-              Try widening your radius ({radiusMiles} mi) or searching for another grocery staple.
-            </p>
-          </div>
+          <h3 className="text-xs font-bold text-[#0F2747]">
+            No matching items found in this radius
+          </h3>
+          <p className="text-[11px] text-slate-400 max-w-xs mx-auto">
+            Try adjusting your search or expanding your location radius above.
+          </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
@@ -254,24 +247,19 @@ export function ProductComparisonFeed() {
             return (
               <div
                 key={group.masterProductId}
-                className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-xs transition-shadow overflow-hidden flex flex-col"
+                className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all overflow-hidden flex flex-col"
               >
                 {/* Product Header (Single-Axis Alignment) */}
-                <div className="p-3.5 sm:p-4 bg-gradient-to-b from-[#F2F4F7]/40 to-white border-b border-slate-100 flex items-start gap-3">
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#F2F4F7] text-[#0B8E3B] flex items-center justify-center flex-shrink-0 shadow-2xs border border-slate-200/80">
-                    {getCategoryIcon(group.categoryIcon, "w-5 h-5 sm:w-6 sm:h-6")}
+                <div className="p-3.5 sm:p-4 border-b border-slate-100 flex items-start gap-3">
+                  <div className="w-11 h-11 rounded-xl bg-slate-50 text-[#0B8E3B] flex items-center justify-center flex-shrink-0 border border-slate-100">
+                    {getCategoryIcon(group.categoryIcon, "w-5 h-5")}
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[10px] font-black text-[#0B8E3B] uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded-md">
-                        {group.brand}
-                      </span>
-                      <span className="text-slate-300">•</span>
-                      <span className="text-[11px] text-slate-500 font-semibold">{group.category}</span>
-                    </div>
-
-                    <h3 className="text-sm sm:text-base font-extrabold text-[#0F2747] leading-snug mt-1">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      {group.brand} • {group.category}
+                    </p>
+                    <h3 className="text-sm sm:text-base font-extrabold text-[#0F2747] leading-snug mt-0.5">
                       {group.name}
                     </h3>
                     <p className="text-xs text-slate-500 font-medium">{group.packSize}</p>
@@ -279,11 +267,11 @@ export function ProductComparisonFeed() {
 
                   {/* Savings Tag */}
                   {hasMultipleStores && maxSavings > 0 && (
-                    <div className="flex-shrink-0 bg-emerald-50 border border-emerald-200/80 px-2 sm:px-2.5 py-1 rounded-xl text-right shadow-2xs">
+                    <div className="flex-shrink-0 bg-emerald-50 border border-emerald-100 rounded-lg px-2 py-0.5 text-right">
                       <span className="text-[9px] uppercase font-bold text-[#0B8E3B] block leading-none">
                         Save up to
                       </span>
-                      <span className="text-xs sm:text-sm font-black text-emerald-800">
+                      <span className="text-xs font-black text-emerald-800">
                         £{maxSavings.toFixed(2)}
                       </span>
                     </div>
@@ -301,14 +289,14 @@ export function ProductComparisonFeed() {
                         key={listing.inventory_id}
                         className={`p-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors ${
                           isCheapest
-                            ? "bg-emerald-50/60 border-l-2 border-[#0B8E3B]"
-                            : "hover:bg-slate-50"
+                            ? "bg-emerald-50/30 border-l-2 border-[#0B8E3B]"
+                            : "hover:bg-slate-50/80"
                         }`}
                       >
                         {/* Store Info */}
                         <div className="min-w-0 flex items-center gap-2">
                           <Store
-                            className={`w-4 h-4 flex-shrink-0 ${
+                            className={`w-3.5 h-3.5 flex-shrink-0 ${
                               isCheapest ? "text-[#0B8E3B]" : "text-slate-400"
                             }`}
                           />
@@ -318,24 +306,20 @@ export function ProductComparisonFeed() {
                                 {listing.store_name}
                               </span>
                               {isCheapest && (
-                                <span className="inline-flex items-center px-1.5 py-0.2 rounded-md text-[9px] font-black uppercase bg-[#0B8E3B] text-white tracking-wider">
+                                <span className="inline-flex items-center px-1.5 py-0.2 rounded-md text-[9px] font-black uppercase bg-emerald-100 text-[#0B8E3B] tracking-wider">
                                   Best Price
                                 </span>
                               )}
                             </div>
-                            <span className="text-[10px] text-slate-500 truncate block">
+                            <span className="text-[10px] text-slate-400 truncate block">
                               {listing.distance_miles.toFixed(1)} mi away
                             </span>
                           </div>
                         </div>
 
                         {/* Price & Add to Basket Button */}
-                        <div className="flex items-center gap-2 flex-shrink-0">
-                          <span
-                            className={`text-sm font-black ${
-                              isCheapest ? "text-[#0B8E3B]" : "text-[#0F2747]"
-                            }`}
-                          >
+                        <div className="flex items-center gap-2.5 flex-shrink-0">
+                          <span className="text-sm font-black text-[#0F2747]">
                             £{Number(listing.price).toFixed(2)}
                           </span>
 
@@ -382,8 +366,8 @@ export function ProductComparisonFeed() {
                               }
                               className={`px-3 py-1.5 rounded-xl font-bold text-xs transition-all active:scale-95 flex items-center gap-1 shadow-2xs cursor-pointer ${
                                 isCheapest
-                                  ? "bg-[#0B8E3B] hover:bg-[#087531] text-white shadow-xs"
-                                  : "bg-[#F2F4F7] hover:bg-[#0B8E3B] hover:text-white text-[#0F2747]"
+                                  ? "bg-[#0B8E3B] hover:bg-[#087531] text-white"
+                                  : "bg-[#F2F4F7] hover:bg-slate-200 text-[#0F2747]"
                               }`}
                             >
                               <Plus className="w-3.5 h-3.5" />
@@ -422,7 +406,7 @@ export function ProductComparisonFeed() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1 text-xs font-black text-[#A7D949] bg-white/10 px-3 py-1.5 rounded-xl border border-white/10">
+            <div className="flex items-center gap-1 text-xs font-bold text-[#A7D949] bg-white/10 px-3 py-1.5 rounded-xl border border-white/10">
               <span>View Basket</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
