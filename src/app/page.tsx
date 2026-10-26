@@ -2,7 +2,7 @@ import React from "react";
 import { CustomerHeader } from "@/components/customer/CustomerHeader";
 import { ProductComparisonFeed } from "@/components/customer/ProductComparisonFeed";
 import { OneUKLogo } from "@/components/brand/OneUKLogo";
-import { Store, Leaf, Clock, ShieldCheck, ArrowRight, Sparkles } from "lucide-react";
+import { Store, Leaf, Zap, ShieldCheck, Sparkles } from "lucide-react";
 import Link from "next/link";
 
 export default function CustomerHomePage() {
@@ -10,89 +10,59 @@ export default function CustomerHomePage() {
     <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
       <CustomerHeader />
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-6">
-        {/* Brand Hero Banner based on C2 Brand Identity Board */}
-        <div className="bg-gradient-to-r from-[#0F2747] via-[#0D3831] to-[#0B8E3B] rounded-3xl p-5 sm:p-8 text-white shadow-md relative overflow-hidden">
-          {/* Subtle background decorative leaf accent */}
-          <div className="absolute -right-8 -bottom-10 opacity-10 pointer-events-none">
-            <svg viewBox="0 0 200 200" className="w-64 h-64 fill-white">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-5 space-y-4 sm:space-y-6">
+        {/* Sleek, Compact Big-Tech Hero (Budgeted for 375px mobile screen space) */}
+        <div className="bg-gradient-to-r from-[#0F2747] via-[#0B5C30] to-[#0B8E3B] rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white shadow-sm relative overflow-hidden">
+          {/* Subtle background ambient graphic */}
+          <div className="absolute -right-6 -bottom-10 opacity-10 pointer-events-none">
+            <svg viewBox="0 0 200 200" className="w-56 h-56 fill-white">
               <path d="M100 20C40 20 20 80 20 130C20 160 40 180 70 180C130 180 180 120 180 60C180 30 150 20 100 20Z" />
             </svg>
           </div>
 
-          <div className="max-w-xl space-y-2.5 relative z-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/15 text-white backdrop-blur-xs border border-white/10">
-              <Sparkles className="w-3.5 h-3.5 text-[#A7D949]" />
-              <span>Shop ahead. Skip the queue.</span>
+          <div className="relative z-10 space-y-1.5 sm:space-y-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/15 text-white backdrop-blur-xs border border-white/10">
+              <Sparkles className="w-3 h-3 text-[#A7D949]" />
+              <span>Hyperlocal Click & Collect</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-              Local groceries, <br className="hidden sm:inline" />made easier.
+            <h1 className="text-lg sm:text-3xl font-black tracking-tight leading-tight">
+              Compare Grocery Prices Across Nearby Shops.
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-lg">
-              Compare prices across nearby independent shops, get the cheapest basket, and collect in minutes. Pay at the counter.
+            <p className="text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
+              Find who has your essentials cheapest, add items across multiple local stores to one basket, and pay upon collection.
             </p>
-          </div>
 
-          {/* 4 Brand Value Pillars (From C2 Brand Board: Local Shops, Fresh Groceries, Save Time, Trusted & Safe) */}
-          <div className="mt-6 pt-5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div className="flex items-center gap-2.5 bg-white/10 backdrop-blur-xs rounded-xl p-2.5 border border-white/10">
-              <div className="w-8 h-8 rounded-lg bg-[#A7D949]/20 text-[#A7D949] flex items-center justify-center flex-shrink-0">
-                <Store className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="font-bold block text-white leading-tight">Local Shops</span>
-                <span className="text-[10px] text-slate-300">Independent stores</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 bg-white/10 backdrop-blur-xs rounded-xl p-2.5 border border-white/10">
-              <div className="w-8 h-8 rounded-lg bg-[#A7D949]/20 text-[#A7D949] flex items-center justify-center flex-shrink-0">
-                <Leaf className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="font-bold block text-white leading-tight">Fresh Groceries</span>
-                <span className="text-[10px] text-slate-300">Daily local stock</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 bg-white/10 backdrop-blur-xs rounded-xl p-2.5 border border-white/10">
-              <div className="w-8 h-8 rounded-lg bg-[#A7D949]/20 text-[#A7D949] flex items-center justify-center flex-shrink-0">
-                <Clock className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="font-bold block text-white leading-tight">Save Time</span>
-                <span className="text-[10px] text-slate-300">Ready on arrival</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 bg-white/10 backdrop-blur-xs rounded-xl p-2.5 border border-white/10">
-              <div className="w-8 h-8 rounded-lg bg-[#A7D949]/20 text-[#A7D949] flex items-center justify-center flex-shrink-0">
-                <ShieldCheck className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="font-bold block text-white leading-tight">Trusted & Safe</span>
-                <span className="text-[10px] text-slate-300">Pay in store</span>
-              </div>
+            {/* 4 Micro Trust Badges in a single horizontal row */}
+            <div className="pt-2 flex items-center gap-2 sm:gap-4 overflow-x-auto scrollbar-none text-[10px] sm:text-xs text-white/90 font-semibold">
+              <span className="flex items-center gap-1 whitespace-nowrap bg-white/10 px-2 py-1 rounded-lg border border-white/10">
+                <Store className="w-3 h-3 text-[#A7D949]" />
+                Local Independent Shops
+              </span>
+              <span className="flex items-center gap-1 whitespace-nowrap bg-white/10 px-2 py-1 rounded-lg border border-white/10">
+                <Zap className="w-3 h-3 text-[#A7D949]" />
+                Lowest Price First
+              </span>
+              <span className="flex items-center gap-1 whitespace-nowrap bg-white/10 px-2 py-1 rounded-lg border border-white/10">
+                <ShieldCheck className="w-3 h-3 text-[#A7D949]" />
+                Pay in Store at Collection
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Live Product Comparison Feed */}
+        {/* Live Product Comparison Hub (Search + PhonePe Category Tiles + Ranked Price Cards) */}
         <ProductComparisonFeed />
       </main>
 
       {/* Brand Footer */}
       <footer className="bg-white border-t border-slate-200 mt-12 py-8 text-xs text-slate-500">
         <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center sm:text-left">
-            <OneUKLogo showTagline size="sm" />
-            <p className="text-xs font-medium text-slate-600">
-              Local shops. Fresh groceries. Your time back.
-            </p>
-            <p className="text-[11px] text-slate-400">
-              Hyperlocal grocery price discovery and click-and-collect across the UK.
+          <div className="space-y-2 text-center sm:text-left">
+            <OneUKLogo showTagline showSubtext size="sm" />
+            <p className="text-[11px] text-slate-400 max-w-sm">
+              OneUK is a registered trademark. Hyperlocal grocery price discovery and click-and-collect across the UK.
             </p>
           </div>
 
