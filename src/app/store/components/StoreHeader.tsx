@@ -19,7 +19,7 @@ export function StoreHeader({ store }: StoreHeaderProps) {
     <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
       <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-[#0B8E3B] flex items-center justify-center text-white shadow-xs">
             <Store className="w-5 h-5" />
           </div>
           <div>

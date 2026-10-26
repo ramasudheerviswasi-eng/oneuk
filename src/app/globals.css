@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F8FAFC;
+  --foreground: #1F2937;
+
+  /* Official OneUK Brand Identity Tokens */
+  --oneuk-navy: #0F2747;
+  --oneuk-green: #0B8E3B;
+  --oneuk-green-hover: #087531;
+  --oneuk-light-green: #A7D949;
+  --oneuk-light-grey: #F2F4F7;
+  --oneuk-charcoal: #1F2937;
 }
 
 @theme inline {
@@ -10,17 +18,17 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand-navy: #0F2747;
+  --color-brand-green: #0B8E3B;
+  --color-brand-light-green: #A7D949;
+  --color-brand-light-grey: #F2F4F7;
+  --color-brand-charcoal: #1F2937;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }

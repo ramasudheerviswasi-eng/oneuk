@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { OrderQrCode } from "./OrderQrCode";
+import { OneUKLogo } from "@/components/brand/OneUKLogo";
 import {
   CheckCircle2,
   Store,
@@ -72,24 +73,22 @@ export default async function OrderConfirmationPage({ params }: OrderPageProps) 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Header */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
         <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
           <Link
             href="/"
-            className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+            className="flex items-center gap-1.5 text-xs font-bold text-[#0F2747] hover:text-[#0B8E3B] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Home</span>
+            <span>Storefront</span>
           </Link>
-          <span className="text-sm font-bold text-slate-900">
-            Booking Confirmation
-          </span>
-          <div className="w-12" />
+          <OneUKLogo size="sm" />
+          <div className="w-16" />
         </div>
       </header>
 
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
-        {/* Top Collection Card (Argos / McDonald's Style) */}
+        {/* Top Collection Card */}
         <div className="bg-white rounded-3xl border border-slate-200/90 p-6 text-center space-y-4 shadow-sm relative overflow-hidden">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200/60">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -97,11 +96,11 @@ export default async function OrderConfirmationPage({ params }: OrderPageProps) 
           </div>
 
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
               Your Universal Collection Code
             </span>
             <div className="mt-1">
-              <span className="font-mono text-4xl sm:text-5xl font-black text-blue-600 tracking-wider">
+              <span className="font-mono text-4xl sm:text-5xl font-black text-[#0B8E3B] tracking-wider">
                 #{checkout.pickup_code}
               </span>
             </div>

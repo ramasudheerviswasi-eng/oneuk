@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { ShieldCheck, LogOut, ExternalLink } from "lucide-react";
 import { logoutAdmin } from "./actions";
 
+import { OneUKLogo } from "@/components/brand/OneUKLogo";
+
 export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({
@@ -19,18 +21,15 @@ export default async function AdminLayout({
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {user && (
-        <header className="bg-slate-900 border-b border-slate-800 text-white sticky top-0 z-40">
+        <header className="bg-[#0F2747] border-b border-slate-800 text-white sticky top-0 z-40 shadow-xs">
           <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Link
                 href="/admin"
-                className="flex items-center gap-2 font-black text-sm tracking-tight text-white hover:text-slate-200"
+                className="flex items-center gap-2"
               >
-                <span className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white">
-                  <ShieldCheck className="w-4 h-4" />
-                </span>
-                <span>OneUK</span>
-                <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-blue-400 border border-slate-700 px-2 py-0.5 rounded-full">
+                <OneUKLogo variant="dark" size="sm" />
+                <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-950/80 text-[#A7D949] border border-emerald-700/60 px-2 py-0.5 rounded-full">
                   Admin
                 </span>
               </Link>

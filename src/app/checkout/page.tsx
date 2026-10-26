@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { placeMultiStoreOrder } from "./actions";
 import { getCategoryIcon } from "@/lib/icons";
+import { OneUKLogo } from "@/components/brand/OneUKLogo";
 import {
   ShoppingBag,
   Store,
@@ -102,19 +103,17 @@ export default function CheckoutPage() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Checkout Header */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
           <Link
             href="/"
-            className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+            className="flex items-center gap-1.5 text-xs font-bold text-[#0F2747] hover:text-[#0B8E3B] transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Back to Store Feed</span>
           </Link>
-          <span className="text-sm font-bold text-slate-900">
-            OneUK Click & Collect
-          </span>
-          <div className="w-12" />
+          <OneUKLogo size="sm" />
+          <div className="w-16" />
         </div>
       </header>
 
@@ -196,12 +195,12 @@ export default function CheckoutPage() {
                       key={opt}
                       className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer text-xs transition-colors ${
                         pickupTime === opt
-                          ? "bg-blue-50/80 border-blue-600 text-blue-900 font-semibold"
+                          ? "bg-emerald-50/80 border-[#0B8E3B] text-[#0B8E3B] font-bold"
                           : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-blue-600" />
+                        <Clock className="w-3.5 h-3.5 text-[#0B8E3B]" />
                         <span>{opt}</span>
                       </div>
                       <input
@@ -210,7 +209,7 @@ export default function CheckoutPage() {
                         value={opt}
                         checked={pickupTime === opt}
                         onChange={() => setPickupTime(opt)}
-                        className="text-blue-600 focus:ring-0"
+                        className="text-[#0B8E3B] focus:ring-0"
                       />
                     </label>
                   ))}
@@ -221,7 +220,7 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-black text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -260,10 +259,10 @@ export default function CheckoutPage() {
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5 font-bold text-slate-900">
-                        <Store className="w-3.5 h-3.5 text-blue-600" />
+                        <Store className="w-3.5 h-3.5 text-[#0B8E3B]" />
                         <span className="truncate">{group.storeName}</span>
                       </div>
-                      <span className="font-extrabold text-slate-900">
+                      <span className="font-extrabold text-[#0B8E3B]">
                         £{group.subtotal.toFixed(2)}
                       </span>
                     </div>
@@ -289,17 +288,17 @@ export default function CheckoutPage() {
 
               {/* Grand Total */}
               <div className="border-t border-slate-200 pt-3 flex items-baseline justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Total to Pay at Shops
                 </span>
-                <span className="text-2xl font-black text-slate-900">
+                <span className="text-2xl font-black text-[#0F2747]">
                   £{grandTotal.toFixed(2)}
                 </span>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-[11px] text-blue-800 flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
+            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200/80 text-[11px] text-emerald-900 flex items-start gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#0B8E3B] flex-shrink-0 mt-0.5" />
               <span>
                 You will receive a single <strong>4-digit Collection Code</strong> to show across all stores.
               </span>

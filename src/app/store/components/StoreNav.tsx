@@ -46,8 +46,8 @@ export function StoreNav({ storeId }: StoreNavProps) {
               className={cn(
                 "flex flex-col md:flex-row items-center gap-1 md:gap-2 px-4 py-1.5 md:py-2 md:px-4 rounded-xl text-xs md:text-sm font-medium transition-colors",
                 item.active
-                  ? "text-blue-600 md:bg-blue-50 md:text-blue-700"
-                  : "text-slate-500 hover:text-slate-900 md:hover:bg-slate-100"
+                  ? "text-[#0B8E3B] md:bg-emerald-50 md:text-[#0B8E3B] font-bold"
+                  : "text-slate-500 hover:text-slate-900 md:hover:bg-slate-100 font-medium"
               )}
             >
               <Icon className="w-5 h-5 md:w-4 h-4" />
