@@ -39,37 +39,40 @@ export async function registerStoreOwner(formData: FormData): Promise<ActionResu
 
   const supabase = await createClient();
 
-  // 2. Sign up the user with metadata
-  const { data: authData, error: authError } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name: fullName,
-        role: "store_owner",
-      },
-    },
-  });
+  // 2. Register store owner account & store record atomically
+  const { data: regResult, error: regError } = await supabase.rpc(
+    "register_store_owner_account",
+    {
+      p_email: email,
+      p_password: password,
+      p_full_name: fullName,
+      p_store_name: storeName,
+      p_address_line1: addressLine1 || geo.city,
+      p_city: city || geo.city,
+      p_postcode: geo.postcode,
+      p_lat: geo.lat,
+      p_lng: geo.lng,
+      p_phone: phone,
+    }
+  );
 
-  if (authError || !authData.user) {
-    return { success: false, message: authError?.message || "Registration failed." };
+  if (regError) {
+    return { success: false, message: regError.message || "Store registration failed." };
   }
 
-  // 3. Create the Store Record
-  const { error: storeError } = await supabase.from("stores").insert({
-    owner_id: authData.user.id,
-    name: storeName,
-    address_line1: addressLine1 || geo.city,
-    city: city || geo.city,
-    postcode: geo.postcode,
-    lat: geo.lat,
-    lng: geo.lng,
-    phone,
-    status: "approved", // Default approved for MVP pilot
+  const res = regResult as any;
+  if (!res.success) {
+    return { success: false, message: res.message || "Store registration failed." };
+  }
+
+  // 3. Automatically sign in the user to establish session cookies
+  const { error: loginError } = await supabase.auth.signInWithPassword({
+    email,
+    password,
   });
 
-  if (storeError) {
-    return { success: false, message: `Store setup error: ${storeError.message}` };
+  if (loginError) {
+    return { success: false, message: `Account created, but sign in failed: ${loginError.message}` };
   }
 
   revalidatePath("/store");
