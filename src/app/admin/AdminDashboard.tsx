@@ -18,6 +18,7 @@ import {
   Clock,
   ShieldCheck,
   TrendingUp,
+  Users,
   X,
   Loader2,
 } from "lucide-react";
@@ -114,10 +115,14 @@ export function AdminDashboard({
     0
   );
 
+  const uniqueShoppersCount = new Set(
+    orders.map((o) => o.customer_phone?.trim()).filter(Boolean)
+  ).size;
+
   return (
     <div className="space-y-6">
       {/* Overview Metric Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
           <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold uppercase tracking-wider">
             <Store className="w-4 h-4 text-[#0B8E3B]" />
@@ -142,6 +147,22 @@ export function AdminDashboard({
             <span>Master SKUs</span>
           </div>
           <p className="text-2xl font-black text-[#0F2747] mt-1">{products.length}</p>
+        </div>
+
+        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
+          <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+            <ShoppingBag className="w-4 h-4 text-blue-600" />
+            <span>Total Orders</span>
+          </div>
+          <p className="text-2xl font-black text-[#0F2747] mt-1">{orders.length}</p>
+        </div>
+
+        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
+          <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+            <Users className="w-4 h-4 text-purple-600" />
+            <span>Shoppers</span>
+          </div>
+          <p className="text-2xl font-black text-[#0F2747] mt-1">{uniqueShoppersCount}</p>
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
