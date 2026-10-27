@@ -382,8 +382,13 @@ export function AdminDashboard({
 
       {/* Modal: Add Canonical Master SKU */}
       {isAddProductOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-2xl p-5 shadow-xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            onClick={() => setIsAddProductOpen(false)}
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity animate-in fade-in cursor-pointer"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 bg-white w-full max-w-md rounded-2xl p-5 shadow-xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900">Add Canonical Master SKU</h3>
               <button
