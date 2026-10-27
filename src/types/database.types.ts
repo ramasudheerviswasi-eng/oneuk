@@ -341,6 +341,26 @@ export type Database = {
           store_name: string;
         }[];
       };
+      register_store_owner_account: {
+        Args: {
+          p_address_line1: string;
+          p_city: string;
+          p_email: string;
+          p_full_name: string;
+          p_lat: number;
+          p_lng: number;
+          p_password: string;
+          p_phone: string;
+          p_postcode: string;
+          p_store_name: string;
+        };
+        Returns: {
+          success: boolean;
+          message?: string;
+          user_id?: string;
+          store_id?: string;
+        };
+      };
     };
     Enums: {
       order_status: "pending" | "accepted" | "ready" | "completed" | "rejected";
