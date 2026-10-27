@@ -103,7 +103,7 @@ export function OrdersPipeline({ initialOrders }: { initialOrders: StoreOrder[] 
           value={searchCode}
           onChange={(e) => setSearchCode(e.target.value)}
           placeholder="Search by 4-digit Pickup Code (e.g. 4821) or customer name..."
-          className="w-full bg-white rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 shadow-2xs font-mono"
+          className="w-full bg-white rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 shadow-2xs font-mono transition-all"
         />
       </div>
 
@@ -113,13 +113,13 @@ export function OrdersPipeline({ initialOrders }: { initialOrders: StoreOrder[] 
           onClick={() => setActiveTab("active")}
           className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
             activeTab === "active"
-              ? "bg-slate-900 text-white"
+              ? "bg-[#0F2747] text-white"
               : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
           }`}
         >
           <span>Active Orders</span>
           {pendingCount + readyCount > 0 && (
-            <span className="w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] flex items-center justify-center font-bold">
+            <span className="w-5 h-5 rounded-full bg-[#0B8E3B] text-white text-[10px] flex items-center justify-center font-bold">
               {pendingCount + readyCount}
             </span>
           )}
@@ -204,14 +204,14 @@ export function OrdersPipeline({ initialOrders }: { initialOrders: StoreOrder[] 
                 <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xl font-black text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-xl border border-blue-200">
+                      <span className="font-mono text-xl font-black text-[#0B8E3B] bg-emerald-50 px-2.5 py-0.5 rounded-xl border border-emerald-200/80">
                         #{chk?.pickup_code}
                       </span>
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900 leading-tight">
+                        <h3 className="text-sm font-extrabold text-[#0F2747] leading-tight">
                           {chk?.customer_name}
                         </h3>
-                        <p className="text-xs text-slate-500 font-mono mt-0.5 flex items-center gap-1">
+                        <p className="text-xs text-slate-500 font-mono mt-0.5 flex items-center gap-1 font-medium">
                           <Phone className="w-3 h-3 text-slate-400" />
                           {chk?.customer_phone}
                         </p>
@@ -223,17 +223,17 @@ export function OrdersPipeline({ initialOrders }: { initialOrders: StoreOrder[] 
                     <span className="text-[10px] uppercase font-bold text-slate-400 block leading-tight">
                       To Collect
                     </span>
-                    <span className="text-lg font-black text-slate-900 leading-tight">
+                    <span className="text-lg font-black text-[#0F2747] leading-tight">
                       £{Number(order.subtotal).toFixed(2)}
                     </span>
                   </div>
                 </div>
 
                 {/* Pickup Time */}
-                <div className="flex items-center gap-1.5 text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl">
+                <div className="flex items-center gap-1.5 text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
                   <Clock className="w-3.5 h-3.5 text-slate-400" />
                   <span>
-                    Estimated Pickup: <strong>{chk?.pickup_time}</strong>
+                    Estimated Pickup: <strong className="text-[#0F2747]">{chk?.pickup_time}</strong>
                   </span>
                 </div>
 
@@ -246,16 +246,16 @@ export function OrdersPipeline({ initialOrders }: { initialOrders: StoreOrder[] 
                     {items.map((item) => (
                       <div
                         key={item.id}
-                        className="flex justify-between items-center text-xs text-slate-800 bg-slate-50/50 p-1.5 rounded-lg"
+                        className="flex justify-between items-center text-xs text-slate-800 bg-slate-50/50 p-1.5 rounded-lg border border-slate-100/60"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-md bg-white border border-slate-200 flex items-center justify-center font-bold text-blue-600 text-[11px]">
+                          <span className="w-5 h-5 rounded-md bg-white border border-slate-200 flex items-center justify-center font-bold text-[#0F2747] text-[11px]">
                             {item.quantity}
                           </span>
-                          <span className="font-medium">{item.product_name}</span>
+                          <span className="font-medium text-slate-900">{item.product_name}</span>
                           <span className="text-[11px] text-slate-400">({item.pack_size})</span>
                         </div>
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-bold text-[#0F2747]">
                           £{Number(item.line_total).toFixed(2)}
                         </span>
                       </div>
@@ -298,7 +298,7 @@ export function OrdersPipeline({ initialOrders }: { initialOrders: StoreOrder[] 
                         <button
                           onClick={() => handleStatusChange(order.id, "accepted")}
                           disabled={isPending}
-                          className="px-4 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-500 shadow-xs flex items-center gap-1.5"
+                          className="px-4 py-2 rounded-xl bg-[#0F2747] hover:bg-slate-800 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           Accept & Pack
@@ -310,7 +310,7 @@ export function OrdersPipeline({ initialOrders }: { initialOrders: StoreOrder[] 
                       <button
                         onClick={() => handleStatusChange(order.id, "ready")}
                         disabled={isPending}
-                        className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 shadow-xs flex items-center gap-1.5"
+                        className="px-4 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-bold shadow-xs flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
                       >
                         <PackageCheck className="w-4 h-4" />
                         Mark Ready for Collection
@@ -331,10 +331,10 @@ export function OrdersPipeline({ initialOrders }: { initialOrders: StoreOrder[] 
                           }
                         }}
                         disabled={isPending}
-                        className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 shadow-sm flex items-center gap-1.5"
+                        className="px-4 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
                       >
-                        <CheckCircle className="w-4 h-4 text-emerald-400" />
-                        Hand Over & Collect £{Number(order.subtotal).toFixed(2)}
+                        <CheckCircle className="w-4 h-4 text-[#A7D949]" />
+                        Collect £{Number(order.subtotal).toFixed(2)} & Hand Over
                       </button>
                     )}
 

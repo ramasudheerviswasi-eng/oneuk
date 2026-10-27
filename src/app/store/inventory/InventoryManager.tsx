@@ -231,7 +231,7 @@ export function InventoryManager({
 
         <button
           onClick={() => setIsAddModalOpen(true)}
-          className="col-span-2 sm:col-span-1 bg-blue-600 hover:bg-blue-500 text-white rounded-2xl p-3.5 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+          className="col-span-2 sm:col-span-1 bg-[#0B8E3B] hover:bg-[#087531] text-white rounded-2xl p-3.5 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-98 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add Product</span>
@@ -246,25 +246,25 @@ export function InventoryManager({
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Filter your shelf items (e.g. Milk, Bread, Tea)..."
-          className="w-full bg-white rounded-xl border border-slate-200 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 shadow-2xs"
+          className="w-full bg-white rounded-xl border border-slate-200 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 shadow-2xs transition-all"
         />
       </div>
 
       {/* Shelf List */}
       {filteredInventory.length === 0 ? (
         <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-3">
-          <div className="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
+          <div className="w-12 h-12 rounded-full bg-emerald-50 text-[#0B8E3B] flex items-center justify-center mx-auto border border-emerald-100">
             <Tag className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">Your shelf is empty</h3>
+            <h3 className="text-sm font-bold text-[#0F2747]">Your shelf is empty</h3>
             <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
               Add products from the UK master grocery catalog to start appearing in nearby customer price searches.
             </p>
           </div>
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-500 shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-bold shadow-xs active:scale-95 transition-all cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Add First Product
@@ -315,17 +315,17 @@ export function InventoryManager({
                         autoFocus
                         value={editPriceValue}
                         onChange={(e) => setEditPriceValue(e.target.value)}
-                        className="w-16 px-1.5 py-1 text-xs font-bold border border-blue-600 rounded-md text-slate-900"
+                        className="w-16 px-1.5 py-1 text-xs font-bold border-2 border-[#0B8E3B] rounded-lg text-slate-900 focus:outline-none"
                       />
                       <button
                         onClick={() => handleSavePrice(item)}
-                        className="p-1 text-emerald-600 hover:bg-emerald-50 rounded-md"
+                        className="p-1 text-[#0B8E3B] hover:bg-emerald-50 rounded-md active:scale-90 transition-transform"
                       >
                         <Check className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => setEditingItemId(null)}
-                        className="p-1 text-slate-400 hover:bg-slate-100 rounded-md"
+                        className="p-1 text-slate-400 hover:bg-slate-100 rounded-md active:scale-90 transition-transform"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -336,13 +336,13 @@ export function InventoryManager({
                         setEditingItemId(item.id);
                         setEditPriceValue(item.price.toFixed(2));
                       }}
-                      className="group flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-900 hover:text-blue-700 transition-colors"
+                      className="group flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-900 hover:text-[#0B8E3B] transition-colors cursor-pointer"
                       title="Click to edit price"
                     >
                       <span className="text-sm font-bold tracking-tight">
                         £{Number(item.price).toFixed(2)}
                       </span>
-                      <Edit2 className="w-3 h-3 text-slate-400 group-hover:text-blue-600" />
+                      <Edit2 className="w-3 h-3 text-slate-400 group-hover:text-[#0B8E3B]" />
                     </button>
                   )}
 
@@ -404,12 +404,12 @@ export function InventoryManager({
             {/* If product selected: Price entry step */}
             {selectedProduct ? (
               <div className="p-5 space-y-4">
-                <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-100 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0">
+                <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#0B8E3B] text-white flex items-center justify-center flex-shrink-0">
                     {getCategoryIcon(selectedProduct.category_icon || "package")}
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">
+                    <h4 className="text-sm font-extrabold text-[#0F2747]">
                       {selectedProduct.name}
                     </h4>
                     <p className="text-xs text-slate-600">
@@ -434,7 +434,7 @@ export function InventoryManager({
                       placeholder="e.g. 1.35"
                       value={priceInput}
                       onChange={(e) => setPriceInput(e.target.value)}
-                      className="block w-full pl-8 pr-3.5 py-3 text-base font-bold text-slate-900 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-1 focus:ring-blue-600"
+                      className="block w-full pl-8 pr-3.5 py-3 text-base font-bold text-slate-900 rounded-xl border border-slate-300 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 outline-none transition-all"
                     />
                   </div>
                   <p className="text-[11px] text-slate-500 mt-1">
@@ -445,14 +445,14 @@ export function InventoryManager({
                 <div className="flex gap-2 pt-2">
                   <button
                     onClick={() => setSelectedProduct(null)}
-                    className="flex-1 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex-1 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
                   >
                     Back to List
                   </button>
                   <button
                     onClick={handleAddProduct}
                     disabled={isPending || !priceInput}
-                    className="flex-1 py-2.5 rounded-xl bg-blue-600 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-50 flex items-center justify-center gap-1.5"
+                    className="flex-1 py-2.5 rounded-xl bg-[#0B8E3B] text-xs font-bold text-white hover:bg-[#087531] disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-all cursor-pointer"
                   >
                     {isPending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -474,7 +474,7 @@ export function InventoryManager({
                       value={catalogSearch}
                       onChange={(e) => setCatalogSearch(e.target.value)}
                       placeholder="Search UK grocery catalog (Milk, Bread, Butter)..."
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-600"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#0B8E3B] focus:ring-2 focus:ring-[#0B8E3B]/10 transition-all"
                     />
                   </div>
                 </div>
@@ -488,7 +488,7 @@ export function InventoryManager({
                           setIsAddModalOpen(false);
                           setIsCustomModalOpen(true);
                         }}
-                        className="text-blue-600 font-semibold hover:underline"
+                        className="text-[#0B8E3B] font-bold hover:underline cursor-pointer"
                       >
                         + Create a new custom product
                       </button>
@@ -500,11 +500,11 @@ export function InventoryManager({
                         className="p-2.5 flex items-center justify-between hover:bg-slate-50 rounded-xl transition-colors"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+                          <div className="w-8 h-8 rounded-lg bg-slate-100 text-[#0B8E3B] flex items-center justify-center flex-shrink-0">
                             {getCategoryIcon(product.category_icon || "package", "w-4 h-4")}
                           </div>
                           <div className="min-w-0">
-                            <h4 className="text-xs font-semibold text-slate-900 truncate">
+                            <h4 className="text-xs font-bold text-[#0F2747] truncate">
                               {product.name}
                             </h4>
                             <p className="text-[10px] text-slate-500 truncate">
@@ -518,7 +518,7 @@ export function InventoryManager({
                             setSelectedProduct(product);
                             setPriceInput("");
                           }}
-                          className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-xs font-semibold transition-colors flex items-center gap-1"
+                          className="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 hover:bg-[#0B8E3B] hover:text-white text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer active:scale-95"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           Add
@@ -535,7 +535,7 @@ export function InventoryManager({
                       setIsAddModalOpen(false);
                       setIsCustomModalOpen(true);
                     }}
-                    className="text-xs font-medium text-blue-600 hover:underline flex items-center justify-center gap-1 mx-auto"
+                    className="text-xs font-bold text-[#0B8E3B] hover:underline flex items-center justify-center gap-1 mx-auto cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Item not listed? Add custom product
@@ -570,7 +570,7 @@ export function InventoryManager({
                   placeholder="e.g. Sourdough Loaf"
                   value={customName}
                   onChange={(e) => setCustomName(e.target.value)}
-                  className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                  className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#0B8E3B] focus:ring-2 focus:ring-[#0B8E3B]/10 focus:outline-none transition-all"
                 />
               </div>
 
@@ -582,7 +582,7 @@ export function InventoryManager({
                     placeholder="e.g. Local Bakery"
                     value={customBrand}
                     onChange={(e) => setCustomBrand(e.target.value)}
-                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#0B8E3B] focus:ring-2 focus:ring-[#0B8E3B]/10 focus:outline-none transition-all"
                   />
                 </div>
 
@@ -594,7 +594,7 @@ export function InventoryManager({
                     placeholder="e.g. 500g or 1L"
                     value={customPackSize}
                     onChange={(e) => setCustomPackSize(e.target.value)}
-                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#0B8E3B] focus:ring-2 focus:ring-[#0B8E3B]/10 focus:outline-none transition-all"
                   />
                 </div>
               </div>
@@ -605,7 +605,7 @@ export function InventoryManager({
                   <select
                     value={customCategory}
                     onChange={(e) => setCustomCategory(e.target.value)}
-                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-blue-600 focus:outline-none bg-white"
+                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#0B8E3B] focus:ring-2 focus:ring-[#0B8E3B]/10 focus:outline-none bg-white transition-all"
                   >
                     <option value="Dairy & Eggs">Dairy & Eggs</option>
                     <option value="Bakery">Bakery</option>
@@ -625,7 +625,7 @@ export function InventoryManager({
                     placeholder="e.g. 2.50"
                     value={customPrice}
                     onChange={(e) => setCustomPrice(e.target.value)}
-                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 font-bold focus:border-blue-600 focus:outline-none"
+                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 font-bold focus:border-[#0B8E3B] focus:ring-2 focus:ring-[#0B8E3B]/10 focus:outline-none transition-all"
                   />
                 </div>
               </div>
@@ -634,14 +634,14 @@ export function InventoryManager({
             <div className="flex gap-2 pt-2">
               <button
                 onClick={() => setIsCustomModalOpen(false)}
-                className="flex-1 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="flex-1 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={handleCreateCustom}
                 disabled={isPending || !customName || !customPackSize || !customPrice}
-                className="flex-1 py-2.5 rounded-xl bg-blue-600 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-50 flex items-center justify-center gap-1.5"
+                className="flex-1 py-2.5 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-xs font-bold text-white disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-all cursor-pointer"
               >
                 {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                 Add to Shelf

@@ -81,16 +81,16 @@ export default function CheckoutPage() {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-3xl border border-slate-200 p-8 max-w-md w-full text-center space-y-4 shadow-sm">
-          <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-full bg-emerald-50 text-[#0B8E3B] flex items-center justify-center mx-auto border border-emerald-100">
             <ShoppingBag className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-bold text-slate-900">Your cart is empty</h2>
+          <h2 className="text-xl font-bold text-[#0F2747]">Your basket is empty</h2>
           <p className="text-xs text-slate-500">
-            You don't have any grocery items in your cart to checkout.
+            You don't have any grocery items in your basket to book for collection.
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-xs hover:bg-blue-500 shadow-sm"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-bold text-xs shadow-xs active:scale-95 transition-all"
           >
             <ChevronLeft className="w-4 h-4" />
             Back to Price Comparison
@@ -160,7 +160,7 @@ export default function CheckoutPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Sarah Miller"
-                    className="block w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 rounded-xl border border-slate-300 focus:border-blue-600 focus:outline-none"
+                    className="block w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 rounded-xl border border-slate-300 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 focus:outline-none transition-all"
                   />
                 </div>
               </div>
@@ -177,7 +177,7 @@ export default function CheckoutPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="07123 456789"
-                    className="block w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 rounded-xl border border-slate-300 focus:border-blue-600 focus:outline-none font-mono"
+                    className="block w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 rounded-xl border border-slate-300 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 focus:outline-none font-mono transition-all"
                   />
                 </div>
                 <p className="text-[11px] text-slate-400 mt-1">
@@ -242,10 +242,10 @@ export default function CheckoutPage() {
           <div className="md:col-span-5 space-y-4">
             <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h2 className="text-sm font-bold text-slate-900">
+                <h2 className="text-sm font-bold text-[#0F2747]">
                   Order Summary ({totalItemCount} items)
                 </h2>
-                <span className="text-xs text-blue-600 font-semibold">
+                <span className="text-[11px] text-[#0B8E3B] font-bold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">
                   {storeGroups.length} {storeGroups.length === 1 ? "Stop" : "Stops"}
                 </span>
               </div>

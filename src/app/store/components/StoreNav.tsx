@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Package, ShoppingBag, Store } from "lucide-react";
+import { Package, ShoppingBag, Store, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface StoreNavProps {
@@ -25,6 +25,12 @@ export function StoreNav({ storeId }: StoreNavProps) {
       href: "/store/orders",
       icon: ShoppingBag,
       active: pathname.startsWith("/store/orders"),
+    },
+    {
+      label: "Counter Till",
+      href: "/store/verify",
+      icon: ShieldCheck,
+      active: pathname.startsWith("/store/verify"),
     },
     {
       label: "Store Details",

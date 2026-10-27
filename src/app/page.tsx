@@ -2,6 +2,7 @@ import React from "react";
 import { CustomerHeader } from "@/components/customer/CustomerHeader";
 import { ProductComparisonFeed } from "@/components/customer/ProductComparisonFeed";
 import Link from "next/link";
+import { Store, ShieldCheck } from "lucide-react";
 
 export default function CustomerHomePage() {
   return (
@@ -13,19 +14,26 @@ export default function CustomerHomePage() {
         <ProductComparisonFeed />
       </main>
 
-      {/* Discrete Big-Tech Utility Footer (Zero Clutter) */}
-      <footer className="border-t border-slate-200/60 bg-white py-6 text-xs text-slate-400">
+      {/* Discrete Big-Tech Utility Footer with Differentiated Portal CTAs */}
+      <footer className="border-t border-slate-200/80 bg-white py-5 text-xs">
         <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="font-semibold text-slate-500">
-            OneUK • Hyperlocal Grocery Click & Collect
+          <p className="text-slate-400 font-medium text-xs">
+            © OneUK • Hyperlocal Click & Collect
           </p>
-          <div className="flex items-center gap-4 text-xs font-semibold text-slate-500">
-            <Link href="/store" className="hover:text-[#0B8E3B] transition-colors">
-              Store Owner Portal
+          <div className="flex items-center gap-2">
+            <Link
+              href="/store"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F2F4F7] hover:bg-slate-200 border border-slate-200/90 text-[#0F2747] font-bold text-xs transition-all active:scale-95 shadow-2xs"
+            >
+              <Store className="w-3.5 h-3.5 text-slate-500" />
+              <span>Store Portal</span>
             </Link>
-            <span className="text-slate-200">•</span>
-            <Link href="/admin" className="hover:text-[#0B8E3B] transition-colors">
-              Marketplace Admin
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F2F4F7] hover:bg-slate-200 border border-slate-200/90 text-[#0F2747] font-bold text-xs transition-all active:scale-95 shadow-2xs"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-slate-500" />
+              <span>Admin Portal</span>
             </Link>
           </div>
         </div>
