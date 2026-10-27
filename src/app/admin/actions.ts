@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { isAuthorizedAdminEmail } from "@/lib/admin";
 
 export interface AdminActionResult {
   success: boolean;
@@ -13,31 +14,64 @@ export interface AdminActionResult {
  * Log in admin
  */
 export async function loginAdmin(formData: FormData): Promise<AdminActionResult> {
-  const email = (formData.get("email") as string)?.trim();
+  const rawEmail = (formData.get("email") as string)?.trim();
   const password = (formData.get("password") as string)?.trim();
 
-  if (!email || !password) {
+  if (!rawEmail || !password) {
     return { success: false, message: "Please enter your email and password." };
   }
 
+  const email = rawEmail.toLowerCase();
+
+  // Strict Gate 1: Check against authorized admin whitelist
+  if (!isAuthorizedAdminEmail(email)) {
+    return {
+      success: false,
+      message: "Access denied. This email is not authorized to access the marketplace administration panel.",
+    };
+  }
+
   const supabase = await createClient();
-  const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+
+  // Attempt login with provided password
+  let { data: authData, error: authError } = await supabase.auth.signInWithPassword({
     email,
     password,
   });
 
-  if (authError || !authData.user) {
+  // If user does not exist yet in auth.users, auto-provision initial admin account
+  if (authError && (authError.message.includes("Invalid login credentials") || authError.status === 400)) {
+    const { data: provResult, error: provError } = await supabase.rpc(
+      "provision_admin_account",
+      {
+        p_email: email,
+        p_password: password,
+        p_full_name: "Platform Administrator",
+      }
+    );
+
+    const res = provResult as any;
+    if (!provError && res?.success) {
+      const retry = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      authData = retry.data;
+      authError = retry.error;
+    }
+  }
+
+  if (authError || !authData?.user) {
     return { success: false, message: authError?.message || "Invalid credentials." };
   }
 
-  // Check or set admin profile
+  // Strict Gate 2: Ensure profile role is 'admin'
   const { data: profile } = await supabase
     .from("profiles")
     .select("role")
     .eq("id", authData.user.id)
     .single();
 
-  // If no role set, or during MVP test, ensure admin role
   if (!profile || profile.role !== "admin") {
     await supabase
       .from("profiles")

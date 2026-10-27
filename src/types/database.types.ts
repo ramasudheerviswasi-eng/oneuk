@@ -361,6 +361,19 @@ export type Database = {
           store_id?: string;
         };
       };
+      provision_admin_account: {
+        Args: {
+          p_email: string;
+          p_password: string;
+          p_full_name?: string;
+        };
+        Returns: {
+          success: boolean;
+          message?: string;
+          user_id?: string;
+          is_new?: boolean;
+        };
+      };
     };
     Enums: {
       order_status: "pending" | "accepted" | "ready" | "completed" | "rejected";

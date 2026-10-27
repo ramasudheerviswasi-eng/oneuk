@@ -2,6 +2,7 @@ import React from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AdminDashboard } from "./AdminDashboard";
+import { isAuthorizedAdminEmail } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export default async function AdminPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
+  if (!user || !user.email || !isAuthorizedAdminEmail(user.email)) {
     redirect("/admin/login");
   }
 
