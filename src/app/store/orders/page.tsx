@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import { getCurrentStore } from "../actions";
 import { createClient } from "@/lib/supabase/server";
+import Link from "next/link";
+import { QrCode } from "lucide-react";
 import { OrdersPipeline, StoreOrder } from "./OrdersPipeline";
 
 export const dynamic = "force-dynamic";
@@ -43,11 +45,19 @@ export default async function StoreOrdersPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-bold text-slate-900">Incoming Customer Pickups</h2>
-        <p className="text-xs text-slate-500 mt-0.5">
-          Verify 4-digit codes, manage packaging status, and collect payment at till.
-        </p>
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <h1 className="text-lg sm:text-xl font-extrabold text-[#0F2747]">Customer Pickups</h1>
+          <p className="text-[11px] text-slate-400">Live queue & counter collection</p>
+        </div>
+
+        <Link
+          href="/store/verify"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-bold shadow-2xs active:scale-95 transition-all cursor-pointer flex-shrink-0"
+        >
+          <QrCode className="w-4 h-4" />
+          <span>Scan QR</span>
+        </Link>
       </div>
 
       <OrdersPipeline initialOrders={(orders as any) || []} storeId={store.id} />

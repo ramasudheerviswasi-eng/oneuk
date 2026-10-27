@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useLocation } from "@/context/LocationContext";
 import { useCart } from "@/context/CartContext";
 import { createClient } from "@/lib/supabase/client";
 import { getCategoryIcon } from "@/lib/icons";
+import { FeedCardSkeleton } from "@/app/loading";
 import {
   Search,
   Store,
@@ -58,6 +59,16 @@ export function ProductComparisonFeed() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [loading, setLoading] = useState(true);
   const [rawProducts, setRawProducts] = useState<NearbyProductRow[]>([]);
+
+  // Progressive Lazy-Loading Batching (Just-in-Time Rendering)
+  const BATCH_SIZE = 6;
+  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+
+  // Reset pagination batch when search or category filter changes
+  useEffect(() => {
+    setVisibleCount(BATCH_SIZE);
+  }, [searchTerm, selectedCategory]);
 
   // Category filter chips
   const categoryChips = [
@@ -152,6 +163,37 @@ export function ProductComparisonFeed() {
     return Array.from(map.values());
   }, [rawProducts, selectedCategory]);
 
+  // Progressive Lazy-Loaded Slice (Just-in-Time DOM budget)
+  const displayedProducts = useMemo(() => {
+    return groupedProducts.slice(0, visibleCount);
+  }, [groupedProducts, visibleCount]);
+
+  // IntersectionObserver for just-in-time scroll loading
+  useEffect(() => {
+    if (visibleCount >= groupedProducts.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setVisibleCount((prev) => Math.min(prev + BATCH_SIZE, groupedProducts.length));
+        }
+      },
+      { rootMargin: "300px" }
+    );
+
+    const currentRef = loadMoreRef.current;
+    if (currentRef) {
+      observer.observe(currentRef);
+    }
+
+    return () => {
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
+      observer.disconnect();
+    };
+  }, [visibleCount, groupedProducts.length, BATCH_SIZE]);
+
   return (
     <div className="space-y-4 pb-20 sm:pb-6">
       {/* Google-Grade Clean Search Bar */}
@@ -219,13 +261,12 @@ export function ProductComparisonFeed() {
         </div>
       </div>
 
-      {/* Feed Items (Big-Tech Comparison Cards) */}
+      {/* Feed Items (Big-Tech Comparison Cards with Just-in-Time Skeletons) */}
       {loading ? (
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center space-y-3">
-          <Loader2 className="w-6 h-6 animate-spin text-[#0B8E3B] mx-auto" />
-          <p className="text-xs font-semibold text-slate-500">
-            Checking nearby store shelves...
-          </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <FeedCardSkeleton key={i} />
+          ))}
         </div>
       ) : groupedProducts.length === 0 ? (
         <div className="bg-white rounded-2xl border border-dashed border-slate-200 p-8 text-center space-y-2">
@@ -240,8 +281,9 @@ export function ProductComparisonFeed() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-          {groupedProducts.map((group) => {
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+            {displayedProducts.map((group) => {
             const hasMultipleStores = group.listings.length > 1;
             const maxSavings = group.maxPrice - group.minPrice;
 
@@ -374,6 +416,17 @@ export function ProductComparisonFeed() {
               </div>
             );
           })}
+          </div>
+
+          {/* Progressive Just-in-Time Lazy-Loading Sentinel */}
+          {visibleCount < groupedProducts.length && (
+            <div ref={loadMoreRef} className="py-6 text-center space-y-2">
+              <Loader2 className="w-5 h-5 animate-spin text-[#0B8E3B] mx-auto" />
+              <p className="text-xs text-slate-400 font-medium">
+                Showing {displayedProducts.length} of {groupedProducts.length} items nearby...
+              </p>
+            </div>
+          )}
         </div>
       )}
 

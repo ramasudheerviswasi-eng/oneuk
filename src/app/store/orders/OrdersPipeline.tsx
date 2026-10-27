@@ -219,35 +219,36 @@ export function OrdersPipeline({
         </div>
       )}
 
-      {/* Top Controls Bar: Search & Audio Alert Settings */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+      {/* Top Controls Bar: Search & Status Indicators */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400 pointer-events-none" />
+          <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400 pointer-events-none" />
           <input
             type="text"
             value={searchCode}
             onChange={(e) => setSearchCode(e.target.value)}
-            placeholder="Search by 4-digit code (e.g. 4821) or customer name..."
-            className="w-full bg-white rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 shadow-2xs font-mono transition-all"
+            placeholder="Search code or customer..."
+            className="w-full bg-white rounded-xl border border-slate-300 pl-9 pr-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:ring-2 focus:ring-[#0B8E3B]/10 shadow-2xs transition-all"
           />
         </div>
 
-        <div className="flex items-center gap-2 flex-shrink-0 justify-between sm:justify-start">
+        <div className="flex items-center gap-1.5 flex-shrink-0 justify-end">
           {/* Live Sync Radar Pill */}
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200/60 text-emerald-800 text-[11px] font-semibold">
-            <span className="w-2 h-2 rounded-full bg-[#0B8E3B] animate-pulse" />
-            <span>Live Auto-Sync</span>
+          <div className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200/60 text-emerald-800 text-[10px] font-semibold">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0B8E3B] animate-pulse" />
+            <span>Live Sync</span>
           </div>
 
           {/* Sound Alert Toggle */}
           <button
             type="button"
             onClick={toggleSound}
-            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold border transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
               soundEnabled
                 ? "bg-[#0B8E3B]/10 border-[#0B8E3B]/30 text-[#0B8E3B] hover:bg-[#0B8E3B]/20"
                 : "bg-slate-100 border-slate-200 text-slate-500 hover:bg-slate-200"
             }`}
+            title={soundEnabled ? "Mute alert chime" : "Enable alert chime"}
           >
             {soundEnabled ? (
               <>
@@ -257,26 +258,26 @@ export function OrdersPipeline({
             ) : (
               <>
                 <VolumeX className="w-3.5 h-3.5 text-slate-400" />
-                <span>Chime Muted</span>
+                <span>Muted</span>
               </>
             )}
           </button>
         </div>
       </div>
 
-      {/* Status Filter Tabs */}
+      {/* Status Filter Tabs (Single-Word Concise Labels to Eliminate Clipping) */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
         <button
           onClick={() => setActiveTab("active")}
-          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 active:scale-95 cursor-pointer ${
             activeTab === "active"
-              ? "bg-[#0F2747] text-white"
+              ? "bg-[#0F2747] text-white shadow-2xs"
               : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
           }`}
         >
-          <span>Active Orders</span>
+          <span>Active</span>
           {pendingCount + readyCount > 0 && (
-            <span className="w-5 h-5 rounded-full bg-[#0B8E3B] text-white text-[10px] flex items-center justify-center font-bold">
+            <span className="w-4 h-4 rounded-full bg-[#0B8E3B] text-white text-[10px] flex items-center justify-center font-bold">
               {pendingCount + readyCount}
             </span>
           )}
@@ -284,9 +285,9 @@ export function OrdersPipeline({
 
         <button
           onClick={() => setActiveTab("pending")}
-          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 active:scale-95 cursor-pointer ${
             activeTab === "pending"
-              ? "bg-amber-600 text-white"
+              ? "bg-amber-600 text-white shadow-2xs"
               : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
           }`}
         >
@@ -300,13 +301,13 @@ export function OrdersPipeline({
 
         <button
           onClick={() => setActiveTab("ready")}
-          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 active:scale-95 cursor-pointer ${
             activeTab === "ready"
-              ? "bg-emerald-600 text-white"
+              ? "bg-emerald-600 text-white shadow-2xs"
               : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
           }`}
         >
-          <span>Ready for Pickup</span>
+          <span>Ready</span>
           {readyCount > 0 && (
             <span className="w-4 h-4 rounded-full bg-emerald-500 text-white text-[10px] flex items-center justify-center font-bold">
               {readyCount}
@@ -316,24 +317,24 @@ export function OrdersPipeline({
 
         <button
           onClick={() => setActiveTab("completed")}
-          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
+          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors active:scale-95 cursor-pointer ${
             activeTab === "completed"
-              ? "bg-slate-700 text-white"
+              ? "bg-slate-700 text-white shadow-2xs"
               : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
           }`}
         >
-          Completed History
+          <span>History</span>
         </button>
 
         <button
           onClick={() => setActiveTab("all")}
-          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
+          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors active:scale-95 cursor-pointer ${
             activeTab === "all"
-              ? "bg-slate-700 text-white"
+              ? "bg-slate-700 text-white shadow-2xs"
               : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
           }`}
         >
-          All
+          <span>All</span>
         </button>
       </div>
 

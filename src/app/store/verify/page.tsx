@@ -1,9 +1,10 @@
 import { redirect } from "next/navigation";
 import { getCurrentStore } from "../actions";
 import { createClient } from "@/lib/supabase/server";
-import { CheckCircle, ShieldCheck, AlertCircle, ArrowLeft, Phone } from "lucide-react";
+import { CheckCircle, ShieldCheck, AlertCircle, ArrowLeft, Phone, QrCode } from "lucide-react";
 import Link from "next/link";
 import { revalidatePath } from "next/cache";
+import { CameraQrScanner } from "./CameraQrScanner";
 
 export const dynamic = "force-dynamic";
 
@@ -21,40 +22,25 @@ export default async function StoreVerifyPage({ searchParams }: VerifyPageProps)
 
   if (!code) {
     return (
-      <div className="max-w-md mx-auto p-6 bg-white rounded-3xl border border-slate-200/90 text-center space-y-4 shadow-sm">
-        <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#0B8E3B] flex items-center justify-center mx-auto border border-emerald-100">
-          <ShieldCheck className="w-6 h-6" />
-        </div>
-        <div>
-          <h2 className="text-base font-extrabold text-[#0F2747]">Counter Collection Till</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Enter the customer's 4-digit collection code or scan their QR pass.
+      <div className="max-w-md mx-auto space-y-4">
+        <div className="text-center space-y-1">
+          <h2 className="text-lg font-extrabold text-[#0F2747]">Till & QR Scanner</h2>
+          <p className="text-xs text-slate-500">
+            Scan customer QR pass or verify 4-digit pickup code
           </p>
         </div>
 
-        <form method="GET" action="/store/verify" className="space-y-3 pt-1">
-          <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lg font-bold text-slate-400">#</span>
-            <input
-              type="text"
-              name="code"
-              maxLength={6}
-              autoFocus
-              placeholder="4821"
-              className="w-full text-center font-mono text-2xl font-black text-[#0F2747] tracking-widest py-3 px-8 rounded-2xl border-2 border-slate-200 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 outline-none transition-all placeholder:text-slate-300"
-            />
-          </div>
-          <button
-            type="submit"
-            className="w-full py-3 px-4 bg-[#0B8E3B] hover:bg-[#087531] text-white rounded-xl text-xs font-extrabold shadow-sm active:scale-98 transition-all cursor-pointer"
-          >
-            Verify Pickup Code
-          </button>
-        </form>
+        <CameraQrScanner defaultMode="camera" />
 
-        <Link href="/store/orders" className="text-xs text-slate-500 hover:text-slate-700 font-semibold block pt-1">
-          ← Back to Live Orders
-        </Link>
+        <div className="text-center pt-1">
+          <Link
+            href="/store/orders"
+            className="text-xs text-slate-500 hover:text-slate-800 font-semibold inline-flex items-center gap-1 active:scale-95 transition-transform"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Live Orders</span>
+          </Link>
+        </div>
       </div>
     );
   }
