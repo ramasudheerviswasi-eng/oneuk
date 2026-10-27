@@ -128,3 +128,44 @@ export async function placeMultiStoreOrder(
     pickupCode,
   };
 }
+
+/**
+ * Fetch latest status of child store orders for customer live tracking pass
+ */
+export async function getCheckoutStatus(checkoutId: string) {
+  if (!checkoutId) return { success: false, storeOrders: [] };
+
+  const supabase = await createClient();
+  const { data: storeOrders, error } = await supabase
+    .from("store_orders")
+    .select(`
+      id,
+      status,
+      subtotal,
+      rejection_reason,
+      stores (
+        id,
+        name,
+        address_line1,
+        city,
+        postcode,
+        phone
+      ),
+      order_items (
+        id,
+        product_name,
+        product_brand,
+        pack_size,
+        unit_price,
+        quantity,
+        line_total
+      )
+    `)
+    .eq("checkout_id", checkoutId);
+
+  if (error) {
+    return { success: false, storeOrders: [] };
+  }
+
+  return { success: true, storeOrders: storeOrders || [] };
+}

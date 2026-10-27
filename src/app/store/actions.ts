@@ -296,3 +296,46 @@ export async function updateStoreOrderStatus(
   revalidatePath(`/order`);
   return { success: true };
 }
+
+/**
+ * Periodically fetch latest incoming orders for a store
+ */
+export async function fetchLatestStoreOrders(storeId: string) {
+  const store = await getCurrentStore();
+  if (!store || store.id !== storeId) {
+    return { success: false, message: "Unauthorized", orders: [] };
+  }
+
+  const supabase = await createClient();
+  const { data: orders, error } = await supabase
+    .from("store_orders")
+    .select(`
+      id,
+      status,
+      subtotal,
+      rejection_reason,
+      created_at,
+      checkout:checkouts (
+        pickup_code,
+        customer_name,
+        customer_phone,
+        pickup_time
+      ),
+      order_items (
+        id,
+        product_name,
+        pack_size,
+        unit_price,
+        quantity,
+        line_total
+      )
+    `)
+    .eq("store_id", store.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    return { success: false, message: error.message, orders: [] };
+  }
+
+  return { success: true, orders: orders as any || [] };
+}

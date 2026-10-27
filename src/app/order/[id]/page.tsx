@@ -4,17 +4,13 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { OrderQrCode } from "./OrderQrCode";
 import { CopyCodeButton } from "./CopyCodeButton";
+import { LiveOrderTracker } from "./LiveOrderTracker";
 import { OneUKLogo } from "@/components/brand/OneUKLogo";
 import {
   CheckCircle2,
-  Store,
-  MapPin,
-  Clock,
-  Phone,
   ShieldAlert,
   ArrowLeft,
   ChevronRight,
-  ShoppingBag,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -130,98 +126,12 @@ export default async function OrderConfirmationPage({ params }: OrderPageProps) 
           </div>
         </div>
 
-        {/* Multi-Store Trip Breakdown */}
-        <div className="space-y-3">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Your Collection Stops ({storeOrders.length})
-            </h2>
-            <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
-              Pickup: {checkout.pickup_time}
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            {storeOrders.map((so, idx) => {
-              const store = so.stores as any;
-              const items = so.order_items || [];
-
-              const statusBadge =
-                so.status === "ready"
-                  ? { bg: "bg-emerald-50 text-[#0B8E3B] border-emerald-200/80", label: "Ready for Pickup" }
-                  : so.status === "accepted"
-                  ? { bg: "bg-amber-50 text-amber-800 border-amber-200/80", label: "Packing Order" }
-                  : so.status === "completed"
-                  ? { bg: "bg-slate-100 text-slate-700 border-slate-200", label: "Collected" }
-                  : { bg: "bg-blue-50 text-blue-800 border-blue-200/80", label: "Pending Shop Confirmation" };
-
-              return (
-                <div
-                  key={so.id}
-                  className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs space-y-3"
-                >
-                  <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
-                    <div className="flex items-start gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-[#0F2747] text-white flex items-center justify-center font-black text-xs flex-shrink-0 mt-0.5">
-                        {idx + 1}
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-extrabold text-[#0F2747] leading-tight">
-                          {store?.name || "Local Store"}
-                        </h3>
-                        <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5 font-medium">
-                          <MapPin className="w-3 h-3 text-slate-400" />
-                          {store?.address_line1}, {store?.postcode}
-                        </p>
-                        {store?.phone && (
-                          <a
-                            href={`tel:${store.phone}`}
-                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B8E3B] hover:underline mt-1"
-                          >
-                            <Phone className="w-3 h-3" />
-                            <span>Call {store.phone}</span>
-                          </a>
-                        )}
-                      </div>
-                    </div>
-
-                    <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${statusBadge.bg}`}
-                    >
-                      {statusBadge.label}
-                    </span>
-                  </div>
-
-                  {/* Items from this store */}
-                  <div className="space-y-1.5 pl-3 border-l-2 border-emerald-100 text-xs">
-                    {items.map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex justify-between text-slate-700 text-xs py-0.5"
-                      >
-                        <span className="font-medium text-slate-800">
-                          {item.quantity}x {item.product_name} ({item.pack_size})
-                        </span>
-                        <span className="font-bold text-[#0F2747]">
-                          £{Number(item.line_total).toFixed(2)}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Store Subtotal to pay */}
-                  <div className="border-t border-slate-100 pt-2.5 flex items-center justify-between text-xs">
-                    <span className="text-slate-500 font-medium">Pay at this shop counter:</span>
-                    <span className="font-black text-sm text-[#0F2747]">
-                      £{Number(so.subtotal).toFixed(2)}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        {/* Multi-Store Trip Breakdown with Real-time Status Sync */}
+        <LiveOrderTracker
+          checkoutId={checkout.id}
+          pickupTime={checkout.pickup_time}
+          initialStoreOrders={(storeOrders as any) || []}
+        />
 
         {/* Back to Home Button */}
         <div className="pt-2 text-center">

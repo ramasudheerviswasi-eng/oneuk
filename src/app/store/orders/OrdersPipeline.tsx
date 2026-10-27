@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
-import { updateStoreOrderStatus } from "../actions";
+import React, { useState, useEffect, useTransition } from "react";
+import { updateStoreOrderStatus, fetchLatestStoreOrders } from "../actions";
 import {
   ShoppingBag,
   Search,
@@ -16,6 +16,10 @@ import {
   X,
   Loader2,
   DollarSign,
+  Volume2,
+  VolumeX,
+  Bell,
+  Radio,
 } from "lucide-react";
 
 export interface StoreOrderItem {
@@ -42,11 +46,106 @@ export interface StoreOrder {
   order_items: StoreOrderItem[];
 }
 
-export function OrdersPipeline({ initialOrders }: { initialOrders: StoreOrder[] }) {
+function playNewOrderChime() {
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return;
+    const ctx = new AudioContextClass();
+    if (ctx.state === "suspended") {
+      ctx.resume();
+    }
+    const now = ctx.currentTime;
+
+    // First note (587.33 Hz - D5)
+    const osc1 = ctx.createOscillator();
+    const gain1 = ctx.createGain();
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(587.33, now);
+    gain1.gain.setValueAtTime(0.2, now);
+    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+    osc1.connect(gain1);
+    gain1.connect(ctx.destination);
+    osc1.start(now);
+    osc1.stop(now + 0.3);
+
+    // Second note (880 Hz - A5, bright pleasant chime)
+    const osc2 = ctx.createOscillator();
+    const gain2 = ctx.createGain();
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(880, now + 0.15);
+    gain2.gain.setValueAtTime(0.3, now + 0.15);
+    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+    osc2.connect(gain2);
+    gain2.connect(ctx.destination);
+    osc2.start(now + 0.15);
+    osc2.stop(now + 0.55);
+  } catch (err) {
+    console.warn("Audio context chime unavailable:", err);
+  }
+}
+
+export function OrdersPipeline({
+  initialOrders,
+  storeId,
+}: {
+  initialOrders: StoreOrder[];
+  storeId?: string;
+}) {
   const [orders, setOrders] = useState<StoreOrder[]>(initialOrders);
   const [searchCode, setSearchCode] = useState("");
   const [activeTab, setActiveTab] = useState<string>("active");
   const [isPending, startTransition] = useTransition();
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [newOrderAlert, setNewOrderAlert] = useState<string | null>(null);
+
+  // Restore sound preference from localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem("oneuk_store_sound");
+    if (saved !== null) {
+      setSoundEnabled(saved === "true");
+    }
+  }, []);
+
+  const toggleSound = () => {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    localStorage.setItem("oneuk_store_sound", String(next));
+    if (next) {
+      playNewOrderChime();
+    }
+  };
+
+  // Live Auto-Refresh every 8 seconds
+  useEffect(() => {
+    if (!storeId) return;
+
+    const interval = setInterval(async () => {
+      try {
+        const res = await fetchLatestStoreOrders(storeId);
+        if (res.success && res.orders) {
+          setOrders((prevOrders) => {
+            const prevIds = new Set(prevOrders.map((o) => o.id));
+            const newPending = res.orders.filter(
+              (o: StoreOrder) => !prevIds.has(o.id) && o.status === "pending"
+            );
+
+            if (newPending.length > 0) {
+              if (soundEnabled) {
+                playNewOrderChime();
+              }
+              setNewOrderAlert(newPending[0].checkout.pickup_code);
+            }
+            return res.orders;
+          });
+        }
+      } catch (err) {
+        console.warn("Periodic order sync error:", err);
+      }
+    }, 8000);
+
+    return () => clearInterval(interval);
+  }, [storeId, soundEnabled]);
 
   // Optimistic status update
   const handleStatusChange = async (
@@ -95,16 +194,74 @@ export function OrdersPipeline({ initialOrders }: { initialOrders: StoreOrder[] 
 
   return (
     <div className="space-y-4">
-      {/* Search Bar (Search by 4-digit code) */}
-      <div className="relative">
-        <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" />
-        <input
-          type="text"
-          value={searchCode}
-          onChange={(e) => setSearchCode(e.target.value)}
-          placeholder="Search by 4-digit Pickup Code (e.g. 4821) or customer name..."
-          className="w-full bg-white rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 shadow-2xs font-mono transition-all"
-        />
+      {/* Real-time Order Alert Toast Banner */}
+      {newOrderAlert && (
+        <div className="p-3.5 rounded-2xl bg-emerald-600 text-white shadow-lg flex items-center justify-between gap-3 animate-in slide-in-from-top duration-250">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
+              <Bell className="w-4 h-4 text-white animate-bounce" />
+            </div>
+            <div>
+              <p className="text-xs font-bold leading-tight">
+                New Order Received! Code: #{newOrderAlert}
+              </p>
+              <p className="text-[11px] text-emerald-100">
+                Added to your pipeline in real-time. Prepare items for collection.
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={() => setNewOrderAlert(null)}
+            className="p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs font-bold cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Top Controls Bar: Search & Audio Alert Settings */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div className="relative flex-1">
+          <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400 pointer-events-none" />
+          <input
+            type="text"
+            value={searchCode}
+            onChange={(e) => setSearchCode(e.target.value)}
+            placeholder="Search by 4-digit code (e.g. 4821) or customer name..."
+            className="w-full bg-white rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 shadow-2xs font-mono transition-all"
+          />
+        </div>
+
+        <div className="flex items-center gap-2 flex-shrink-0 justify-between sm:justify-start">
+          {/* Live Sync Radar Pill */}
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200/60 text-emerald-800 text-[11px] font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#0B8E3B] animate-pulse" />
+            <span>Live Auto-Sync</span>
+          </div>
+
+          {/* Sound Alert Toggle */}
+          <button
+            type="button"
+            onClick={toggleSound}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold border transition-all cursor-pointer ${
+              soundEnabled
+                ? "bg-[#0B8E3B]/10 border-[#0B8E3B]/30 text-[#0B8E3B] hover:bg-[#0B8E3B]/20"
+                : "bg-slate-100 border-slate-200 text-slate-500 hover:bg-slate-200"
+            }`}
+          >
+            {soundEnabled ? (
+              <>
+                <Volume2 className="w-3.5 h-3.5 text-[#0B8E3B]" />
+                <span>Chime ON</span>
+              </>
+            ) : (
+              <>
+                <VolumeX className="w-3.5 h-3.5 text-slate-400" />
+                <span>Chime Muted</span>
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Status Filter Tabs */}

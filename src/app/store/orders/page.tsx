@@ -50,7 +50,7 @@ export default async function StoreOrdersPage() {
         </p>
       </div>
 
-      <OrdersPipeline initialOrders={(orders as any) || []} />
+      <OrdersPipeline initialOrders={(orders as any) || []} storeId={store.id} />
     </div>
   );
 }
