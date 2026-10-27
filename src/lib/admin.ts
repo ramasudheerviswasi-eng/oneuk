@@ -3,6 +3,7 @@
  */
 export const DESIGNATED_ADMIN_EMAILS: readonly string[] = [
   "hemanth17r@gmail.com",
+  "admin@oneuk.co.uk",
 ];
 
 /**

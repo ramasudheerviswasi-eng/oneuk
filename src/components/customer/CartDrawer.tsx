@@ -123,7 +123,7 @@ export function CartDrawer() {
                         <span className="w-5 h-5 rounded-md bg-[#0F2747] text-white text-[10px] font-black flex items-center justify-center flex-shrink-0">
                           {groupIdx + 1}
                         </span>
-                        <span className="text-xs font-extrabold text-[#0F2747] truncate">
+                        <span className="text-xs font-bold text-[#0F2747] break-words">
                           {group.storeName}
                         </span>
                         <span className="text-[10px] bg-white px-1.5 py-0.5 rounded-md text-slate-500 border border-slate-200/70 font-semibold flex-shrink-0">
@@ -147,7 +147,7 @@ export function CartDrawer() {
                               {getCategoryIcon(item.categoryIcon || "package", "w-4 h-4")}
                             </div>
                             <div className="min-w-0">
-                              <h4 className="text-xs font-bold text-[#0F2747] truncate leading-tight">
+                              <h4 className="text-xs font-bold text-[#0F2747] break-words leading-tight">
                                 {item.name}
                               </h4>
                               <p className="text-[10px] text-slate-400 truncate">
