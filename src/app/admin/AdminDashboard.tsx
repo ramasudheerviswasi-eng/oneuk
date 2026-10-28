@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import { updateStoreApprovalStatus, addMasterProduct, logoutAdmin } from "./actions";
+import {
+  updateStoreApprovalStatus,
+  addMasterProduct,
+  updateMasterProductImage,
+  deleteMasterProduct,
+  logoutAdmin,
+} from "./actions";
 import { getCategoryIcon } from "@/lib/icons";
 import {
   Store,
@@ -21,6 +27,10 @@ import {
   Users,
   X,
   Loader2,
+  Camera,
+  Upload,
+  Image as ImageIcon,
+  Trash2,
 } from "lucide-react";
 
 interface AdminDashboardProps {
@@ -51,6 +61,12 @@ export function AdminDashboard({
   const [newProdCategory, setNewProdCategory] = useState("Dairy & Eggs");
   const [newProdPackSize, setNewProdPackSize] = useState("");
   const [newProdIcon, setNewProdIcon] = useState("package");
+  const [newProdImageFile, setNewProdImageFile] = useState<File | null>(null);
+  const [newProdImageUrl, setNewProdImageUrl] = useState("");
+  const [newProdImagePreview, setNewProdImagePreview] = useState<string | null>(null);
+
+  // Quick photo upload state on catalog rows
+  const [updatingProductId, setUpdatingProductId] = useState<string | null>(null);
 
   // Store status toggle
   const handleToggleStore = async (
@@ -78,6 +94,13 @@ export function AdminDashboard({
     formData.append("packSize", newProdPackSize.trim());
     formData.append("categoryIcon", newProdIcon);
 
+    if (newProdImageFile) {
+      formData.append("imageFile", newProdImageFile);
+    }
+    if (newProdImageUrl.trim()) {
+      formData.append("imageUrl", newProdImageUrl.trim());
+    }
+
     startTransition(async () => {
       const res = await addMasterProduct(formData);
       if (res.success) {
@@ -85,7 +108,46 @@ export function AdminDashboard({
         setNewProdName("");
         setNewProdBrand("");
         setNewProdPackSize("");
-        window.location.reload();
+        setNewProdImageFile(null);
+        setNewProdImageUrl("");
+        setNewProdImagePreview(null);
+        if (res.data?.product) {
+          setProducts((prev) => [res.data!.product, ...prev]);
+        } else {
+          window.location.reload();
+        }
+      } else {
+        alert(res.message);
+      }
+    });
+  };
+
+  // Quick photo upload on existing catalog SKU
+  const handleQuickPhotoUpload = async (productId: string, file: File) => {
+    setUpdatingProductId(productId);
+    const formData = new FormData();
+    formData.append("imageFile", file);
+
+    const res = await updateMasterProductImage(productId, formData);
+    if (res.success && res.data?.imageUrl) {
+      setProducts((prev) =>
+        prev.map((p) =>
+          p.id === productId ? { ...p, image_url: res.data!.imageUrl } : p
+        )
+      );
+    } else {
+      alert(res.message || "Failed to update image.");
+    }
+    setUpdatingProductId(null);
+  };
+
+  // Delete product from master catalog
+  const handleDeleteProduct = async (productId: string, name: string) => {
+    if (!confirm(`Are you sure you want to remove "${name}" from the master catalog?`)) return;
+    startTransition(async () => {
+      const res = await deleteMasterProduct(productId);
+      if (res.success) {
+        setProducts((prev) => prev.filter((p) => p.id !== productId));
       } else {
         alert(res.message);
       }
@@ -317,8 +379,21 @@ export function AdminDashboard({
                 className="p-3.5 sm:p-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0">
-                    {getCategoryIcon(p.category_icon || "package")}
+                  <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/80 p-0.5 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
+                    {p.image_url ? (
+                      <img
+                        src={p.image_url}
+                        alt={p.name}
+                        className="w-full h-full object-contain"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLElement).style.display = "none";
+                        }}
+                      />
+                    ) : (
+                      <span className="text-[#0B8E3B]">
+                        {getCategoryIcon(p.category_icon || "package")}
+                      </span>
+                    )}
                   </div>
                   <div className="min-w-0">
                     <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
@@ -330,9 +405,42 @@ export function AdminDashboard({
                   </div>
                 </div>
 
-                <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
-                  {p.category}
-                </span>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-lg hidden sm:inline-block">
+                    {p.category}
+                  </span>
+
+                  {/* Quick Photo Upload Button */}
+                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors active:scale-95 shadow-2xs">
+                    {updatingProductId === p.id ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-600" />
+                    ) : (
+                      <Camera className="w-3.5 h-3.5 text-slate-500" />
+                    )}
+                    <span className="hidden sm:inline">
+                      {p.image_url ? "Change Photo" : "Upload Photo"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      disabled={updatingProductId === p.id}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) handleQuickPhotoUpload(p.id, file);
+                      }}
+                    />
+                  </label>
+
+                  {/* Delete Product */}
+                  <button
+                    onClick={() => handleDeleteProduct(p.id, p.name)}
+                    className="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                    title="Delete product"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -475,7 +583,7 @@ export function AdminDashboard({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-700">Icon</label>
+                  <label className="block text-xs font-medium text-slate-700">Icon (Fallback)</label>
                   <select
                     value={newProdIcon}
                     onChange={(e) => setNewProdIcon(e.target.value)}
@@ -489,6 +597,57 @@ export function AdminDashboard({
                     <option value="apple">Produce</option>
                   </select>
                 </div>
+              </div>
+
+              {/* Product Packshot Photo Upload */}
+              <div className="pt-1">
+                <label className="block text-xs font-medium text-slate-700">Product Packshot Photo</label>
+                <div className="mt-1.5 flex items-center gap-3">
+                  <div className="w-14 h-14 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
+                    {newProdImagePreview ? (
+                      <img
+                        src={newProdImagePreview}
+                        alt="Preview"
+                        className="w-full h-full object-contain p-1"
+                      />
+                    ) : (
+                      <ImageIcon className="w-6 h-6 text-slate-300" />
+                    )}
+                  </div>
+
+                  <div className="flex-1 space-y-1">
+                    <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+                      <Upload className="w-3.5 h-3.5 text-slate-500" />
+                      <span>Choose Photo</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            setNewProdImageFile(file);
+                            setNewProdImagePreview(URL.createObjectURL(file));
+                          }
+                        }}
+                      />
+                    </label>
+                    <p className="text-[10px] text-slate-400">JPG, PNG, or WebP. Or paste an image URL below:</p>
+                  </div>
+                </div>
+
+                <input
+                  type="url"
+                  placeholder="Or paste image URL (optional)"
+                  value={newProdImageUrl}
+                  onChange={(e) => {
+                    setNewProdImageUrl(e.target.value);
+                    if (!newProdImageFile && e.target.value) {
+                      setNewProdImagePreview(e.target.value);
+                    }
+                  }}
+                  className="mt-2 block w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none placeholder:text-slate-400"
+                />
               </div>
 
               <div className="flex gap-2 pt-2">
