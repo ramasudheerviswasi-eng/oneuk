@@ -5,7 +5,7 @@ export function FeedCardSkeleton() {
     <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden flex flex-col animate-pulse">
       {/* Packshot Image Hero Skeleton */}
       <div className="p-2.5 pb-1">
-        <div className="w-full h-32 sm:h-36 rounded-xl bg-slate-100 flex items-center justify-center relative">
+        <div className="w-full aspect-[4/3] sm:aspect-square max-h-44 sm:max-h-48 rounded-xl bg-slate-100 flex items-center justify-center relative">
           <div className="absolute top-2 left-2 h-4 w-16 bg-slate-200/70 rounded" />
           <div className="w-12 h-12 rounded-lg bg-slate-200/50" />
         </div>

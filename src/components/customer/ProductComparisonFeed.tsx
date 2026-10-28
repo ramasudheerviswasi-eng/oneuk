@@ -67,14 +67,14 @@ function ProductPackshotHero({
 
   if (!src || hasError) {
     return (
-      <div className="w-full h-32 sm:h-36 rounded-xl bg-slate-50/80 border border-slate-100 flex items-center justify-center text-slate-300">
+      <div className="w-full aspect-[4/3] sm:aspect-square max-h-44 sm:max-h-48 rounded-xl bg-slate-50/80 border border-slate-100 flex items-center justify-center text-slate-300">
         {getCategoryIcon(categoryIcon, "w-8 h-8 opacity-40")}
       </div>
     );
   }
 
   return (
-    <div className="w-full h-32 sm:h-36 rounded-xl bg-[#F8FAFC]/70 border border-slate-100/90 p-2.5 flex items-center justify-center overflow-hidden">
+    <div className="w-full aspect-[4/3] sm:aspect-square max-h-44 sm:max-h-48 rounded-xl bg-[#F8FAFC]/80 border border-slate-100/90 p-2.5 flex items-center justify-center overflow-hidden">
       <img
         src={src}
         alt={alt}
