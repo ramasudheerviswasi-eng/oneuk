@@ -196,18 +196,30 @@ export function ImageCropModal({
 
       ctx.restore();
 
-      // Convert to blob (88% quality WebP / JPEG standard)
-      const blob = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob((b) => resolve(b), "image/jpeg", 0.88)
+      // Convert to blob (WebP with JPEG fallback, 82% quality - CivicLens standard)
+      let blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob((b) => resolve(b), "image/webp", 0.82)
       );
+
+      let extension = ".webp";
+      let mimeType = "image/webp";
+
+      if (!blob) {
+        blob = await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob((b) => resolve(b), "image/jpeg", 0.85)
+        );
+        extension = ".jpg";
+        mimeType = "image/jpeg";
+      }
 
       if (!blob) {
         throw new Error("Canvas to blob conversion failed");
       }
 
-      const croppedFileName = file.name.replace(/\.[^/.]+$/, "") + "-square.jpg";
+      const originalBaseName = file.name.replace(/\.[^/.]+$/, "");
+      const croppedFileName = `${originalBaseName}-square${extension}`;
       const croppedFile = new File([blob], croppedFileName, {
-        type: "image/jpeg",
+        type: mimeType,
         lastModified: Date.now(),
       });
 
