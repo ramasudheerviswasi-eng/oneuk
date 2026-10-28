@@ -54,7 +54,7 @@ interface GroupedComparisonProduct {
   listings: NearbyProductRow[];
 }
 
-function ProductPackshotImage({
+function ProductPackshotHero({
   src,
   alt,
   categoryIcon,
@@ -67,20 +67,20 @@ function ProductPackshotImage({
 
   if (!src || hasError) {
     return (
-      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-50 text-[#0B8E3B] flex items-center justify-center flex-shrink-0 border border-slate-100">
-        {getCategoryIcon(categoryIcon, "w-5 h-5")}
+      <div className="w-full h-32 sm:h-36 rounded-xl bg-slate-50/80 border border-slate-100 flex items-center justify-center text-slate-300">
+        {getCategoryIcon(categoryIcon, "w-8 h-8 opacity-40")}
       </div>
     );
   }
 
   return (
-    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-slate-100 p-0.5 flex items-center justify-center flex-shrink-0 shadow-2xs overflow-hidden">
+    <div className="w-full h-32 sm:h-36 rounded-xl bg-[#F8FAFC]/70 border border-slate-100/90 p-2.5 flex items-center justify-center overflow-hidden">
       <img
         src={src}
         alt={alt}
         loading="lazy"
         onError={() => setHasError(true)}
-        className="w-full h-full object-contain"
+        className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
       />
     </div>
   );
@@ -297,10 +297,10 @@ export function ProductComparisonFeed() {
         </div>
       </div>
 
-      {/* Feed Items (Big-Tech Comparison Cards with Just-in-Time Skeletons) */}
+      {/* Feed Items (Blinkit-Style Decluttered Comparison Cards with Just-in-Time Skeletons) */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-          {[1, 2, 3, 4].map((i) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
             <FeedCardSkeleton key={i} />
           ))}
         </div>
@@ -318,154 +318,179 @@ export function ProductComparisonFeed() {
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {displayedProducts.map((group) => {
-            const hasMultipleStores = group.listings.length > 1;
-            const maxSavings = group.maxPrice - group.minPrice;
+              const hasMultipleStores = group.listings.length > 1;
+              const maxSavings = group.maxPrice - group.minPrice;
+              const lowestPrice = Number(group.listings[0]?.price || 0);
 
-            return (
-              <div
-                key={group.masterProductId}
-                className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all overflow-hidden flex flex-col"
-              >
-                {/* Product Header (Single-Axis Alignment, No Truncation) */}
-                <div className="px-3.5 py-3 sm:px-4 sm:py-3.5 border-b border-slate-100 flex items-center justify-between gap-2.5">
-                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                    <ProductPackshotImage
+              return (
+                <div
+                  key={group.masterProductId}
+                  className="group bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-xs hover:border-slate-300 transition-all overflow-hidden flex flex-col"
+                >
+                  {/* Hero Packshot Image with Floating Badges */}
+                  <div className="relative p-2.5 pb-1">
+                    <ProductPackshotHero
                       src={group.imageUrl}
                       alt={group.name}
                       categoryIcon={group.categoryIcon}
                     />
 
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400 leading-tight">
-                        {group.brand} {group.packSize ? `· ${group.packSize}` : ""}
-                      </p>
-                      <h3 className="text-xs sm:text-sm font-bold text-[#0F2747] leading-tight break-words mt-0.5">
-                        {group.name}
-                      </h3>
-                    </div>
+                    {/* Floating Savings Tag */}
+                    {hasMultipleStores && maxSavings > 0 && (
+                      <div className="absolute top-4 left-4 pointer-events-none">
+                        <span className="bg-emerald-50/95 backdrop-blur-xs border border-emerald-200/80 text-[#0B8E3B] text-[9.5px] font-bold px-1.5 py-0.5 rounded shadow-2xs">
+                          Save up to £{maxSavings.toFixed(2)}
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Floating Pack Size Tag */}
+                    {group.packSize && (
+                      <div className="absolute top-4 right-4 pointer-events-none">
+                        <span className="bg-white/95 backdrop-blur-xs border border-slate-200/70 text-slate-500 text-[9.5px] font-medium px-1.5 py-0.5 rounded shadow-2xs">
+                          {group.packSize}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
-                  {/* Savings Tag (Compact Single-Line) */}
-                  {hasMultipleStores && maxSavings > 0 && (
-                    <div className="flex-shrink-0 bg-emerald-50 border border-emerald-200/80 rounded-lg px-2 py-1 text-right">
-                      <span className="text-[10px] font-bold text-[#0B8E3B] whitespace-nowrap block leading-none">
-                        Save £{maxSavings.toFixed(2)}
-                      </span>
-                    </div>
-                  )}
-                </div>
+                  {/* Clean Product Metadata (Small, High-Signal Typography) */}
+                  <div className="px-3 pt-1.5 pb-2">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 leading-tight truncate">
+                      {group.brand}
+                    </p>
+                    <h3
+                      className="text-xs sm:text-[13px] font-bold text-[#0F2747] leading-snug line-clamp-2 mt-0.5"
+                      title={group.name}
+                    >
+                      {group.name}
+                    </h3>
+                  </div>
 
-                {/* Nearby Stores Listings (Single-Axis, Multi-Column Anti-Zigzag Standard) */}
-                <div className="p-2 space-y-1.5 flex-1 flex flex-col justify-start">
-                  {group.listings.map((listing, idx) => {
-                    const isCheapest = idx === 0;
-                    const qtyInCart = getItemQuantity(listing.inventory_id);
+                  {/* Local Store Price Comparison Shelf (Single-Axis, Compact Rows) */}
+                  <div className="p-2 pt-0 space-y-1.5 flex-1 flex flex-col justify-end">
+                    {group.listings.map((listing, idx) => {
+                      const isCheapest = idx === 0;
+                      const priceDiff = idx > 0 ? Number(listing.price) - lowestPrice : 0;
+                      const qtyInCart = getItemQuantity(listing.inventory_id);
 
-                    return (
-                      <div
-                        key={listing.inventory_id}
-                        className={`px-3 py-2 rounded-xl flex items-center justify-between gap-2.5 transition-all border ${
-                          isCheapest
-                            ? "bg-emerald-50/40 border-emerald-200/80 shadow-2xs"
-                            : "bg-white border-slate-200/70 hover:bg-slate-50/80"
-                        }`}
-                      >
-                        {/* Store Info (Icon inline with store name, full name visible) */}
-                        <div className="min-w-0 flex items-center gap-2.5 flex-1">
-                          {listing.store_logo_url ? (
-                            <div className="w-5 h-5 rounded-md bg-white border border-slate-200/80 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
-                              <img
-                                src={listing.store_logo_url}
-                                alt={listing.store_name}
-                                className="w-full h-full object-cover"
+                      return (
+                        <div
+                          key={listing.inventory_id}
+                          className={`px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 transition-all border ${
+                            isCheapest
+                              ? "bg-emerald-50/30 border-emerald-200/70 shadow-2xs"
+                              : "bg-white border-slate-100 hover:border-slate-200/80"
+                          }`}
+                        >
+                          {/* Store Logo & Name */}
+                          <div className="min-w-0 flex items-center gap-2 flex-1">
+                            {listing.store_logo_url ? (
+                              <div className="w-5 h-5 rounded-md bg-white border border-slate-200/70 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
+                                <img
+                                  src={listing.store_logo_url}
+                                  alt={listing.store_name}
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                            ) : (
+                              <Store
+                                className={`w-4 h-4 flex-shrink-0 ${
+                                  isCheapest ? "text-[#0B8E3B]" : "text-slate-400"
+                                }`}
                               />
-                            </div>
-                          ) : (
-                            <Store
-                              className={`w-5 h-5 flex-shrink-0 ${
-                                isCheapest ? "text-[#0B8E3B]" : "text-slate-400"
-                              }`}
-                            />
-                          )}
-                          <div className="min-w-0 flex-1">
-                            <span className="text-xs font-semibold text-[#0F2747] leading-snug break-words block">
-                              {listing.store_name}
-                            </span>
-                            <span className="text-[10px] text-slate-400 font-normal block mt-0.5">
-                              {listing.distance_miles.toFixed(1)} mi away
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Price & Add to Basket Button (Scaled, Compact & Stacked) */}
-                        <div className="flex flex-col items-end justify-center flex-shrink-0 gap-1 pl-2">
-                          <span className="text-xs sm:text-[13px] font-bold text-[#0F2747] leading-none">
-                            £{Number(listing.price).toFixed(2)}
-                          </span>
-
-                          {qtyInCart > 0 ? (
-                            <div className="flex items-center gap-0.5 h-6.5 bg-[#0B8E3B] text-white rounded-lg px-1 shadow-2xs">
-                              <button
-                                onClick={() =>
-                                  updateQuantity(listing.inventory_id, qtyInCart - 1)
-                                }
-                                className="p-0.5 hover:bg-[#087531] rounded active:scale-90 transition-transform cursor-pointer"
-                                aria-label="Decrease quantity"
-                              >
-                                <Minus className="w-2.5 h-2.5" />
-                              </button>
-                              <span className="text-[11px] font-bold px-1 min-w-[12px] text-center">
-                                {qtyInCart}
+                            )}
+                            <div className="min-w-0 flex-1">
+                              <span className="text-[11px] font-semibold text-[#0F2747] leading-tight truncate block">
+                                {listing.store_name}
                               </span>
+                              <span className="text-[9.5px] text-slate-400 font-normal block leading-tight mt-0.5">
+                                {listing.distance_miles.toFixed(1)} mi away
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Price & Difference Badge */}
+                          <div className="flex flex-col items-end justify-center flex-shrink-0 pl-1 text-right">
+                            <span className="text-xs font-bold text-[#0F2747] leading-tight">
+                              £{Number(listing.price).toFixed(2)}
+                            </span>
+                            {isCheapest ? (
+                              <span className="text-[8.5px] font-bold text-[#0B8E3B] bg-emerald-100/70 px-1 py-0.5 rounded mt-0.5 leading-none">
+                                Lowest
+                              </span>
+                            ) : priceDiff > 0 ? (
+                              <span className="text-[9px] font-medium text-slate-400 mt-0.5 leading-none">
+                                +£{priceDiff.toFixed(2)}
+                              </span>
+                            ) : null}
+                          </div>
+
+                          {/* Basket Stepper or Add Button */}
+                          <div className="flex-shrink-0">
+                            {qtyInCart > 0 ? (
+                              <div className="flex items-center gap-0.5 h-6 bg-[#0B8E3B] text-white rounded-lg px-1 shadow-2xs">
+                                <button
+                                  onClick={() =>
+                                    updateQuantity(listing.inventory_id, qtyInCart - 1)
+                                  }
+                                  className="p-0.5 hover:bg-[#087531] rounded active:scale-90 transition-transform cursor-pointer"
+                                  aria-label="Decrease quantity"
+                                >
+                                  <Minus className="w-2.5 h-2.5" />
+                                </button>
+                                <span className="text-[11px] font-bold px-1 min-w-[12px] text-center">
+                                  {qtyInCart}
+                                </span>
+                                <button
+                                  onClick={() =>
+                                    updateQuantity(listing.inventory_id, qtyInCart + 1)
+                                  }
+                                  className="p-0.5 hover:bg-[#087531] rounded active:scale-90 transition-transform cursor-pointer"
+                                  aria-label="Increase quantity"
+                                >
+                                  <Plus className="w-2.5 h-2.5" />
+                                </button>
+                              </div>
+                            ) : (
                               <button
                                 onClick={() =>
-                                  updateQuantity(listing.inventory_id, qtyInCart + 1)
+                                  addItem({
+                                    inventoryId: listing.inventory_id,
+                                    masterProductId: listing.master_product_id,
+                                    name: listing.product_name,
+                                    brand: listing.product_brand,
+                                    packSize: listing.pack_size,
+                                    price: Number(listing.price),
+                                    categoryIcon: listing.category_icon || "package",
+                                    imageUrl: group.imageUrl || listing.image_url || null,
+                                    storeId: listing.store_id,
+                                    storeName: listing.store_name,
+                                    storeAddress: listing.store_address,
+                                    storeLogoUrl: listing.store_logo_url || null,
+                                    distanceMiles: listing.distance_miles,
+                                  })
                                 }
-                                className="p-0.5 hover:bg-[#087531] rounded active:scale-90 transition-transform cursor-pointer"
-                                aria-label="Increase quantity"
+                                className={`h-6 px-2.5 rounded-lg font-semibold text-[11px] transition-all active:scale-95 flex items-center gap-1 shadow-2xs cursor-pointer ${
+                                  isCheapest
+                                    ? "bg-[#0B8E3B] hover:bg-[#087531] text-white"
+                                    : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                                }`}
                               >
                                 <Plus className="w-2.5 h-2.5" />
+                                <span>Add</span>
                               </button>
-                            </div>
-                          ) : (
-                            <button
-                              onClick={() =>
-                                addItem({
-                                  inventoryId: listing.inventory_id,
-                                  masterProductId: listing.master_product_id,
-                                  name: listing.product_name,
-                                  brand: listing.product_brand,
-                                  packSize: listing.pack_size,
-                                  price: Number(listing.price),
-                                  categoryIcon: listing.category_icon || "package",
-                                  imageUrl: group.imageUrl || listing.image_url || null,
-                                  storeId: listing.store_id,
-                                  storeName: listing.store_name,
-                                  storeAddress: listing.store_address,
-                                  storeLogoUrl: listing.store_logo_url || null,
-                                  distanceMiles: listing.distance_miles,
-                                })
-                              }
-                              className={`h-6.5 px-2.5 rounded-lg font-semibold text-[11px] transition-all active:scale-95 flex items-center gap-1 shadow-2xs cursor-pointer ${
-                                isCheapest
-                                  ? "bg-[#0B8E3B] hover:bg-[#087531] text-white"
-                                  : "bg-[#0F2747] hover:bg-slate-800 text-white"
-                              }`}
-                            >
-                              <Plus className="w-3 h-3" />
-                              <span>Add</span>
-                            </button>
-                          )}
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
           </div>
 
           {/* Progressive Just-in-Time Lazy-Loading Sentinel */}
