@@ -10,9 +10,11 @@ export interface CartItem {
   packSize: string;
   price: number;
   categoryIcon: string;
+  imageUrl?: string | null;
   storeId: string;
   storeName: string;
   storeAddress: string;
+  storeLogoUrl?: string | null;
   distanceMiles: number;
   quantity: number;
 }

@@ -29,6 +29,7 @@ interface MasterProduct {
   category: string;
   pack_size: string;
   category_icon: string;
+  image_url?: string | null;
 }
 
 interface InventoryItem {
@@ -284,8 +285,21 @@ export function InventoryManager({
               >
                 {/* Left: Icon & Details */}
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center flex-shrink-0">
-                    {getCategoryIcon(product.category_icon || "package")}
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
+                    {product.image_url ? (
+                      <img
+                        src={product.image_url}
+                        alt={product.name}
+                        className="w-full h-full object-contain p-0.5"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLElement).style.display = "none";
+                        }}
+                      />
+                    ) : (
+                      <span className="text-slate-700">
+                        {getCategoryIcon(product.category_icon || "package")}
+                      </span>
+                    )}
                   </div>
 
                   <div className="min-w-0">
@@ -413,8 +427,21 @@ export function InventoryManager({
             {selectedProduct ? (
               <div className="p-5 space-y-4">
                 <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#0B8E3B] text-white flex items-center justify-center flex-shrink-0">
-                    {getCategoryIcon(selectedProduct.category_icon || "package")}
+                  <div className="w-10 h-10 rounded-xl bg-white border border-emerald-100 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
+                    {selectedProduct.image_url ? (
+                      <img
+                        src={selectedProduct.image_url}
+                        alt={selectedProduct.name}
+                        className="w-full h-full object-contain p-0.5"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLElement).style.display = "none";
+                        }}
+                      />
+                    ) : (
+                      <span className="text-[#0B8E3B]">
+                        {getCategoryIcon(selectedProduct.category_icon || "package")}
+                      </span>
+                    )}
                   </div>
                   <div>
                     <h4 className="text-sm font-extrabold text-[#0F2747]">
@@ -508,8 +535,21 @@ export function InventoryManager({
                         className="p-2.5 flex items-center justify-between hover:bg-slate-50 rounded-xl transition-colors"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-8 h-8 rounded-lg bg-slate-100 text-[#0B8E3B] flex items-center justify-center flex-shrink-0">
-                            {getCategoryIcon(product.category_icon || "package", "w-4 h-4")}
+                          <div className="w-8 h-8 rounded-lg bg-white border border-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
+                            {product.image_url ? (
+                              <img
+                                src={product.image_url}
+                                alt={product.name}
+                                className="w-full h-full object-contain p-0.5"
+                                onError={(e) => {
+                                  (e.currentTarget as HTMLElement).style.display = "none";
+                                }}
+                              />
+                            ) : (
+                              <span className="text-[#0B8E3B]">
+                                {getCategoryIcon(product.category_icon || "package", "w-4 h-4")}
+                              </span>
+                            )}
                           </div>
                           <div className="min-w-0">
                             <h4 className="text-xs font-bold text-[#0F2747] truncate">

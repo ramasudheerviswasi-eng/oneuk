@@ -31,11 +31,13 @@ interface NearbyProductRow {
   category: string;
   pack_size: string;
   category_icon: string;
+  image_url: string | null;
   price: number;
   is_available: boolean;
   store_id: string;
   store_name: string;
   store_address: string;
+  store_logo_url: string | null;
   distance_miles: number;
 }
 
@@ -46,9 +48,42 @@ interface GroupedComparisonProduct {
   category: string;
   packSize: string;
   categoryIcon: string;
+  imageUrl?: string | null;
   minPrice: number;
   maxPrice: number;
   listings: NearbyProductRow[];
+}
+
+function ProductPackshotImage({
+  src,
+  alt,
+  categoryIcon,
+}: {
+  src?: string | null;
+  alt: string;
+  categoryIcon: string;
+}) {
+  const [hasError, setHasError] = useState(false);
+
+  if (!src || hasError) {
+    return (
+      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-50 text-[#0B8E3B] flex items-center justify-center flex-shrink-0 border border-slate-100">
+        {getCategoryIcon(categoryIcon, "w-5 h-5")}
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-slate-100 p-0.5 flex items-center justify-center flex-shrink-0 shadow-2xs overflow-hidden">
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onError={() => setHasError(true)}
+        className="w-full h-full object-contain"
+      />
+    </div>
+  );
 }
 
 export function ProductComparisonFeed() {
@@ -90,7 +125,7 @@ export function ProductComparisonFeed() {
 
     async function fetchProducts() {
       try {
-        const { data, error } = await supabase.rpc("search_nearby_products", {
+        const { data, error } = await supabase.rpc("search_nearby_products_v2", {
           user_lat: location!.lat,
           user_lng: location!.lng,
           radius_miles: radiusMiles,
@@ -104,7 +139,7 @@ export function ProductComparisonFeed() {
         }
 
         if (isMounted) {
-          setRawProducts(data || []);
+          setRawProducts((data as unknown as NearbyProductRow[]) || []);
           setLoading(false);
         }
       } catch (err) {
@@ -142,6 +177,7 @@ export function ProductComparisonFeed() {
           category: row.category,
           packSize: row.pack_size,
           categoryIcon: row.category_icon || "package",
+          imageUrl: row.image_url || null,
           minPrice: Number(row.price),
           maxPrice: Number(row.price),
           listings: [],
@@ -295,9 +331,11 @@ export function ProductComparisonFeed() {
                 {/* Product Header (Single-Axis Alignment, No Truncation) */}
                 <div className="px-3.5 py-3 sm:px-4 sm:py-3.5 border-b border-slate-100 flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                    <div className="w-9 h-9 rounded-xl bg-slate-50 text-[#0B8E3B] flex items-center justify-center flex-shrink-0 border border-slate-100">
-                      {getCategoryIcon(group.categoryIcon, "w-4 h-4")}
-                    </div>
+                    <ProductPackshotImage
+                      src={group.imageUrl}
+                      alt={group.name}
+                      categoryIcon={group.categoryIcon}
+                    />
 
                     <div className="min-w-0 flex-1">
                       <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400 leading-tight">
@@ -336,11 +374,21 @@ export function ProductComparisonFeed() {
                       >
                         {/* Store Info (Icon inline with store name, full name visible) */}
                         <div className="min-w-0 flex items-center gap-2.5 flex-1">
-                          <Store
-                            className={`w-5 h-5 flex-shrink-0 ${
-                              isCheapest ? "text-[#0B8E3B]" : "text-slate-400"
-                            }`}
-                          />
+                          {listing.store_logo_url ? (
+                            <div className="w-5 h-5 rounded-md bg-white border border-slate-200/80 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
+                              <img
+                                src={listing.store_logo_url}
+                                alt={listing.store_name}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                          ) : (
+                            <Store
+                              className={`w-5 h-5 flex-shrink-0 ${
+                                isCheapest ? "text-[#0B8E3B]" : "text-slate-400"
+                              }`}
+                            />
+                          )}
                           <div className="min-w-0 flex-1">
                             <span className="text-xs font-semibold text-[#0F2747] leading-snug break-words block">
                               {listing.store_name}
@@ -392,9 +440,11 @@ export function ProductComparisonFeed() {
                                   packSize: listing.pack_size,
                                   price: Number(listing.price),
                                   categoryIcon: listing.category_icon || "package",
+                                  imageUrl: group.imageUrl || listing.image_url || null,
                                   storeId: listing.store_id,
                                   storeName: listing.store_name,
                                   storeAddress: listing.store_address,
+                                  storeLogoUrl: listing.store_logo_url || null,
                                   distanceMiles: listing.distance_miles,
                                 })
                               }

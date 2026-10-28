@@ -143,8 +143,21 @@ export function CartDrawer() {
                           className="py-2 px-2 flex items-center justify-between gap-2.5"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-100 text-[#0B8E3B] flex items-center justify-center flex-shrink-0">
-                              {getCategoryIcon(item.categoryIcon || "package", "w-4 h-4")}
+                            <div className="w-8 h-8 rounded-lg bg-white border border-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
+                              {item.imageUrl ? (
+                                <img
+                                  src={item.imageUrl}
+                                  alt={item.name}
+                                  className="w-full h-full object-contain p-0.5"
+                                  onError={(e) => {
+                                    (e.currentTarget as HTMLElement).style.display = "none";
+                                  }}
+                                />
+                              ) : (
+                                <span className="text-[#0B8E3B]">
+                                  {getCategoryIcon(item.categoryIcon || "package", "w-4 h-4")}
+                                </span>
+                              )}
                             </div>
                             <div className="min-w-0">
                               <h4 className="text-xs font-bold text-[#0F2747] break-words leading-tight">

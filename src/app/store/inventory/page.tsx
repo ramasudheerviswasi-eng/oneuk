@@ -29,7 +29,8 @@ export default async function StoreInventoryPage() {
         brand,
         category,
         pack_size,
-        category_icon
+        category_icon,
+        image_url
       )
     `)
     .eq("store_id", store.id)

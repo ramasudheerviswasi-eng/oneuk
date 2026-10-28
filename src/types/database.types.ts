@@ -52,6 +52,7 @@ export type Database = {
           category_icon: string;
           created_at: string;
           id: string;
+          image_url: string | null;
           name: string;
           pack_size: string;
         };
@@ -61,6 +62,7 @@ export type Database = {
           category_icon?: string;
           created_at?: string;
           id?: string;
+          image_url?: string | null;
           name: string;
           pack_size: string;
         };
@@ -70,6 +72,7 @@ export type Database = {
           category_icon?: string;
           created_at?: string;
           id?: string;
+          image_url?: string | null;
           name?: string;
           pack_size?: string;
         };
@@ -258,6 +261,7 @@ export type Database = {
           id: string;
           lat: number;
           lng: number;
+          logo_url: string | null;
           name: string;
           owner_id: string | null;
           phone: string;
@@ -273,6 +277,7 @@ export type Database = {
           id?: string;
           lat: number;
           lng: number;
+          logo_url?: string | null;
           name: string;
           owner_id?: string | null;
           phone: string;
@@ -288,6 +293,7 @@ export type Database = {
           id?: string;
           lat?: number;
           lng?: number;
+          logo_url?: string | null;
           name?: string;
           owner_id?: string | null;
           phone?: string;
@@ -338,6 +344,31 @@ export type Database = {
           product_name: string;
           store_address: string;
           store_id: string;
+          store_name: string;
+        }[];
+      };
+      search_nearby_products_v2: {
+        Args: {
+          radius_miles?: number;
+          search_term?: string;
+          user_lat: number;
+          user_lng: number;
+        };
+        Returns: {
+          category: string;
+          category_icon: string;
+          distance_miles: number;
+          image_url: string | null;
+          inventory_id: string;
+          is_available: boolean;
+          master_product_id: string;
+          pack_size: string;
+          price: number;
+          product_brand: string;
+          product_name: string;
+          store_address: string;
+          store_id: string;
+          store_logo_url: string | null;
           store_name: string;
         }[];
       };
