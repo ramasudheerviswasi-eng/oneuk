@@ -27,7 +27,7 @@ export function StoreHeader({ store }: StoreHeaderProps) {
               <h1 className="text-base font-bold text-slate-900 leading-tight">
                 {store.name}
               </h1>
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-100 text-emerald-800">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold capitalize bg-emerald-50 text-emerald-800 border border-emerald-200/60">
                 {store.status}
               </span>
             </div>

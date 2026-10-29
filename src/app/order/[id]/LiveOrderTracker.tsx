@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { getCheckoutStatus } from "@/app/checkout/actions";
+import { getCheckoutStatus, cancelCustomerCheckoutAction } from "@/app/checkout/actions";
 import {
   MapPin,
   Phone,
@@ -9,8 +9,9 @@ import {
   CheckCircle2,
   PackageCheck,
   AlertCircle,
-  Radio,
+  Truck,
   Sparkles,
+  XCircle,
 } from "lucide-react";
 
 export interface OrderItem {
@@ -25,7 +26,7 @@ export interface OrderItem {
 
 export interface StoreOrder {
   id: string;
-  status: "pending" | "accepted" | "ready" | "completed" | "rejected";
+  status: "pending" | "accepted" | "ready" | "out_for_delivery" | "completed" | "rejected";
   subtotal: number;
   rejection_reason?: string | null;
   stores?: {
@@ -42,17 +43,62 @@ export interface StoreOrder {
 interface LiveOrderTrackerProps {
   checkoutId: string;
   pickupTime: string;
+  orderType?: "pickup" | "delivery";
+  deliveryAddress?: string;
+  deliveryFee?: number;
   initialStoreOrders: StoreOrder[];
 }
 
 export function LiveOrderTracker({
   checkoutId,
   pickupTime,
+  orderType = "pickup",
+  deliveryAddress,
+  deliveryFee = 0,
   initialStoreOrders,
 }: LiveOrderTrackerProps) {
   const [storeOrders, setStoreOrders] = useState<StoreOrder[]>(initialStoreOrders);
-  const [readyAlertStore, setReadyAlertStore] = useState<string | null>(null);
-  const [lastChecked, setLastChecked] = useState<string>("Just now");
+  const [readyAlert, setReadyAlert] = useState<string | null>(null);
+  const [cancelLoading, setCancelLoading] = useState(false);
+  const [cancelError, setCancelError] = useState<string | null>(null);
+  const isDelivery = orderType === "delivery";
+
+  const handleCancelOrder = async () => {
+    if (
+      !window.confirm(
+        "Are you sure you want to cancel your order? This will cancel items across all shops."
+      )
+    ) {
+      return;
+    }
+
+    setCancelLoading(true);
+    setCancelError(null);
+    try {
+      const res = await cancelCustomerCheckoutAction(checkoutId);
+      if (res.success) {
+        setStoreOrders((prev) =>
+          prev.map((so) => ({
+            ...so,
+            status: "rejected" as const,
+            rejection_reason: "Cancelled by customer",
+          }))
+        );
+      } else {
+        setCancelError(res.message || "Failed to cancel order.");
+      }
+    } catch (err: any) {
+      setCancelError(err?.message || "Failed to cancel order.");
+    } finally {
+      setCancelLoading(false);
+    }
+  };
+
+  const isCancellable =
+    storeOrders.length > 0 &&
+    storeOrders.every((so) => so.status === "pending" || so.status === "accepted");
+  const allRejected =
+    storeOrders.length > 0 && storeOrders.every((so) => so.status === "rejected");
 
   useEffect(() => {
     if (!checkoutId) return;
@@ -62,17 +108,20 @@ export function LiveOrderTracker({
         const res = await getCheckoutStatus(checkoutId);
         if (res.success && res.storeOrders && res.storeOrders.length > 0) {
           setStoreOrders((prevOrders) => {
-            // Check if any order newly flipped to "ready"
+            // Check for status flips to "ready" or "out_for_delivery"
             res.storeOrders.forEach((newOrder: any) => {
               const prev = prevOrders.find((p) => p.id === newOrder.id);
-              if (prev && prev.status !== "ready" && newOrder.status === "ready") {
-                const storeName = newOrder.stores?.name || "A store";
-                setReadyAlertStore(storeName);
+              if (prev && prev.status !== newOrder.status) {
+                if (newOrder.status === "out_for_delivery") {
+                  setReadyAlert("🚚 Driver is on the way with your order! Arriving shortly.");
+                } else if (newOrder.status === "ready" && !isDelivery) {
+                  const storeName = newOrder.stores?.name || "A store";
+                  setReadyAlert(`🛍️ ${storeName} has packed your bag and it's ready at the counter!`);
+                }
               }
             });
             return res.storeOrders as StoreOrder[];
           });
-          setLastChecked("Just now");
         }
       } catch (err) {
         console.warn("Live status poll error:", err);
@@ -80,28 +129,27 @@ export function LiveOrderTracker({
     }, 6000); // Poll every 6 seconds
 
     return () => clearInterval(interval);
-  }, [checkoutId]);
+  }, [checkoutId, isDelivery]);
+
+  const anyOutForDelivery = storeOrders.some((so) => so.status === "out_for_delivery");
+  const allCompleted = storeOrders.length > 0 && storeOrders.every((so) => so.status === "completed");
 
   return (
     <div className="space-y-3">
-      {/* Real-time Ready Alert Banner */}
-      {readyAlertStore && (
+      {/* Real-time Alert Banner */}
+      {readyAlert && (
         <div className="p-3.5 rounded-2xl bg-emerald-600 text-white shadow-lg flex items-center justify-between gap-3 animate-in slide-in-from-top duration-300">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
               <Sparkles className="w-4 h-4 text-white animate-spin" />
             </div>
             <div>
-              <p className="text-xs font-bold leading-tight">
-                Bag Packed & Ready for Pickup!
-              </p>
-              <p className="text-[11px] text-emerald-100">
-                <strong>{readyAlertStore}</strong> has prepared your items at the counter.
-              </p>
+              <p className="text-xs font-bold leading-tight">Live Status Update</p>
+              <p className="text-[11px] text-emerald-100">{readyAlert}</p>
             </div>
           </div>
           <button
-            onClick={() => setReadyAlertStore(null)}
+            onClick={() => setReadyAlert(null)}
             className="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-[11px] font-bold cursor-pointer"
           >
             Got it
@@ -109,11 +157,62 @@ export function LiveOrderTracker({
         </div>
       )}
 
-      {/* Header with Live Radar Pulse */}
+      {/* Driver On The Way Hero Banner */}
+      {anyOutForDelivery && (
+        <div className="p-4 rounded-2xl bg-purple-50 border-2 border-purple-400 flex items-center gap-3.5 shadow-sm animate-pulse">
+          <div className="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center flex-shrink-0 shadow-xs">
+            <Truck className="w-5 h-5" />
+          </div>
+          <div className="space-y-0.5">
+            <h3 className="text-xs font-black uppercase tracking-wider text-purple-900">
+              Driver is on the way!
+            </h3>
+            <p className="text-xs text-purple-800">
+              Your courier is en route to <strong>{deliveryAddress || "your address"}</strong>. Please have your contactless card or phone ready.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Completed Banner */}
+      {allCompleted && (
+        <div className="p-4 rounded-2xl bg-slate-900 text-white flex items-center gap-3.5 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-[#0B8E3B] text-white flex items-center justify-center flex-shrink-0">
+            <CheckCircle2 className="w-5 h-5" />
+          </div>
+          <div className="space-y-0.5">
+            <h3 className="text-xs font-black uppercase tracking-wider text-emerald-400">
+              {isDelivery ? "Order Delivered & Paid" : "Order Collected & Paid"}
+            </h3>
+            <p className="text-xs text-slate-300">
+              Thank you for shopping local with OneUK!
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Cancelled Banner */}
+      {allRejected && (
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 flex items-center gap-3.5 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center flex-shrink-0">
+            <XCircle className="w-5 h-5" />
+          </div>
+          <div className="space-y-0.5">
+            <h3 className="text-xs font-black uppercase tracking-wider text-rose-900">
+              Order Cancelled
+            </h3>
+            <p className="text-xs text-rose-800">
+              {storeOrders[0]?.rejection_reason || "This order was cancelled and will not be prepared or delivered."}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Header with Live Sync Indicator */}
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            Your Collection Stops ({storeOrders.length})
+            {isDelivery ? `Stores Fulfilling Your Delivery (${storeOrders.length})` : `Collection Stops (${storeOrders.length})`}
           </h2>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0B8E3B] animate-pulse" />
@@ -122,7 +221,7 @@ export function LiveOrderTracker({
         </div>
         <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
           <Clock className="w-3.5 h-3.5 text-slate-400" />
-          Pickup: {pickupTime}
+          {isDelivery ? `Window: ${pickupTime}` : `Pickup: ${pickupTime}`}
         </span>
       </div>
 
@@ -133,10 +232,16 @@ export function LiveOrderTracker({
           const items = so.order_items || [];
 
           const statusBadge =
-            so.status === "ready"
+            so.status === "out_for_delivery"
+              ? {
+                  bg: "bg-purple-100 text-purple-900 border-purple-300 font-black animate-pulse",
+                  label: "Driver on the way",
+                  icon: Truck,
+                }
+              : so.status === "ready"
               ? {
                   bg: "bg-emerald-100 text-emerald-900 border-emerald-300 font-black",
-                  label: "Ready for Pickup",
+                  label: isDelivery ? "Packed for Courier" : "Ready for Pickup",
                   icon: CheckCircle2,
                 }
               : so.status === "accepted"
@@ -148,7 +253,7 @@ export function LiveOrderTracker({
               : so.status === "completed"
               ? {
                   bg: "bg-slate-100 text-slate-700 border-slate-200 font-bold",
-                  label: "Collected",
+                  label: isDelivery ? "Delivered" : "Collected",
                   icon: CheckCircle2,
                 }
               : so.status === "rejected"
@@ -169,7 +274,9 @@ export function LiveOrderTracker({
             <div
               key={so.id}
               className={`bg-white rounded-2xl border p-4 shadow-2xs space-y-3 transition-all ${
-                so.status === "ready"
+                so.status === "out_for_delivery"
+                  ? "border-purple-400 ring-2 ring-purple-400/20 shadow-xs"
+                  : so.status === "ready"
                   ? "border-emerald-400 ring-2 ring-emerald-400/20 shadow-xs"
                   : "border-slate-200/90"
               }`}
@@ -224,9 +331,11 @@ export function LiveOrderTracker({
                 ))}
               </div>
 
-              {/* Store Subtotal to pay */}
+              {/* Subtotal */}
               <div className="border-t border-slate-100 pt-2.5 flex items-center justify-between text-xs">
-                <span className="text-slate-500 font-medium">Pay at this shop counter:</span>
+                <span className="text-slate-500 font-medium">
+                  {isDelivery ? "Items Subtotal:" : "Pay at this shop counter:"}
+                </span>
                 <span className="font-black text-sm text-[#0F2747]">
                   £{Number(so.subtotal).toFixed(2)}
                 </span>
@@ -235,6 +344,22 @@ export function LiveOrderTracker({
           );
         })}
       </div>
+
+      {/* Customer Cancel Action (Time-gated to pending / accepted state) */}
+      {isCancellable && (
+        <div className="pt-2 text-center space-y-1.5">
+          <button
+            onClick={handleCancelOrder}
+            disabled={cancelLoading}
+            className="text-xs font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-4 py-2 rounded-xl transition-all cursor-pointer active:scale-95 disabled:opacity-50 border border-rose-200/60 shadow-2xs"
+          >
+            {cancelLoading ? "Cancelling order..." : "Cancel this order"}
+          </button>
+          {cancelError && (
+            <p className="text-[11px] text-rose-500 font-medium">{cancelError}</p>
+          )}
+        </div>
+      )}
     </div>
   );
 }

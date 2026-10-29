@@ -9,13 +9,13 @@ export default function CustomerHomePage() {
     <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
       <CustomerHeader />
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-24 md:pb-8">
         {/* Direct Functional Command Center: Search, Categories & Price Comparison Feed */}
         <ProductComparisonFeed />
       </main>
 
       {/* Discrete Big-Tech Utility Footer with Differentiated Portal CTAs */}
-      <footer className="border-t border-slate-200/80 bg-white py-5 text-xs">
+      <footer className="border-t border-slate-200/80 bg-white py-5 text-xs pb-24 md:pb-5">
         <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-slate-400 font-medium text-xs">
             © OneUK • Hyperlocal Click & Collect

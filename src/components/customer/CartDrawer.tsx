@@ -218,7 +218,7 @@ export function CartDrawer() {
                 <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70 flex items-start gap-2.5 text-[11px] text-amber-900">
                   <ShieldAlert className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>Zero online charges.</strong> Pay in-store at each shop counter. Your order is split so each shop prepares your items ahead.
+                    <strong>Zero online charges.</strong> Choose store pickup (pay at till) or local doorstep delivery (pay driver via card reader).
                   </span>
                 </div>
 
@@ -238,7 +238,7 @@ export function CartDrawer() {
                   onClick={() => setIsCartOpen(false)}
                   className="w-full py-3.5 px-4 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-extrabold text-sm shadow-md hover:shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <span>Proceed to Collection</span>
+                  <span>Proceed to Checkout</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

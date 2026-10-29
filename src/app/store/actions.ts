@@ -271,7 +271,7 @@ export async function createAndAttachCustomProduct(
  */
 export async function updateStoreOrderStatus(
   orderId: string,
-  newStatus: "pending" | "accepted" | "ready" | "completed" | "rejected",
+  newStatus: "pending" | "accepted" | "ready" | "out_for_delivery" | "completed" | "rejected",
   rejectionReason?: string
 ): Promise<ActionResult> {
   const store = await getCurrentStore();
@@ -322,7 +322,12 @@ export async function fetchLatestStoreOrders(storeId: string) {
         pickup_code,
         customer_name,
         customer_phone,
-        pickup_time
+        pickup_time,
+        order_type,
+        delivery_address,
+        delivery_postcode,
+        delivery_fee,
+        grand_total
       ),
       order_items (
         id,
@@ -342,3 +347,32 @@ export async function fetchLatestStoreOrders(storeId: string) {
 
   return { success: true, orders: orders as any || [] };
 }
+
+/**
+ * JIT search canonical master catalog for inventory addition.
+ * Loads on-demand only when store owner searches or opens product picker.
+ */
+export async function searchMasterCatalogAction(
+  searchTerm?: string,
+  limit = 50
+): Promise<ActionResult<any[]>> {
+  const supabase = await createClient();
+  let query = supabase
+    .from("master_products")
+    .select("id, name, brand, category, pack_size, category_icon, image_url")
+    .order("category", { ascending: true })
+    .order("name", { ascending: true });
+
+  if (searchTerm && searchTerm.trim()) {
+    const term = `%${searchTerm.trim()}%`;
+    query = query.or(`name.ilike.${term},brand.ilike.${term},category.ilike.${term}`);
+  }
+
+  const { data, error } = await query.limit(limit);
+  if (error) {
+    return { success: false, message: error.message, data: [] };
+  }
+
+  return { success: true, data: data || [] };
+}
+

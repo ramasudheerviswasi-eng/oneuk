@@ -47,8 +47,7 @@ export default async function StoreOrdersPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg sm:text-xl font-extrabold text-[#0F2747]">Customer Pickups</h1>
-          <p className="text-[11px] text-slate-400">Live queue & counter collection</p>
+          <h1 className="text-lg sm:text-xl font-extrabold text-[#0F2747]">Orders</h1>
         </div>
 
         <Link

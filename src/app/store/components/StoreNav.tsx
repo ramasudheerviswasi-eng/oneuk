@@ -18,29 +18,29 @@ export function StoreNav({}: StoreNavProps) {
 
   const navItems = [
     {
-      label: "Stock",
-      fullLabel: "Inventory Shelf",
+      label: "Inventory",
+      fullLabel: "Inventory",
       href: "/store/inventory",
       icon: Package,
       active: pathname === "/store/inventory" || pathname === "/store",
     },
     {
       label: "Orders",
-      fullLabel: "Pickup Orders",
+      fullLabel: "Orders",
       href: "/store/orders",
       icon: ShoppingBag,
       active: pathname.startsWith("/store/orders"),
     },
     {
-      label: "Scan QR",
-      fullLabel: "Till & Scanner",
+      label: "Scan",
+      fullLabel: "Scan QR",
       href: "/store/verify",
       icon: QrCode,
       active: pathname.startsWith("/store/verify"),
     },
     {
       label: "Store",
-      fullLabel: "Store Details",
+      fullLabel: "Store",
       href: "/store/profile",
       icon: Store,
       active: pathname.startsWith("/store/profile"),

@@ -22,6 +22,10 @@ export type Database = {
           pickup_code: string;
           pickup_time: string;
           user_id: string | null;
+          order_type: "pickup" | "delivery";
+          delivery_address: string | null;
+          delivery_postcode: string | null;
+          delivery_fee: number;
         };
         Insert: {
           created_at?: string;
@@ -32,6 +36,10 @@ export type Database = {
           pickup_code: string;
           pickup_time: string;
           user_id?: string | null;
+          order_type?: "pickup" | "delivery";
+          delivery_address?: string | null;
+          delivery_postcode?: string | null;
+          delivery_fee?: number;
         };
         Update: {
           created_at?: string;
@@ -42,6 +50,40 @@ export type Database = {
           pickup_code?: string;
           pickup_time?: string;
           user_id?: string | null;
+          order_type?: "pickup" | "delivery";
+          delivery_address?: string | null;
+          delivery_postcode?: string | null;
+          delivery_fee?: number;
+        };
+        Relationships: [];
+      };
+      marketplace_settings: {
+        Row: {
+          id: string;
+          delivery_enabled: boolean;
+          delivery_fee: number;
+          free_delivery_threshold: number;
+          max_delivery_radius_miles: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          delivery_enabled?: boolean;
+          delivery_fee?: number;
+          free_delivery_threshold?: number;
+          max_delivery_radius_miles?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          delivery_enabled?: boolean;
+          delivery_fee?: number;
+          free_delivery_threshold?: number;
+          max_delivery_radius_miles?: number;
+          created_at?: string;
+          updated_at?: string;
         };
         Relationships: [];
       };
@@ -405,9 +447,28 @@ export type Database = {
           is_new?: boolean;
         };
       };
+      get_customer_checkout_pass: {
+        Args: {
+          p_checkout_id: string;
+        };
+        Returns: Json;
+      };
+      search_customer_orders: {
+        Args: {
+          p_query: string;
+        };
+        Returns: Json;
+      };
+      cancel_customer_checkout: {
+        Args: {
+          p_checkout_id: string;
+          p_reason?: string;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
-      order_status: "pending" | "accepted" | "ready" | "completed" | "rejected";
+      order_status: "pending" | "accepted" | "ready" | "out_for_delivery" | "completed" | "rejected";
       store_status: "pending" | "approved" | "suspended";
       user_role: "customer" | "store_owner" | "admin";
     };

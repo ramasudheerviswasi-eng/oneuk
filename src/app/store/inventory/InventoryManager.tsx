@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState, useEffect, useTransition } from "react";
 import {
   addInventoryItem,
   toggleInventoryStock,
   updateInventoryPrice,
   deleteInventoryItem,
   createAndAttachCustomProduct,
+  searchMasterCatalogAction,
 } from "../actions";
 import { getCategoryIcon } from "@/lib/icons";
 import {
@@ -43,13 +44,13 @@ interface InventoryItem {
 interface InventoryManagerProps {
   storeId: string;
   initialInventory: any[];
-  masterProducts: MasterProduct[];
+  masterProducts?: MasterProduct[];
 }
 
 export function InventoryManager({
   storeId,
   initialInventory,
-  masterProducts,
+  masterProducts = [],
 }: InventoryManagerProps) {
   const [inventory, setInventory] = useState<InventoryItem[]>(initialInventory);
   const [searchTerm, setSearchTerm] = useState("");
@@ -60,6 +61,10 @@ export function InventoryManager({
   const [catalogSearch, setCatalogSearch] = useState("");
   const [selectedProduct, setSelectedProduct] = useState<MasterProduct | null>(null);
   const [priceInput, setPriceInput] = useState("");
+
+  // JIT Master Catalog State
+  const [catalogProducts, setCatalogProducts] = useState<MasterProduct[]>(masterProducts);
+  const [isCatalogLoading, setIsCatalogLoading] = useState(false);
 
   // Custom Product Creation
   const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
@@ -76,16 +81,42 @@ export function InventoryManager({
   // Existing product IDs already on shelf
   const stockedProductIds = new Set(inventory.map((item) => item.master_product_id));
 
-  // Filtered master catalog for adding
-  const filteredCatalog = masterProducts.filter((product) => {
-    if (stockedProductIds.has(product.id)) return false;
-    const term = catalogSearch.toLowerCase();
-    return (
-      product.name.toLowerCase().includes(term) ||
-      product.brand.toLowerCase().includes(term) ||
-      product.category.toLowerCase().includes(term)
+  // Load master catalog JIT on modal open or search input
+  useEffect(() => {
+    if (!isAddModalOpen) return;
+
+    let isMounted = true;
+    const fetchCatalog = async () => {
+      setIsCatalogLoading(true);
+      try {
+        const res = await searchMasterCatalogAction(catalogSearch);
+        if (isMounted && res.success && res.data) {
+          setCatalogProducts(res.data);
+        }
+      } catch (err) {
+        console.error("Error fetching catalog JIT:", err);
+      } finally {
+        if (isMounted) setIsCatalogLoading(false);
+      }
+    };
+
+    const timer = setTimeout(
+      () => {
+        fetchCatalog();
+      },
+      catalogSearch ? 200 : 0
     );
-  });
+
+    return () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
+  }, [isAddModalOpen, catalogSearch]);
+
+  // Filtered master catalog for adding (excluding items already on shelf)
+  const filteredCatalog = catalogProducts.filter(
+    (product) => !stockedProductIds.has(product.id)
+  );
 
   // Filtered active inventory for display
   const filteredInventory = inventory.filter((item) => {
@@ -515,7 +546,12 @@ export function InventoryManager({
                 </div>
 
                 <div className="flex-1 overflow-y-auto divide-y divide-slate-100 p-2 max-h-96">
-                  {filteredCatalog.length === 0 ? (
+                  {isCatalogLoading && filteredCatalog.length === 0 ? (
+                    <div className="p-8 text-center text-xs text-slate-500 space-y-2">
+                      <Loader2 className="w-5 h-5 animate-spin text-[#0B8E3B] mx-auto" />
+                      <p>Searching canonical catalog...</p>
+                    </div>
+                  ) : filteredCatalog.length === 0 ? (
                     <div className="p-6 text-center text-xs text-slate-500 space-y-2">
                       <p>No unstocked items match "{catalogSearch}".</p>
                       <button

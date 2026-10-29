@@ -20,6 +20,8 @@ import {
   VolumeX,
   Bell,
   Radio,
+  Truck,
+  MapPin,
 } from "lucide-react";
 
 export interface StoreOrderItem {
@@ -33,7 +35,7 @@ export interface StoreOrderItem {
 
 export interface StoreOrder {
   id: string;
-  status: "pending" | "accepted" | "ready" | "completed" | "rejected";
+  status: "pending" | "accepted" | "ready" | "out_for_delivery" | "completed" | "rejected";
   subtotal: number;
   rejection_reason?: string | null;
   created_at: string;
@@ -42,6 +44,11 @@ export interface StoreOrder {
     customer_name: string;
     customer_phone: string;
     pickup_time: string;
+    order_type?: "pickup" | "delivery";
+    delivery_address?: string | null;
+    delivery_postcode?: string | null;
+    delivery_fee?: number;
+    grand_total?: number;
   };
   order_items: StoreOrderItem[];
 }
@@ -150,7 +157,7 @@ export function OrdersPipeline({
   // Optimistic status update
   const handleStatusChange = async (
     orderId: string,
-    newStatus: "pending" | "accepted" | "ready" | "completed" | "rejected",
+    newStatus: "pending" | "accepted" | "ready" | "out_for_delivery" | "completed" | "rejected",
     reason?: string
   ) => {
     setOrders((prev) =>
@@ -181,7 +188,12 @@ export function OrdersPipeline({
 
     // Tab filter
     if (activeTab === "active") {
-      return order.status === "pending" || order.status === "accepted" || order.status === "ready";
+      return (
+        order.status === "pending" ||
+        order.status === "accepted" ||
+        order.status === "ready" ||
+        order.status === "out_for_delivery"
+      );
     }
     if (activeTab === "pending") return order.status === "pending";
     if (activeTab === "ready") return order.status === "ready";
@@ -203,10 +215,7 @@ export function OrdersPipeline({
             </div>
             <div>
               <p className="text-xs font-bold leading-tight">
-                New Order Received! Code: #{newOrderAlert}
-              </p>
-              <p className="text-[11px] text-emerald-100">
-                Added to your pipeline in real-time. Prepare items for collection.
+                New order #{newOrderAlert}
               </p>
             </div>
           </div>
@@ -365,21 +374,37 @@ export function OrdersPipeline({
                       <span className="font-mono text-xl font-black text-[#0B8E3B] bg-emerald-50 px-2.5 py-0.5 rounded-xl border border-emerald-200/80">
                         #{chk?.pickup_code}
                       </span>
-                      <div>
-                        <h3 className="text-sm font-extrabold text-[#0F2747] leading-tight">
-                          {chk?.customer_name}
-                        </h3>
-                        <p className="text-xs text-slate-500 font-mono mt-0.5 flex items-center gap-1 font-medium">
-                          <Phone className="w-3 h-3 text-slate-400" />
-                          {chk?.customer_phone}
+                      {chk?.order_type === "delivery" ? (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-200/60">
+                          <Truck className="w-3 h-3 text-blue-700" />
+                          <span>Delivery</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+                          <span>Pickup</span>
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-1">
+                      <h3 className="text-sm font-extrabold text-[#0F2747] leading-tight">
+                        {chk?.customer_name}
+                      </h3>
+                      <p className="text-xs text-slate-500 font-mono mt-0.5 flex items-center gap-1 font-medium">
+                        <Phone className="w-3 h-3 text-slate-400" />
+                        {chk?.customer_phone}
+                      </p>
+                      {chk?.order_type === "delivery" && chk.delivery_address && (
+                        <p className="text-xs text-slate-700 font-medium flex items-center gap-1 mt-1 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200">
+                          <MapPin className="w-3 h-3 text-slate-500 flex-shrink-0" />
+                          <span>Drop: {chk.delivery_address}, {chk.delivery_postcode}</span>
                         </p>
-                      </div>
+                      )}
                     </div>
                   </div>
 
                   <div className="text-right">
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block leading-tight">
-                      To Collect
+                    <span className="text-[11px] font-medium text-slate-400 block leading-tight">
+                      To collect
                     </span>
                     <span className="text-lg font-black text-[#0F2747] leading-tight">
                       £{Number(order.subtotal).toFixed(2)}
@@ -387,18 +412,19 @@ export function OrdersPipeline({
                   </div>
                 </div>
 
-                {/* Pickup Time */}
+                {/* Pickup / Delivery Time Window */}
                 <div className="flex items-center gap-1.5 text-xs text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">
                   <Clock className="w-3.5 h-3.5 text-slate-400" />
                   <span>
-                    Estimated Pickup: <strong className="text-[#0F2747]">{chk?.pickup_time}</strong>
+                    {chk?.order_type === "delivery" ? "Delivery window: " : "Pickup: "}
+                    <strong className="text-[#0F2747]">{chk?.pickup_time}</strong>
                   </span>
                 </div>
 
                 {/* Items to Pack */}
                 <div className="border-t border-slate-100 pt-2 space-y-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-                    Items to Pack ({items.length}):
+                  <span className="text-xs font-semibold text-slate-500 block">
+                    Items ({items.length})
                   </span>
                   <div className="space-y-1">
                     {items.map((item) => (
@@ -426,19 +452,21 @@ export function OrdersPipeline({
                   {/* Status Indicator */}
                   <div>
                     <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold capitalize ${
                         order.status === "pending"
-                          ? "bg-amber-100 text-amber-800"
+                          ? "bg-amber-50 text-amber-800 border border-amber-200/60"
                           : order.status === "accepted"
-                          ? "bg-blue-100 text-blue-800"
+                          ? "bg-blue-50 text-blue-800 border border-blue-200/60"
                           : order.status === "ready"
-                          ? "bg-emerald-100 text-emerald-800"
+                          ? "bg-emerald-50 text-emerald-800 border border-emerald-200/60"
+                          : order.status === "out_for_delivery"
+                          ? "bg-purple-50 text-purple-900 border border-purple-200/60"
                           : order.status === "completed"
                           ? "bg-slate-100 text-slate-700"
-                          : "bg-rose-100 text-rose-800"
+                          : "bg-rose-50 text-rose-800 border border-rose-200/60"
                       }`}
                     >
-                      Status: {order.status}
+                      {order.status === "out_for_delivery" ? "With driver" : order.status}
                     </span>
                   </div>
 
@@ -459,7 +487,7 @@ export function OrdersPipeline({
                           className="px-4 py-2 rounded-xl bg-[#0F2747] hover:bg-slate-800 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
-                          Accept & Pack
+                          Accept
                         </button>
                       </>
                     )}
@@ -471,35 +499,87 @@ export function OrdersPipeline({
                         className="px-4 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-bold shadow-xs flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
                       >
                         <PackageCheck className="w-4 h-4" />
-                        Mark Ready for Collection
+                        Mark ready
                       </button>
                     )}
 
                     {order.status === "ready" && (
+                      order.checkout?.order_type === "delivery" ? (
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() => handleStatusChange(order.id, "out_for_delivery")}
+                            disabled={isPending}
+                            className="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                          >
+                            <Truck className="w-3.5 h-3.5" />
+                            <span>Dispatch Driver</span>
+                          </button>
+                          <button
+                            onClick={() => {
+                              if (
+                                confirm(
+                                  `Confirm delivery:\nDid customer receive items and pay £${Number(
+                                    order.subtotal
+                                  ).toFixed(2)}?`
+                                )
+                              ) {
+                                handleStatusChange(order.id, "completed");
+                              }
+                            }}
+                            disabled={isPending}
+                            className="px-3.5 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-bold shadow-xs flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                          >
+                            <CheckCircle className="w-3.5 h-3.5" />
+                            <span>Mark Delivered</span>
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => {
+                            if (
+                              confirm(
+                                `Confirm collection:\nDid customer pay £${Number(
+                                  order.subtotal
+                                ).toFixed(2)} and receive their items?`
+                              )
+                            ) {
+                              handleStatusChange(order.id, "completed");
+                            }
+                          }}
+                          disabled={isPending}
+                          className="px-4 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                        >
+                          <CheckCircle className="w-4 h-4 text-[#A7D949]" />
+                          Complete collection
+                        </button>
+                      )
+                    )}
+
+                    {order.status === "out_for_delivery" && (
                       <button
                         onClick={() => {
                           if (
                             confirm(
-                              `Confirm collection:\nDid customer pay £${Number(
+                              `Confirm delivery:\nDid courier drop off items and collect payment of £${Number(
                                 order.subtotal
-                              ).toFixed(2)} and receive their items?`
+                              ).toFixed(2)}?`
                             )
                           ) {
                             handleStatusChange(order.id, "completed");
                           }
                         }}
                         disabled={isPending}
-                        className="px-4 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
                       >
-                        <CheckCircle className="w-4 h-4 text-[#A7D949]" />
-                        Collect £{Number(order.subtotal).toFixed(2)} & Hand Over
+                        <CheckCircle className="w-4 h-4 text-purple-200" />
+                        Mark Delivered & Paid
                       </button>
                     )}
 
                     {order.status === "completed" && (
                       <span className="text-xs text-slate-400 flex items-center gap-1">
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        Completed & Paid
+                        {order.checkout?.order_type === "delivery" ? "Delivered" : "Collected"}
                       </span>
                     )}
 

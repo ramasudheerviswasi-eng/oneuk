@@ -108,7 +108,7 @@ export default function StoreLoginPage() {
                 href="/store/register"
                 className="font-medium text-blue-600 hover:text-blue-500 hover:underline"
               >
-                Register your shop here
+                Register here
               </Link>
             </p>
           </div>

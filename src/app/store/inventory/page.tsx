@@ -14,7 +14,7 @@ export default async function StoreInventoryPage() {
 
   const supabase = await createClient();
 
-  // 1. Fetch this store's active inventory items
+  // Fetch only this store's active inventory items (zero bulk master catalog dump)
   const { data: inventory } = await supabase
     .from("store_inventory")
     .select(`
@@ -36,26 +36,18 @@ export default async function StoreInventoryPage() {
     .eq("store_id", store.id)
     .order("created_at", { ascending: false });
 
-  // 2. Fetch all master products so the store owner can quickly add items
-  const { data: masterProducts } = await supabase
-    .from("master_products")
-    .select("*")
-    .order("category", { ascending: true })
-    .order("name", { ascending: true });
-
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-bold text-slate-900">Your Shelf Inventory</h2>
-        <p className="text-xs text-slate-500 mt-0.5">
-          Update prices and stock availability in real-time. Changes reflect immediately in customer search.
-        </p>
+      <div className="flex items-center justify-between">
+        <h1 className="text-lg sm:text-xl font-extrabold text-[#0F2747]">Inventory</h1>
+        <span className="text-xs font-semibold text-slate-400">
+          {inventory?.length || 0} items
+        </span>
       </div>
 
       <InventoryManager
         storeId={store.id}
         initialInventory={inventory || []}
-        masterProducts={masterProducts || []}
       />
     </div>
   );

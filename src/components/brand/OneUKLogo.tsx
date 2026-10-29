@@ -5,6 +5,7 @@ interface OneUKLogoProps {
   showTagline?: boolean;
   showSubtext?: boolean;
   size?: "sm" | "md" | "lg";
+  align?: "center" | "left";
   className?: string;
 }
 
@@ -13,6 +14,7 @@ export function OneUKLogo({
   showTagline = false,
   showSubtext = false,
   size = "md",
+  align = "center",
   className = "",
 }: OneUKLogoProps) {
   const isDark = variant === "dark" || variant === "white";
@@ -38,8 +40,14 @@ export function OneUKLogo({
     );
   }
 
+  const isLeft = align === "left";
+
   return (
-    <div className={`inline-flex flex-col ${className}`}>
+    <div
+      className={`inline-flex flex-col ${
+        isLeft ? "items-start text-left" : "items-center text-center"
+      } ${className}`}
+    >
       {/* Exact official logo image matching user reference */}
       <img
         src={logoSrc}
@@ -51,8 +59,8 @@ export function OneUKLogo({
       {showTagline && (
         <span
           className={`text-[9.5px] sm:text-[10px] font-black tracking-tight mt-0.5 ${
-            isDark ? "text-white/90" : "text-[#0F2747]"
-          }`}
+            isLeft ? "text-left" : "text-center w-full"
+          } ${isDark ? "text-white/90" : "text-[#0F2747]"}`}
         >
           One You Know.
         </span>
@@ -60,7 +68,11 @@ export function OneUKLogo({
 
       {/* Official Subtext */}
       {showSubtext && (
-        <div className="flex flex-col items-start gap-1 mt-1">
+        <div
+          className={`flex flex-col ${
+            isLeft ? "items-start text-left" : "items-center text-center"
+          } gap-1 mt-1`}
+        >
           <div className="w-8 h-[2px] rounded-full bg-[#0B8E3B]" />
           <span
             className={`text-[10px] font-semibold leading-tight ${
