@@ -14,7 +14,6 @@ import {
   User,
   Phone,
   ShieldCheck,
-  ShieldAlert,
   ArrowRight,
   ChevronLeft,
   Loader2,
@@ -271,7 +270,7 @@ export default function CheckoutPage() {
                 onClick={() => setOrderType("pickup")}
                 className={`py-3 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   orderType === "pickup"
-                    ? "bg-white text-[#0F2747] shadow-sm font-black"
+                    ? "bg-white text-slate-900 shadow-sm"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -285,13 +284,13 @@ export default function CheckoutPage() {
                 disabled={!settings.delivery_enabled}
                 className={`py-3 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   orderType === "delivery"
-                    ? "bg-[#0B8E3B] text-white shadow-sm font-black"
+                    ? "bg-white text-slate-900 shadow-sm"
                     : settings.delivery_enabled
                     ? "text-slate-600 hover:text-slate-900"
                     : "opacity-50 cursor-not-allowed text-slate-400"
                 }`}
               >
-                <Truck className="w-4 h-4" />
+                <Truck className="w-4 h-4 text-[#0B8E3B]" />
                 <span>
                   Home Delivery {isFreeDelivery ? "(Free)" : `(£${settings.delivery_fee.toFixed(2)})`}
                 </span>
@@ -300,29 +299,18 @@ export default function CheckoutPage() {
 
             {/* DYNAMIC PAYMENT / SETTLEMENT NOTICE */}
             {orderType === "delivery" ? (
-              <div className="p-4 rounded-2xl bg-emerald-50/90 border border-emerald-200 flex items-start gap-3 shadow-2xs">
-                <CreditCard className="w-5 h-5 text-[#0B8E3B] flex-shrink-0 mt-0.5" />
-                <div className="text-xs text-emerald-950 space-y-1">
-                  <p className="font-extrabold flex items-center gap-1.5">
-                    <span>Pay Contactless at Your Door</span>
-                    <span className="text-[10px] bg-emerald-200/80 px-2 py-0.5 rounded-full font-bold text-emerald-900">
-                      Card / Apple Pay
-                    </span>
-                  </p>
-                  <p className="text-emerald-800 leading-relaxed">
-                    Our driver brings a pocket SumUp/Zettle card reader to your doorstep. Tap your phone (Apple Pay / Google Pay) or debit card upon arrival.
-                  </p>
-                </div>
+              <div className="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200/80 flex items-center gap-3 text-xs text-emerald-950">
+                <CreditCard className="w-4 h-4 text-[#0B8E3B] flex-shrink-0" />
+                <span className="font-medium">
+                  Pay courier at your doorstep via contactless card or phone.
+                </span>
               </div>
             ) : (
-              <div className="p-4 rounded-2xl bg-amber-50/90 border border-amber-200/90 flex items-start gap-3 shadow-2xs">
-                <ShieldAlert className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                <div className="text-xs text-amber-900 space-y-1">
-                  <p className="font-bold">Pay in-store at collection</p>
-                  <p className="text-amber-800/90 leading-relaxed">
-                    Zero online charges. Show your 4-digit code at each shop till and pay via contactless card or cash at the counter.
-                  </p>
-                </div>
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3 text-xs text-slate-700">
+                <Store className="w-4 h-4 text-[#0B8E3B] flex-shrink-0" />
+                <span className="font-medium">
+                  Pay each shop directly at the till counter upon collecting your bags.
+                </span>
               </div>
             )}
 
@@ -351,8 +339,8 @@ export default function CheckoutPage() {
               {/* Recipient Details */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
-                    Full Name *
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Full name *
                   </label>
                   <div className="mt-1 relative rounded-xl shadow-2xs">
                     <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -368,8 +356,8 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
-                    Phone Number *
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Mobile phone number *
                   </label>
                   <div className="mt-1 relative rounded-xl shadow-2xs">
                     <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
@@ -388,14 +376,14 @@ export default function CheckoutPage() {
               {/* HOME DELIVERY ADDRESS FIELDS */}
               {orderType === "delivery" && (
                 <div className="pt-2 border-t border-slate-100 space-y-3">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F2747]">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
                     <MapPin className="w-4 h-4 text-[#0B8E3B]" />
-                    <span>Delivery Address</span>
+                    <span>Delivery address</span>
                   </div>
 
                   <div>
                     <label className="block text-xs font-medium text-slate-700">
-                      Street Address & Flat / House Number *
+                      Street address & flat / house number *
                     </label>
                     <input
                       type="text"
@@ -409,7 +397,7 @@ export default function CheckoutPage() {
 
                   <div>
                     <label className="block text-xs font-medium text-slate-700">
-                      UK Postcode *
+                      UK postcode *
                     </label>
                     <div className="mt-1 relative">
                       <input
@@ -436,8 +424,8 @@ export default function CheckoutPage() {
 
               {/* Time Preference */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
-                  {orderType === "delivery" ? "Preferred Delivery Window *" : "Estimated Pickup Time *"}
+                <label className="block text-xs font-semibold text-slate-700 mb-2">
+                  {orderType === "delivery" ? "Preferred delivery window *" : "Estimated pickup time *"}
                 </label>
                 <div className="space-y-1.5">
                   {timeOptions.map((opt) => (
@@ -497,7 +485,7 @@ export default function CheckoutPage() {
           <div className="md:col-span-5 space-y-4">
             <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h2 className="text-sm font-bold text-[#0F2747]">
+                <h2 className="text-sm font-bold text-slate-900">
                   Order Summary ({totalItemCount} items)
                 </h2>
                 <span className="text-[11px] text-[#0B8E3B] font-bold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">
@@ -573,7 +561,7 @@ export default function CheckoutPage() {
                   <span className="text-sm font-semibold text-slate-600">
                     {orderType === "delivery" ? "Total due on delivery" : "Total to pay in shops"}
                   </span>
-                  <span className="text-2xl font-black text-[#0F2747]">
+                  <span className="text-2xl font-black text-slate-900">
                     £{finalPayableTotal.toFixed(2)}
                   </span>
                 </div>

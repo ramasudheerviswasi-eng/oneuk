@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useTransition } from "react";
 import { updateStoreOrderStatus, fetchLatestStoreOrders } from "../actions";
+import Link from "next/link";
+import { OrderStatusInfoModal } from "@/components/common/OrderStatusInfoModal";
 import {
   ShoppingBag,
   Search,
@@ -22,6 +24,8 @@ import {
   Radio,
   Truck,
   MapPin,
+  QrCode,
+  Info,
 } from "lucide-react";
 
 export interface StoreOrderItem {
@@ -105,6 +109,7 @@ export function OrdersPipeline({
   const [isPending, startTransition] = useTransition();
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [newOrderAlert, setNewOrderAlert] = useState<string | null>(null);
+  const [isInfoOpen, setIsInfoOpen] = useState(false);
 
   // Restore sound preference from localStorage
   useEffect(() => {
@@ -206,6 +211,37 @@ export function OrdersPipeline({
 
   return (
     <div className="space-y-4">
+      {/* Top Header: Title, Light Transparent (i) Trigger & Scan QR Button */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5">
+          <h1 className="text-lg sm:text-xl font-extrabold text-[#0F2747]">Orders</h1>
+          <button
+            type="button"
+            onClick={() => setIsInfoOpen(true)}
+            className="w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-[#0F2747] hover:bg-slate-200/50 transition-all active:scale-90 cursor-pointer"
+            aria-label="Order status guide"
+            title="What do these order statuses mean?"
+          >
+            <Info className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <Link
+          href="/store/verify"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-bold shadow-2xs active:scale-95 transition-all cursor-pointer flex-shrink-0"
+        >
+          <QrCode className="w-4 h-4" />
+          <span>Scan QR</span>
+        </Link>
+      </div>
+
+      {/* Order Status Legend Modal */}
+      <OrderStatusInfoModal
+        isOpen={isInfoOpen}
+        onClose={() => setIsInfoOpen(false)}
+        role="store"
+      />
+
       {/* Real-time Order Alert Toast Banner */}
       {newOrderAlert && (
         <div className="p-3.5 rounded-2xl bg-emerald-600 text-white shadow-lg flex items-center justify-between gap-3 animate-in slide-in-from-top duration-250">

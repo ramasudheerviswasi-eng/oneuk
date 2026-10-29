@@ -24,7 +24,7 @@ export default async function StoreVerifyPage({ searchParams }: VerifyPageProps)
     return (
       <div className="max-w-md mx-auto space-y-4">
         <div className="text-center space-y-1">
-          <h2 className="text-lg font-extrabold text-[#0F2747]">Till & QR Scanner</h2>
+          <h2 className="text-lg font-bold text-slate-900">Till & QR Scanner</h2>
           <p className="text-xs text-slate-500">
             Scan customer QR pass or verify 4-digit pickup code
           </p>

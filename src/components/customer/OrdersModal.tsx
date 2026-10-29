@@ -169,7 +169,7 @@ export function OrdersModal({ isOpen, onClose }: OrdersModalProps) {
                 <ClipboardList className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-[#0F2747] leading-tight">
+                <h2 className="text-base sm:text-lg font-bold text-slate-900 leading-tight">
                   My Orders & Pickups
                 </h2>
                 <p className="text-[11px] text-slate-500">
@@ -192,8 +192,8 @@ export function OrdersModal({ isOpen, onClose }: OrdersModalProps) {
             {/* Recent Orders Section */}
             <div>
               <div className="flex items-center justify-between mb-2.5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                  Recent Orders on this Device
+                <h3 className="text-xs font-bold text-slate-700">
+                  Recent orders on this device
                 </h3>
                 {recentOrders.length > 0 && (
                   <span className="text-[11px] text-slate-400">
@@ -211,13 +211,13 @@ export function OrdersModal({ isOpen, onClose }: OrdersModalProps) {
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-black tracking-widest px-2.5 py-0.5 rounded-md bg-emerald-50 text-[#0B8E3B] border border-emerald-200/80">
-                            CODE: {ord.code || "---"}
+                          <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-[#0B8E3B] border border-emerald-200/80">
+                            #{ord.code || "---"}
                           </span>
                           <span className="text-[10px] font-semibold text-slate-500 flex items-center gap-1">
                             {ord.orderType === "delivery" ? (
                               <>
-                                <Truck className="w-3 h-3 text-blue-600" />
+                                <Truck className="w-3 h-3 text-[#0B8E3B]" />
                                 <span>Delivery</span>
                               </>
                             ) : (
@@ -300,11 +300,11 @@ export function OrdersModal({ isOpen, onClose }: OrdersModalProps) {
 
             {/* Quick Order Lookup by Phone or Code */}
             <div className="pt-2 border-t border-slate-100">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
-                Find an Existing Order
+              <h3 className="text-xs font-bold text-slate-700 mb-1">
+                Find an existing order
               </h3>
               <p className="text-[11px] text-slate-500 mb-3">
-                Ordered on another device? Enter your 4-letter pickup code or mobile number to pull up your till QR.
+                Ordered on another device? Enter your 4-digit code or phone number to retrieve your order.
               </p>
 
               <form onSubmit={handleSearch} className="flex gap-2">
@@ -314,14 +314,14 @@ export function OrdersModal({ isOpen, onClose }: OrdersModalProps) {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="e.g. P49X or 07123456789"
+                    placeholder="e.g. 4920 or 07123456789"
                     className="w-full h-9 pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:bg-white transition-all font-medium"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={searchLoading || !searchQuery.trim()}
-                  className="h-9 px-4 rounded-xl bg-[#0F2747] hover:bg-slate-800 disabled:opacity-50 text-white font-bold text-xs transition-all active:scale-95 cursor-pointer flex items-center justify-center flex-shrink-0"
+                  className="h-9 px-4 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] disabled:opacity-50 text-white font-bold text-xs shadow-xs transition-all active:scale-95 cursor-pointer flex items-center justify-center flex-shrink-0"
                 >
                   {searchLoading ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -350,8 +350,8 @@ export function OrdersModal({ isOpen, onClose }: OrdersModalProps) {
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-black tracking-wider text-slate-900">
-                            CODE: {ord.pickup_code}
+                          <span className="text-xs font-bold text-slate-900">
+                            #{ord.pickup_code}
                           </span>
                           <span className="text-[10px] text-slate-500">
                             (£{Number(ord.grand_total || 0).toFixed(2)})

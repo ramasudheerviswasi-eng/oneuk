@@ -159,15 +159,15 @@ export function LiveOrderTracker({
 
       {/* Driver On The Way Hero Banner */}
       {anyOutForDelivery && (
-        <div className="p-4 rounded-2xl bg-purple-50 border-2 border-purple-400 flex items-center gap-3.5 shadow-sm animate-pulse">
-          <div className="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center flex-shrink-0 shadow-xs">
-            <Truck className="w-5 h-5" />
+        <div className="p-3.5 rounded-2xl bg-purple-50 border border-purple-200/80 flex items-center gap-3 shadow-2xs animate-pulse">
+          <div className="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center flex-shrink-0">
+            <Truck className="w-4 h-4" />
           </div>
           <div className="space-y-0.5">
-            <h3 className="text-xs font-black uppercase tracking-wider text-purple-900">
+            <h3 className="text-xs font-bold text-purple-950">
               Driver is on the way!
             </h3>
-            <p className="text-xs text-purple-800">
+            <p className="text-[11px] text-purple-800 font-medium">
               Your courier is en route to <strong>{deliveryAddress || "your address"}</strong>. Please have your contactless card or phone ready.
             </p>
           </div>
@@ -176,15 +176,15 @@ export function LiveOrderTracker({
 
       {/* Completed Banner */}
       {allCompleted && (
-        <div className="p-4 rounded-2xl bg-slate-900 text-white flex items-center gap-3.5 shadow-sm">
-          <div className="w-10 h-10 rounded-xl bg-[#0B8E3B] text-white flex items-center justify-center flex-shrink-0">
-            <CheckCircle2 className="w-5 h-5" />
+        <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200/80 flex items-center gap-3 shadow-2xs">
+          <div className="w-8 h-8 rounded-xl bg-[#0B8E3B] text-white flex items-center justify-center flex-shrink-0">
+            <CheckCircle2 className="w-4 h-4" />
           </div>
           <div className="space-y-0.5">
-            <h3 className="text-xs font-black uppercase tracking-wider text-emerald-400">
-              {isDelivery ? "Order Delivered & Paid" : "Order Collected & Paid"}
+            <h3 className="text-xs font-bold text-emerald-950">
+              {isDelivery ? "Order delivered & paid" : "Order collected & paid"}
             </h3>
-            <p className="text-xs text-slate-300">
+            <p className="text-[11px] text-emerald-800 font-medium">
               Thank you for shopping local with OneUK!
             </p>
           </div>
@@ -193,15 +193,15 @@ export function LiveOrderTracker({
 
       {/* Cancelled Banner */}
       {allRejected && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 flex items-center gap-3.5 shadow-sm">
-          <div className="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center flex-shrink-0">
-            <XCircle className="w-5 h-5" />
+        <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200/80 flex items-center gap-3 shadow-2xs">
+          <div className="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center flex-shrink-0">
+            <XCircle className="w-4 h-4" />
           </div>
           <div className="space-y-0.5">
-            <h3 className="text-xs font-black uppercase tracking-wider text-rose-900">
-              Order Cancelled
+            <h3 className="text-xs font-bold text-rose-950">
+              Order cancelled
             </h3>
-            <p className="text-xs text-rose-800">
+            <p className="text-[11px] text-rose-800 font-medium">
               {storeOrders[0]?.rejection_reason || "This order was cancelled and will not be prepared or delivered."}
             </p>
           </div>
@@ -209,10 +209,10 @@ export function LiveOrderTracker({
       )}
 
       {/* Header with Live Sync Indicator */}
-      <div className="flex items-center justify-between px-1">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 px-1">
         <div className="flex items-center gap-2">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            {isDelivery ? `Stores Fulfilling Your Delivery (${storeOrders.length})` : `Collection Stops (${storeOrders.length})`}
+          <h2 className="text-xs font-bold text-slate-700">
+            {isDelivery ? `Stores fulfilling delivery (${storeOrders.length})` : `Collection stops (${storeOrders.length})`}
           </h2>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0B8E3B] animate-pulse" />
@@ -221,7 +221,7 @@ export function LiveOrderTracker({
         </div>
         <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
           <Clock className="w-3.5 h-3.5 text-slate-400" />
-          {isDelivery ? `Window: ${pickupTime}` : `Pickup: ${pickupTime}`}
+          <span>{isDelivery ? `Window: ${pickupTime}` : `Pickup: ${pickupTime}`}</span>
         </span>
       </div>
 
@@ -234,37 +234,37 @@ export function LiveOrderTracker({
           const statusBadge =
             so.status === "out_for_delivery"
               ? {
-                  bg: "bg-purple-100 text-purple-900 border-purple-300 font-black animate-pulse",
-                  label: "Driver on the way",
+                  bg: "bg-purple-50 text-purple-800 border-purple-200 font-semibold animate-pulse",
+                  label: "Driver on way",
                   icon: Truck,
                 }
               : so.status === "ready"
               ? {
-                  bg: "bg-emerald-100 text-emerald-900 border-emerald-300 font-black",
-                  label: isDelivery ? "Packed for Courier" : "Ready for Pickup",
+                  bg: "bg-emerald-50 text-emerald-800 border-emerald-200 font-semibold",
+                  label: isDelivery ? "Packed for courier" : "Ready for pickup",
                   icon: CheckCircle2,
                 }
               : so.status === "accepted"
               ? {
-                  bg: "bg-amber-50 text-amber-800 border-amber-200/80 font-bold",
-                  label: "Packing Order",
+                  bg: "bg-amber-50 text-amber-800 border-amber-200/80 font-semibold",
+                  label: "Preparing order",
                   icon: PackageCheck,
                 }
               : so.status === "completed"
               ? {
-                  bg: "bg-slate-100 text-slate-700 border-slate-200 font-bold",
+                  bg: "bg-slate-100 text-slate-700 border-slate-200 font-semibold",
                   label: isDelivery ? "Delivered" : "Collected",
                   icon: CheckCircle2,
                 }
               : so.status === "rejected"
               ? {
-                  bg: "bg-rose-50 text-rose-800 border-rose-200 font-bold",
-                  label: "Out of Stock",
+                  bg: "bg-rose-50 text-rose-800 border-rose-200 font-semibold",
+                  label: "Out of stock",
                   icon: AlertCircle,
                 }
               : {
-                  bg: "bg-blue-50 text-blue-800 border-blue-200/80 font-bold",
-                  label: "Sent to Store",
+                  bg: "bg-blue-50 text-blue-800 border-blue-200/80 font-semibold",
+                  label: "Sent to store",
                   icon: Clock,
                 };
 
@@ -281,50 +281,52 @@ export function LiveOrderTracker({
                   : "border-slate-200/90"
               }`}
             >
-              <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#0F2747] text-white flex items-center justify-center font-black text-xs flex-shrink-0 mt-0.5">
-                    {idx + 1}
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-extrabold text-[#0F2747] leading-tight">
+              <div className="border-b border-slate-100 pb-3 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-6 h-6 rounded-lg bg-emerald-50 text-[#0B8E3B] border border-emerald-200/80 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                      {idx + 1}
+                    </span>
+                    <h3 className="text-sm font-bold text-slate-800 truncate">
                       {store?.name || "Local Store"}
                     </h3>
-                    <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5 font-medium">
-                      <MapPin className="w-3 h-3 text-slate-400" />
-                      {store?.address_line1}, {store?.postcode}
-                    </p>
-                    {store?.phone && (
-                      <a
-                        href={`tel:${store.phone}`}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B8E3B] hover:underline mt-1"
-                      >
-                        <Phone className="w-3 h-3" />
-                        <span>Call {store.phone}</span>
-                      </a>
-                    )}
                   </div>
+                  <span
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold border flex-shrink-0 transition-all ${statusBadge.bg}`}
+                  >
+                    <BadgeIcon className="w-3 h-3" />
+                    <span>{statusBadge.label}</span>
+                  </span>
                 </div>
 
-                <span
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider border transition-all ${statusBadge.bg}`}
-                >
-                  <BadgeIcon className="w-3 h-3" />
-                  <span>{statusBadge.label}</span>
-                </span>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 pl-8">
+                  <span className="flex items-center gap-1 truncate">
+                    <MapPin className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                    <span>{store?.address_line1}, {store?.postcode}</span>
+                  </span>
+                  {store?.phone && (
+                    <a
+                      href={`tel:${store.phone}`}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B8E3B] hover:text-[#087531]"
+                    >
+                      <Phone className="w-3 h-3" />
+                      <span>{store.phone}</span>
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Items from this store */}
-              <div className="space-y-1.5 pl-3 border-l-2 border-emerald-100 text-xs">
+              <div className="bg-slate-50/70 rounded-xl p-2.5 divide-y divide-slate-100 space-y-1.5 text-xs">
                 {items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex justify-between text-slate-700 text-xs py-0.5"
+                    className="flex items-center justify-between gap-2 pt-1 first:pt-0"
                   >
                     <span className="font-medium text-slate-800">
-                      {item.quantity}x {item.product_name} ({item.pack_size})
+                      {item.quantity}× {item.product_name} {item.pack_size ? `(${item.pack_size})` : ""}
                     </span>
-                    <span className="font-bold text-[#0F2747]">
+                    <span className="font-semibold text-slate-800 flex-shrink-0">
                       £{Number(item.line_total).toFixed(2)}
                     </span>
                   </div>
@@ -332,11 +334,11 @@ export function LiveOrderTracker({
               </div>
 
               {/* Subtotal */}
-              <div className="border-t border-slate-100 pt-2.5 flex items-center justify-between text-xs">
+              <div className="pt-1 flex items-center justify-between text-xs">
                 <span className="text-slate-500 font-medium">
-                  {isDelivery ? "Items Subtotal:" : "Pay at this shop counter:"}
+                  {isDelivery ? "Shop subtotal:" : "Pay at this counter:"}
                 </span>
-                <span className="font-black text-sm text-[#0F2747]">
+                <span className="font-extrabold text-sm text-slate-800">
                   £{Number(so.subtotal).toFixed(2)}
                 </span>
               </div>

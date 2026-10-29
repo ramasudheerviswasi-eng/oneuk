@@ -13,7 +13,9 @@ import {
   MapPin,
   ExternalLink,
   XCircle,
+  Info,
 } from "lucide-react";
+import { OrderStatusInfoModal } from "@/components/common/OrderStatusInfoModal";
 import { dispatchStoreOrder, completeStoreOrder, cancelStoreOrderByAdmin } from "../actions";
 
 interface StoreOrder {
@@ -54,6 +56,7 @@ export function OrdersTab({
 }: OrdersTabProps) {
   const [search, setSearch] = useState("");
   const [actionPendingId, setActionPendingId] = useState<string | null>(null);
+  const [isInfoOpen, setIsInfoOpen] = useState(false);
 
   const filteredOrders = useMemo(() => {
     const term = search.toLowerCase().trim();
@@ -142,6 +145,32 @@ Please bring pocket card reader (SumUp/Zettle). Tap Apple Pay/card at doorstep.`
 
   return (
     <div className="space-y-3">
+      {/* Header: Title, Light Transparent (i) Trigger & Order Count */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-1.5">
+          <h2 className="text-sm font-bold text-[#0F2747]">Customer Orders</h2>
+          <button
+            type="button"
+            onClick={() => setIsInfoOpen(true)}
+            className="w-5 h-5 rounded-full flex items-center justify-center text-slate-400 hover:text-[#0F2747] hover:bg-slate-100 transition-all active:scale-90 cursor-pointer"
+            aria-label="Order status guide"
+            title="What do these order statuses mean?"
+          >
+            <Info className="w-3.5 h-3.5" />
+          </button>
+        </div>
+        <span className="text-[11px] font-semibold text-slate-400">
+          {orders.length} {orders.length === 1 ? "order" : "orders"}
+        </span>
+      </div>
+
+      {/* Order Status Legend Modal */}
+      <OrderStatusInfoModal
+        isOpen={isInfoOpen}
+        onClose={() => setIsInfoOpen(false)}
+        role="admin"
+      />
+
       {/* Search Bar */}
       <div className="relative">
         <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" />
