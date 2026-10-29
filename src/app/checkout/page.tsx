@@ -570,8 +570,8 @@ export default function CheckoutPage() {
                 )}
 
                 <div className="border-t border-slate-200 pt-2 flex items-baseline justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    {orderType === "delivery" ? "Total Due on Delivery" : "Total to Pay in Shops"}
+                  <span className="text-sm font-semibold text-slate-600">
+                    {orderType === "delivery" ? "Total due on delivery" : "Total to pay in shops"}
                   </span>
                   <span className="text-2xl font-black text-[#0F2747]">
                     £{finalPayableTotal.toFixed(2)}

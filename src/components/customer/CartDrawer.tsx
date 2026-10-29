@@ -12,7 +12,6 @@ import {
   Trash2,
   Store,
   ArrowRight,
-  ShieldAlert,
 } from "lucide-react";
 
 export function CartDrawer() {
@@ -98,18 +97,6 @@ export function CartDrawer() {
             </div>
           ) : (
             <>
-              {/* Walking Loop Cue for Multi-Store Baskets */}
-              {storeGroups.length > 1 && (
-                <div className="mx-4 mt-3 px-3 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200/70 flex items-center justify-between text-xs flex-shrink-0">
-                  <div className="flex items-center gap-1.5 text-emerald-800 font-bold">
-                    <span>⚡ Optimized Walking Loop</span>
-                  </div>
-                  <span className="text-[11px] font-extrabold text-[#0B8E3B]">
-                    ~{Math.round(storeGroups.length * 4)}m combined walk
-                  </span>
-                </div>
-              )}
-
               {/* Multi-Store Items List */}
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {storeGroups.map((group, groupIdx) => (
@@ -120,7 +107,7 @@ export function CartDrawer() {
                     {/* Store Title Bar */}
                     <div className="p-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="w-5 h-5 rounded-md bg-[#0F2747] text-white text-[10px] font-black flex items-center justify-center flex-shrink-0">
+                        <span className="w-5 h-5 rounded-md bg-[#0B8E3B] text-white text-[10px] font-black flex items-center justify-center flex-shrink-0">
                           {groupIdx + 1}
                         </span>
                         <span className="text-xs font-bold text-[#0F2747] break-words">
@@ -214,18 +201,10 @@ export function CartDrawer() {
 
               {/* Footer Notice & Checkout */}
               <div className="p-4 sm:p-5 border-t border-slate-200/80 bg-white space-y-3.5 shadow-lg flex-shrink-0">
-                {/* Pay on Pickup Reminder */}
-                <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/70 flex items-start gap-2.5 text-[11px] text-amber-900">
-                  <ShieldAlert className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Zero online charges.</strong> Choose store pickup (pay at till) or local doorstep delivery (pay driver via card reader).
-                  </span>
-                </div>
-
                 {/* Grand Total */}
                 <div className="flex items-baseline justify-between pt-0.5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Grand Total ({totalItemCount} {totalItemCount === 1 ? "item" : "items"})
+                  <span className="text-sm font-semibold text-slate-600">
+                    Grand total ({totalItemCount} {totalItemCount === 1 ? "item" : "items"})
                   </span>
                   <span className="text-2xl font-black text-[#0F2747]">
                     £{grandTotal.toFixed(2)}

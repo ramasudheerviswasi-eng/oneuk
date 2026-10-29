@@ -506,30 +506,31 @@ export function ProductComparisonFeed() {
         </div>
       )}
 
-      {/* Floating Bottom Basket Bar for Mobile (Fitts's Law Ergonomics) */}
+      {/* Floating Bottom Basket Bar for Mobile (Subtle White Pill with Black Typography) */}
       {totalItemCount > 0 && (
-        <div className="fixed bottom-4 left-3 right-3 sm:hidden z-40 animate-in slide-in-from-bottom duration-200">
+        <div className="fixed bottom-[72px] left-3 right-3 sm:hidden z-40 animate-in slide-in-from-bottom duration-200">
           <button
             onClick={() => setIsCartOpen(true)}
-            className="w-full bg-[#0F2747] text-white p-3.5 rounded-2xl shadow-xl flex items-center justify-between border border-slate-700/60 active:scale-98 transition-all cursor-pointer"
+            className="w-full bg-white/95 backdrop-blur-md text-slate-900 py-2 px-3 rounded-2xl shadow-lg shadow-slate-900/10 flex items-center justify-between border border-slate-200/90 active:scale-98 transition-all cursor-pointer"
           >
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#0B8E3B] flex items-center justify-center text-white">
-                <ShoppingBag className="w-4 h-4" />
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#0B8E3B] flex items-center justify-center flex-shrink-0 border border-emerald-100/80">
+                <ShoppingBag className="w-3.5 h-3.5" />
               </div>
-              <div className="text-left">
-                <p className="text-xs font-bold leading-tight">
+              <div className="flex items-center gap-1.5 text-xs text-slate-900 min-w-0 truncate">
+                <span className="font-bold text-slate-900">
                   {totalItemCount} {totalItemCount === 1 ? "item" : "items"}
-                </p>
-                <p className="text-[10px] text-slate-300">
-                  Total: <strong className="text-[#A7D949]">£{grandTotal.toFixed(2)}</strong>
-                </p>
+                </span>
+                <span className="text-slate-300">·</span>
+                <span className="font-extrabold text-slate-900">
+                  £{grandTotal.toFixed(2)}
+                </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-1 text-xs font-bold text-[#A7D949] bg-white/10 px-3 py-1.5 rounded-xl border border-white/10">
+            <div className="flex items-center gap-1 text-xs font-bold text-slate-900 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-xl border border-slate-200/80 flex-shrink-0 transition-colors">
               <span>View Basket</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#0B8E3B]" />
             </div>
           </button>
         </div>

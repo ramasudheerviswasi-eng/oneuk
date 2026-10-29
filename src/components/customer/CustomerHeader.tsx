@@ -53,7 +53,7 @@ export function CustomerHeader() {
               <OneUKLogo size="sm" showTagline={false} />
             </div>
             <div className="hidden sm:block">
-              <OneUKLogo size="md" showTagline={true} />
+              <OneUKLogo size="md" showTagline={false} />
             </div>
           </Link>
 
