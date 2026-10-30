@@ -32,7 +32,7 @@ export default function StoreLoginPage() {
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center">
-          <div className="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md">
+          <div className="w-12 h-12 rounded-xl bg-[#0B8E3B] flex items-center justify-center text-white shadow-xs">
             <Store className="w-6 h-6" />
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function StoreLoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-sm font-medium text-slate-700">
-                Business Email
+                Business email
               </label>
               <input
                 name="email"
@@ -64,7 +64,7 @@ export default function StoreLoginPage() {
                 required
                 autoComplete="email"
                 placeholder="store@example.co.uk"
-                className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-sm"
+                className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#0B8E3B] focus:ring-1 focus:ring-[#0B8E3B] text-sm"
               />
             </div>
 
@@ -78,14 +78,14 @@ export default function StoreLoginPage() {
                 required
                 autoComplete="current-password"
                 placeholder="••••••••"
-                className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-blue-600 focus:ring-1 focus:ring-blue-600 text-sm"
+                className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#0B8E3B] focus:ring-1 focus:ring-[#0B8E3B] text-sm"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-50 transition-colors"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] px-4 py-3 text-sm font-bold text-white shadow-xs active:scale-98 transition-all cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -106,7 +106,7 @@ export default function StoreLoginPage() {
               New store?{" "}
               <Link
                 href="/store/register"
-                className="font-medium text-blue-600 hover:text-blue-500 hover:underline"
+                className="font-semibold text-[#0B8E3B] hover:text-[#087531] hover:underline"
               >
                 Register here
               </Link>

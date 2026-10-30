@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { X, User, Phone, MapPin, Check, Save } from "lucide-react";
+import { useLocation } from "@/context/LocationContext";
 
 export interface CustomerProfileData {
   name: string;
@@ -21,6 +22,7 @@ export function CustomerProfileModal({
   onClose,
   onSaved,
 }: CustomerProfileModalProps) {
+  const { setManualPostcode } = useLocation();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
@@ -69,6 +71,10 @@ export function CustomerProfileModal({
       postcode: postcode.trim().toUpperCase(),
     };
 
+    if (profile.postcode) {
+      setManualPostcode(profile.postcode);
+    }
+
     if (typeof window !== "undefined") {
       try {
         localStorage.setItem("oneuk_customer_profile", JSON.stringify(profile));
@@ -104,16 +110,16 @@ export function CustomerProfileModal({
 
           {/* Header */}
           <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between flex-shrink-0">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#0B8E3B] flex items-center justify-center border border-emerald-100/80 -translate-y-[0.5px]">
-                <User className="w-5 h-5" />
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-[#073B2E] text-[#C5A059] flex items-center justify-center border border-[#C5A059]/30 shadow-xs flex-shrink-0">
+                <User className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-[#0F2747] leading-tight">
-                  Customer Profile
+                <h2 className="text-base sm:text-lg font-bold text-[#073B2E] leading-tight">
+                  {name || "Customer Profile"}
                 </h2>
-                <p className="text-[11px] text-slate-500">
-                  Pre-fills your checkout and delivery info
+                <p className="text-[11px] text-slate-500 font-medium">
+                  {phone || "Pre-fills your checkout and pickup orders"}
                 </p>
               </div>
             </div>
@@ -141,8 +147,8 @@ export function CustomerProfileModal({
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. James Smith"
-                  className="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:bg-white font-medium transition-all"
+                  placeholder="e.g. Sarah Johnson"
+                  className="w-full h-10 pl-9 pr-3 rounded-xl bg-[#F9FAF7] border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#073B2E] focus:bg-white font-medium transition-all"
                 />
               </div>
             </div>
@@ -160,7 +166,7 @@ export function CustomerProfileModal({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="e.g. 07123 456789"
-                  className="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:bg-white font-medium transition-all"
+                  className="w-full h-10 pl-9 pr-3 rounded-xl bg-[#F9FAF7] border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#073B2E] focus:bg-white font-medium transition-all"
                 />
               </div>
               <p className="text-[10px] text-slate-400 mt-1">
@@ -180,7 +186,7 @@ export function CustomerProfileModal({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="e.g. Flat 3B, 24 Victoria Road"
-                  className="w-full py-2 pl-9 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:bg-white font-medium transition-all resize-none"
+                  className="w-full py-2 pl-9 pr-3 rounded-xl bg-[#F9FAF7] border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#073B2E] focus:bg-white font-medium transition-all resize-none"
                 />
               </div>
             </div>
@@ -195,7 +201,7 @@ export function CustomerProfileModal({
                 value={postcode}
                 onChange={(e) => setPostcode(e.target.value)}
                 placeholder="e.g. SW1A 1AA"
-                className="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] focus:bg-white font-mono uppercase font-bold transition-all"
+                className="w-full h-10 px-3 rounded-xl bg-[#F9FAF7] border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#073B2E] focus:bg-white font-mono uppercase font-bold transition-all"
               />
             </div>
 
@@ -203,16 +209,16 @@ export function CustomerProfileModal({
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full h-11 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-bold text-xs shadow-xs transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full h-11 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-bold text-xs shadow-xs transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isSavedNotice ? (
                   <>
-                    <Check className="w-4 h-4" />
+                    <Check className="w-4 h-4 text-[#C5A059]" />
                     <span>Details Saved!</span>
                   </>
                 ) : (
                   <>
-                    <Save className="w-4 h-4" />
+                    <Save className="w-4 h-4 text-[#C5A059]" />
                     <span>Save Account Details</span>
                   </>
                 )}

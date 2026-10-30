@@ -31,13 +31,17 @@ export function CustomerHeader() {
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isPortalsPopoverOpen, setIsPortalsPopoverOpen] = useState(false);
 
-  // Extract clean first word for ultra-minimal, high-signal location pill
+  // Ultra-minimal, high-signal location pill (prominently displays active UK postcode or area)
   const displayLocation = useMemo(() => {
-    if (!location?.label) return "Set Location";
-    const primary = location.label.split(",")[0].trim();
-    const firstWord = primary.split(" ")[0].trim();
-    return firstWord || primary || "Location";
-  }, [location?.label]);
+    if (!location) return "Set Location";
+    if (location.postcode) return location.postcode;
+    if (location.label) {
+      const primary = location.label.split(",")[0].trim();
+      const firstWord = primary.split(" ")[0].trim();
+      return firstWord || primary;
+    }
+    return "Set Location";
+  }, [location]);
 
   return (
     <>
@@ -60,12 +64,12 @@ export function CustomerHeader() {
           {/* Location Selector: Clean & transparent, zero background highlight */}
           <button
             onClick={() => setIsLocationModalOpen(true)}
-            className="flex items-center gap-1.5 h-9 px-2 rounded-xl text-slate-800 hover:text-[#0B8E3B] transition-colors active:scale-95 flex-shrink-0 cursor-pointer ml-auto md:ml-0"
+            className="flex items-center gap-1.5 h-9 px-2.5 rounded-xl text-slate-800 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors active:scale-95 flex-shrink-0 cursor-pointer ml-auto md:ml-0 border border-transparent hover:border-slate-200/80"
             aria-label={`Location: ${location?.label || "Set Location"}`}
             title={`Active location: ${location?.label || "Set Location"} (Click to edit)`}
           >
-            <MapPin className="w-4 h-4 text-[#0B8E3B] flex-shrink-0 -translate-y-[0.5px]" />
-            <span className="text-xs font-bold text-[#0F2747] leading-none">
+            <MapPin className="w-4 h-4 text-[#073B2E] flex-shrink-0 -translate-y-[0.5px]" />
+            <span className="text-xs font-bold text-[#073B2E] leading-none">
               {displayLocation}
             </span>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
@@ -76,7 +80,7 @@ export function CustomerHeader() {
             {/* How it works modal trigger */}
             <button
               onClick={() => setIsAboutModalOpen(true)}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#0F2747] hover:bg-[#F2F4F7] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors cursor-pointer"
               title="How OneUK works"
             >
               <HelpCircle className="w-4 h-4 text-slate-400" />
@@ -86,7 +90,7 @@ export function CustomerHeader() {
             {/* Customer Orders Modal Trigger */}
             <button
               onClick={() => setIsOrdersModalOpen(true)}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#0F2747] hover:bg-[#F2F4F7] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors cursor-pointer"
               title="My Orders & Pickups"
             >
               <ClipboardList className="w-4 h-4 text-slate-400" />
@@ -96,7 +100,7 @@ export function CustomerHeader() {
             {/* Store Portal Link */}
             <Link
               href="/store"
-              className="hidden lg:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#0F2747] hover:bg-[#F2F4F7] transition-colors"
+              className="hidden lg:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors"
             >
               <Store className="w-3.5 h-3.5 text-slate-400" />
               <span>For Stores</span>
@@ -105,7 +109,7 @@ export function CustomerHeader() {
             {/* Customer Account Trigger */}
             <button
               onClick={() => setIsProfileModalOpen(true)}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#0F2747] hover:bg-[#F2F4F7] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors cursor-pointer"
               title="My Account Details"
             >
               <User className="w-4 h-4 text-slate-400" />
@@ -115,16 +119,16 @@ export function CustomerHeader() {
             {/* Tactile Basket Button */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative flex items-center justify-center gap-2 h-9 sm:h-10 px-3 sm:px-4 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-bold text-xs shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer flex-shrink-0"
+              className="relative flex items-center justify-center gap-2 h-9 sm:h-10 px-3 sm:px-4 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-bold text-xs shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer flex-shrink-0"
               aria-label="View Shopping Basket"
             >
-              <ShoppingBag className="w-4 h-4" />
+              <ShoppingBag className="w-4 h-4 text-[#C5A059]" />
               <span>
                 {totalItemCount > 0 ? `£${grandTotal.toFixed(2)}` : "Basket"}
               </span>
 
               {totalItemCount > 0 && (
-                <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-white text-[#0B8E3B] text-[10px] font-black shadow-xs">
+                <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#C5A059] text-[#073B2E] text-[10px] font-black shadow-xs">
                   {totalItemCount}
                 </span>
               )}

@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F8FAFC;
-  --foreground: #1F2937;
+  --background: #F9FAF7;
+  --foreground: #0B251F;
 
-  /* Official OneUK Brand Identity Tokens */
-  --oneuk-navy: #0F2747;
-  --oneuk-green: #0B8E3B;
-  --oneuk-green-hover: #087531;
-  --oneuk-light-green: #A7D949;
-  --oneuk-light-grey: #F2F4F7;
+  /* Official OneUK Brand Identity Tokens (Luxury British Forest Green & Gold) */
+  --oneuk-navy: #073B2E;
+  --oneuk-green: #073B2E;
+  --oneuk-green-hover: #052C22;
+  --oneuk-gold: #C5A059;
+  --oneuk-gold-light: #E8D3A2;
+  --oneuk-light-green: #E8F5E9;
+  --oneuk-light-grey: #F3F5F3;
   --oneuk-charcoal: #1F2937;
 }
 
@@ -19,10 +21,12 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  --color-brand-navy: #0F2747;
-  --color-brand-green: #0B8E3B;
-  --color-brand-light-green: #A7D949;
-  --color-brand-light-grey: #F2F4F7;
+  --color-brand-forest: #073B2E;
+  --color-brand-gold: #C5A059;
+  --color-brand-navy: #073B2E;
+  --color-brand-green: #073B2E;
+  --color-brand-light-green: #E8F5E9;
+  --color-brand-light-grey: #F3F5F3;
   --color-brand-charcoal: #1F2937;
 }
 

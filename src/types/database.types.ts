@@ -466,6 +466,21 @@ export type Database = {
         };
         Returns: Json;
       };
+      place_multistore_checkout: {
+        Args: {
+          p_customer_name: string;
+          p_customer_phone: string;
+          p_pickup_time: string;
+          p_pickup_code: string;
+          p_order_type?: string;
+          p_delivery_address?: string | null;
+          p_delivery_postcode?: string | null;
+          p_delivery_fee?: number;
+          p_user_id?: string | null;
+          p_items?: Json;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       order_status: "pending" | "accepted" | "ready" | "out_for_delivery" | "completed" | "rejected";

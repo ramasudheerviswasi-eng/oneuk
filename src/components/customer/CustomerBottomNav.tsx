@@ -79,7 +79,7 @@ export function CustomerBottomNav({
           className={cn(
             "flex flex-col items-center justify-center gap-1 h-full py-1.5 rounded-2xl transition-all active:scale-95 cursor-pointer",
             isHome
-              ? "text-[#0B8E3B] font-bold"
+              ? "text-[#073B2E] font-bold"
               : "text-slate-500 hover:text-slate-900 font-medium"
           )}
           aria-label="Home Feed"
@@ -88,7 +88,7 @@ export function CustomerBottomNav({
             <Home
               className={cn(
                 "w-5 h-5 transition-transform",
-                isHome ? "scale-105 stroke-[2.5]" : "text-slate-400 stroke-2"
+                isHome ? "text-[#073B2E] scale-105 stroke-[2.5]" : "text-slate-400 stroke-2"
               )}
             />
           </div>
@@ -105,7 +105,7 @@ export function CustomerBottomNav({
           <div className="relative flex items-center justify-center -translate-y-[0.5px]">
             <ClipboardList className="w-5 h-5 text-slate-400 stroke-2" />
             {hasRecentOrders && (
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#0B8E3B] ring-2 ring-white" />
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#073B2E] ring-2 ring-white" />
             )}
           </div>
           <span className="text-[11px] leading-none tracking-tight">Orders</span>
@@ -118,7 +118,7 @@ export function CustomerBottomNav({
           className={cn(
             "flex flex-col items-center justify-center gap-1 h-full py-1.5 rounded-2xl transition-all active:scale-95 cursor-pointer relative",
             totalItemCount > 0
-              ? "text-[#0B8E3B] font-black"
+              ? "text-[#073B2E] font-black"
               : "text-slate-500 hover:text-slate-900 font-medium"
           )}
           aria-label={`Basket with ${totalItemCount} items`}
@@ -128,12 +128,12 @@ export function CustomerBottomNav({
               className={cn(
                 "w-5 h-5 transition-transform",
                 totalItemCount > 0
-                  ? "text-[#0B8E3B] scale-105 stroke-[2.5]"
+                  ? "text-[#073B2E] scale-105 stroke-[2.5]"
                   : "text-slate-400 stroke-2"
               )}
             />
             {totalItemCount > 0 && (
-              <span className="absolute -top-1.5 -right-2.5 inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 rounded-full bg-[#0B8E3B] text-white text-[9px] font-black shadow-xs ring-2 ring-white">
+              <span className="absolute -top-1.5 -right-2.5 inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 rounded-full bg-[#073B2E] text-white text-[9px] font-black shadow-xs ring-2 ring-white">
                 {totalItemCount}
               </span>
             )}
@@ -169,7 +169,7 @@ export function CustomerBottomNav({
             className={cn(
               "absolute right-1 sm:right-2 top-2.5 w-6 h-6 rounded-full flex items-center justify-center transition-all active:scale-90 cursor-pointer",
               isPortalsOpen
-                ? "text-[#0B8E3B] bg-emerald-50"
+                ? "text-[#073B2E] bg-emerald-50"
                 : "text-slate-400 hover:text-slate-800 hover:bg-slate-100/80"
             )}
             aria-label="Toggle portal options"

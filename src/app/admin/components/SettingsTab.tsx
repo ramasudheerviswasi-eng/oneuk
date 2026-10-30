@@ -140,7 +140,7 @@ export function SettingsTab({
                   className="w-full bg-white rounded-xl border border-slate-300 pl-7 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#0B8E3B]"
                 />
               </div>
-              <p className="text-[10px] text-slate-400 mt-1">Orders at or above this amount get free delivery</p>
+              <p className="text-[10px] text-slate-400 mt-1">Orders at or above this amount get free delivery. Enter £0 to disable free delivery completely.</p>
             </div>
           </div>
 

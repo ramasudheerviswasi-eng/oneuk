@@ -214,11 +214,11 @@ export function OrdersPipeline({
       {/* Top Header: Title, Light Transparent (i) Trigger & Scan QR Button */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
-          <h1 className="text-lg sm:text-xl font-extrabold text-[#0F2747]">Orders</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-slate-900">Orders</h1>
           <button
             type="button"
             onClick={() => setIsInfoOpen(true)}
-            className="w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-[#0F2747] hover:bg-slate-200/50 transition-all active:scale-90 cursor-pointer"
+            className="w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-900 hover:bg-slate-200/50 transition-all active:scale-90 cursor-pointer"
             aria-label="Order status guide"
             title="What do these order statuses mean?"
           >
@@ -316,7 +316,7 @@ export function OrdersPipeline({
           onClick={() => setActiveTab("active")}
           className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 active:scale-95 cursor-pointer ${
             activeTab === "active"
-              ? "bg-[#0F2747] text-white shadow-2xs"
+              ? "bg-slate-900 text-white shadow-2xs"
               : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
           }`}
         >
@@ -364,7 +364,7 @@ export function OrdersPipeline({
           onClick={() => setActiveTab("completed")}
           className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors active:scale-95 cursor-pointer ${
             activeTab === "completed"
-              ? "bg-slate-700 text-white shadow-2xs"
+              ? "bg-slate-900 text-white shadow-2xs"
               : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
           }`}
         >
@@ -375,7 +375,7 @@ export function OrdersPipeline({
           onClick={() => setActiveTab("all")}
           className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors active:scale-95 cursor-pointer ${
             activeTab === "all"
-              ? "bg-slate-700 text-white shadow-2xs"
+              ? "bg-slate-900 text-white shadow-2xs"
               : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
           }`}
         >
@@ -422,7 +422,7 @@ export function OrdersPipeline({
                       )}
                     </div>
                     <div className="mt-1">
-                      <h3 className="text-sm font-extrabold text-[#0F2747] leading-tight">
+                      <h3 className="text-sm font-bold text-slate-900 leading-tight">
                         {chk?.customer_name}
                       </h3>
                       <p className="text-xs text-slate-500 font-mono mt-0.5 flex items-center gap-1 font-medium">
@@ -442,7 +442,7 @@ export function OrdersPipeline({
                     <span className="text-[11px] font-medium text-slate-400 block leading-tight">
                       To collect
                     </span>
-                    <span className="text-lg font-black text-[#0F2747] leading-tight">
+                    <span className="text-lg font-black text-slate-900 leading-tight">
                       £{Number(order.subtotal).toFixed(2)}
                     </span>
                   </div>
@@ -453,7 +453,7 @@ export function OrdersPipeline({
                   <Clock className="w-3.5 h-3.5 text-slate-400" />
                   <span>
                     {chk?.order_type === "delivery" ? "Delivery window: " : "Pickup: "}
-                    <strong className="text-[#0F2747]">{chk?.pickup_time}</strong>
+                    <strong className="text-slate-900">{chk?.pickup_time}</strong>
                   </span>
                 </div>
 
@@ -469,13 +469,13 @@ export function OrdersPipeline({
                         className="flex justify-between items-center text-xs text-slate-800 bg-slate-50/50 p-1.5 rounded-lg border border-slate-100/60"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-md bg-white border border-slate-200 flex items-center justify-center font-bold text-[#0F2747] text-[11px]">
+                          <span className="w-5 h-5 rounded-md bg-white border border-slate-200 flex items-center justify-center font-bold text-slate-900 text-[11px]">
                             {item.quantity}
                           </span>
                           <span className="font-medium text-slate-900">{item.product_name}</span>
                           <span className="text-[11px] text-slate-400">({item.pack_size})</span>
                         </div>
-                        <span className="font-bold text-[#0F2747]">
+                        <span className="font-bold text-slate-900">
                           £{Number(item.line_total).toFixed(2)}
                         </span>
                       </div>
@@ -520,7 +520,7 @@ export function OrdersPipeline({
                         <button
                           onClick={() => handleStatusChange(order.id, "accepted")}
                           disabled={isPending}
-                          className="px-4 py-2 rounded-xl bg-[#0F2747] hover:bg-slate-800 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                          className="px-4 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-bold shadow-xs flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           Accept
@@ -585,7 +585,7 @@ export function OrdersPipeline({
                           disabled={isPending}
                           className="px-4 py-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
                         >
-                          <CheckCircle className="w-4 h-4 text-[#A7D949]" />
+                          <CheckCircle className="w-4 h-4 text-white" />
                           Complete collection
                         </button>
                       )

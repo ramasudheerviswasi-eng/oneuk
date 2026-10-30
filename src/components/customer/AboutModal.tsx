@@ -48,7 +48,7 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
 
           {/* Mission statement */}
           <div>
-            <h2 className="text-lg font-black text-[#0F2747]">
+            <h2 className="text-lg font-bold text-slate-900">
               Local Groceries, Made Easier
             </h2>
             <p className="text-xs text-slate-600 mt-1 leading-relaxed">
@@ -58,17 +58,17 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
 
           {/* How It Works - 4 Steps */}
           <div className="space-y-3 pt-1">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              How Collection Works
+            <h3 className="text-xs font-bold text-slate-700">
+              How collection works
             </h3>
 
             <div className="space-y-2.5 text-xs">
               <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-black flex-shrink-0">
+                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-bold flex-shrink-0">
                   1
                 </div>
                 <div>
-                  <p className="font-bold text-[#0F2747]">Search & Compare</p>
+                  <p className="font-bold text-slate-900">Search & Compare</p>
                   <p className="text-slate-500 mt-0.5">
                     See live prices sorted lowest-first across every independent shop within your radius.
                   </p>
@@ -76,11 +76,11 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
               </div>
 
               <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-black flex-shrink-0">
+                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-bold flex-shrink-0">
                   2
                 </div>
                 <div>
-                  <p className="font-bold text-[#0F2747]">One Unified Basket</p>
+                  <p className="font-bold text-slate-900">One Unified Basket</p>
                   <p className="text-slate-500 mt-0.5">
                     Add milk from one store and bread from another. Your checkout splits automatically into separate store orders.
                   </p>
@@ -88,11 +88,11 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
               </div>
 
               <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-black flex-shrink-0">
+                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-bold flex-shrink-0">
                   3
                 </div>
                 <div>
-                  <p className="font-bold text-[#0F2747]">Single 4-Digit Pickup Code</p>
+                  <p className="font-bold text-slate-900">Single 4-Digit Pickup Code</p>
                   <p className="text-slate-500 mt-0.5">
                     You receive one trip code (e.g. #4821) and QR pass to show at each counter for instant verification.
                   </p>
@@ -100,11 +100,11 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
               </div>
 
               <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-black flex-shrink-0">
+                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-bold flex-shrink-0">
                   4
                 </div>
                 <div>
-                  <p className="font-bold text-[#0F2747]">Pay at the Counter</p>
+                  <p className="font-bold text-slate-900">Pay at the Counter</p>
                   <p className="text-slate-500 mt-0.5">
                     Zero online card processing fees. Pay each shop in cash or card directly when picking up your items.
                   </p>

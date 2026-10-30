@@ -58,11 +58,11 @@ export function CartDrawer() {
           {/* Header */}
           <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#0B8E3B] flex items-center justify-center flex-shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#E8F5E9] text-[#073B2E] flex items-center justify-center flex-shrink-0 border border-emerald-200/80">
                 <ShoppingBag className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base font-extrabold text-[#0F2747]">Your Basket</h2>
+                <h2 className="text-base font-extrabold text-[#073B2E]">Your Basket</h2>
                 <p className="text-xs text-slate-500 font-medium">
                   {totalItemCount} {totalItemCount === 1 ? "item" : "items"} · {storeGroups.length} {storeGroups.length === 1 ? "local shop" : "local shops"}
                 </p>
@@ -84,13 +84,13 @@ export function CartDrawer() {
               <div className="w-16 h-16 rounded-full bg-slate-50 text-slate-400 flex items-center justify-center border border-slate-100">
                 <ShoppingBag className="w-8 h-8" />
               </div>
-              <h3 className="text-sm font-bold text-[#0F2747]">Your basket is empty</h3>
+              <h3 className="text-sm font-bold text-[#073B2E]">Your basket is empty</h3>
               <p className="text-xs text-slate-500 max-w-xs">
                 Compare local grocery prices on OneUK and add the cheapest items nearby.
               </p>
               <button
                 onClick={() => setIsCartOpen(false)}
-                className="mt-2 px-5 py-2.5 bg-[#0B8E3B] hover:bg-[#087531] text-white rounded-xl text-xs font-bold shadow-xs active:scale-95 cursor-pointer transition-transform"
+                className="mt-2 px-5 py-2.5 bg-[#073B2E] hover:bg-[#052C22] text-white rounded-xl text-xs font-bold shadow-xs active:scale-95 cursor-pointer transition-transform"
               >
                 Start Browsing
               </button>
@@ -105,19 +105,19 @@ export function CartDrawer() {
                     className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs"
                   >
                     {/* Store Title Bar */}
-                    <div className="p-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                    <div className="p-3 bg-[#F9FAF7] border-b border-slate-100 flex items-center justify-between">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="w-5 h-5 rounded-md bg-[#0B8E3B] text-white text-[10px] font-black flex items-center justify-center flex-shrink-0">
+                        <span className="w-5 h-5 rounded-md bg-[#073B2E] text-white text-[10px] font-black flex items-center justify-center flex-shrink-0">
                           {groupIdx + 1}
                         </span>
-                        <span className="text-xs font-bold text-[#0F2747] break-words">
+                        <span className="text-xs font-bold text-[#073B2E] break-words">
                           {group.storeName}
                         </span>
                         <span className="text-[10px] bg-white px-1.5 py-0.5 rounded-md text-slate-500 border border-slate-200/70 font-semibold flex-shrink-0">
                           {group.distanceMiles.toFixed(1)} mi
                         </span>
                       </div>
-                      <span className="text-xs font-extrabold text-[#0B8E3B] flex-shrink-0">
+                      <span className="text-xs font-extrabold text-[#073B2E] flex-shrink-0">
                         £{group.subtotal.toFixed(2)}
                       </span>
                     </div>
@@ -206,7 +206,7 @@ export function CartDrawer() {
                   <span className="text-sm font-semibold text-slate-600">
                     Grand total ({totalItemCount} {totalItemCount === 1 ? "item" : "items"})
                   </span>
-                  <span className="text-2xl font-black text-[#0F2747]">
+                  <span className="text-2xl font-black text-[#073B2E]">
                     £{grandTotal.toFixed(2)}
                   </span>
                 </div>
@@ -215,10 +215,10 @@ export function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={() => setIsCartOpen(false)}
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-extrabold text-sm shadow-md hover:shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-extrabold text-sm shadow-md hover:shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Proceed to Checkout</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 text-[#C5A059]" />
                 </Link>
               </div>
             </>

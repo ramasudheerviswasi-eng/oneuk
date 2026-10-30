@@ -94,8 +94,8 @@ export function OrderStatusInfoModal({
       icon: Radio,
       desc:
         role === "store"
-          ? "Instant till connection; automatically chimes when new customer orders drop."
-          : "Real-time WebSocket connection to all partner stores and orders.",
+          ? "Instant till connection; automatically chimes when new customer orders arrive."
+          : "Live order connection; updates automatically as store status changes.",
     },
   ];
 
@@ -115,7 +115,7 @@ export function OrderStatusInfoModal({
           <div>
             <h3
               id="order-guide-title"
-              className="text-base font-extrabold text-[#0F2747]"
+              className="text-base font-bold text-slate-900"
             >
               Order Status Guide
             </h3>

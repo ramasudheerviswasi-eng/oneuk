@@ -57,93 +57,36 @@ export async function placeMultiStoreOrder(
 
   // 1. Generate unique 4-digit pickup / delivery code (e.g. #4821)
   const pickupCode = Math.floor(1000 + Math.random() * 9000).toString();
-
-  // 2. Calculate items subtotal and total including delivery fee
-  const itemsSubtotal = items.reduce(
-    (sum, item) => sum + Number(item.price) * item.quantity,
-    0
-  );
   const safeDeliveryFee = orderType === "delivery" ? Number(deliveryFee.toFixed(2)) : 0;
-  const grandTotal = itemsSubtotal + safeDeliveryFee;
 
-  // 3. Insert Parent Checkout
-  const { data: checkout, error: checkoutError } = await supabase
-    .from("checkouts")
-    .insert({
-      pickup_code: pickupCode,
-      customer_name: cleanName,
-      customer_phone: cleanPhone,
-      pickup_time: cleanTime,
-      grand_total: Number(grandTotal.toFixed(2)),
-      order_type: orderType,
-      delivery_address: orderType === "delivery" ? deliveryAddress?.trim() : null,
-      delivery_postcode: orderType === "delivery" ? deliveryPostcode?.trim().toUpperCase() : null,
-      delivery_fee: safeDeliveryFee,
-      user_id: user?.id || null,
-    })
-    .select("id")
-    .single();
+  // 2. Call atomic place_multistore_checkout RPC (Single ACID transaction, supports anon guest & auth users)
+  const { data: rpcData, error: rpcError } = await supabase.rpc("place_multistore_checkout", {
+    p_customer_name: cleanName,
+    p_customer_phone: cleanPhone,
+    p_pickup_time: cleanTime,
+    p_pickup_code: pickupCode,
+    p_order_type: orderType,
+    p_delivery_address: orderType === "delivery" ? deliveryAddress?.trim() : null,
+    p_delivery_postcode: orderType === "delivery" ? deliveryPostcode?.trim().toUpperCase() : null,
+    p_delivery_fee: safeDeliveryFee,
+    p_user_id: user?.id || null,
+    p_items: items as any,
+  });
 
-  if (checkoutError || !checkout) {
-    console.error("Checkout creation error:", checkoutError);
+  if (rpcError || !rpcData) {
+    console.error("Atomic checkout placement error:", rpcError);
     return { success: false, message: "Failed to place checkout. Please try again." };
   }
 
-  // 4. Group items by store for automatic atomic splitting
-  const storeGroups = new Map<string, CheckoutItemPayload[]>();
-  items.forEach((item) => {
-    if (!storeGroups.has(item.storeId)) {
-      storeGroups.set(item.storeId, []);
-    }
-    storeGroups.get(item.storeId)!.push(item);
-  });
-
-  // 5. Insert split orders per store
-  for (const [storeId, storeItems] of storeGroups.entries()) {
-    const storeSubtotal = storeItems.reduce(
-      (sum, item) => sum + Number(item.price) * item.quantity,
-      0
-    );
-
-    // Create child store order
-    const { data: storeOrder, error: storeOrderError } = await supabase
-      .from("store_orders")
-      .insert({
-        checkout_id: checkout.id,
-        store_id: storeId,
-        status: "pending",
-        subtotal: Number(storeSubtotal.toFixed(2)),
-      })
-      .select("id")
-      .single();
-
-    if (storeOrderError || !storeOrder) {
-      console.error("Store order creation error:", storeOrderError);
-      continue;
-    }
-
-    // Insert order items for this store
-    const itemRows = storeItems.map((item) => ({
-      store_order_id: storeOrder.id,
-      master_product_id: item.masterProductId,
-      product_name: item.name,
-      product_brand: item.brand,
-      pack_size: item.packSize,
-      unit_price: Number(item.price),
-      quantity: item.quantity,
-      line_total: Number((Number(item.price) * item.quantity).toFixed(2)),
-    }));
-
-    const { error: itemsError } = await supabase.from("order_items").insert(itemRows);
-    if (itemsError) {
-      console.error("Order items insert error:", itemsError);
-    }
+  const result = rpcData as { success: boolean; message?: string; checkout_id?: string; pickup_code?: string };
+  if (!result.success || !result.checkout_id) {
+    return { success: false, message: result.message || "Failed to place checkout. Please try again." };
   }
 
   return {
     success: true,
-    checkoutId: checkout.id,
-    pickupCode,
+    checkoutId: result.checkout_id,
+    pickupCode: result.pickup_code || pickupCode,
   };
 }
 
@@ -169,9 +112,9 @@ export async function getMarketplaceSettings() {
 
   return {
     delivery_enabled: data.delivery_enabled ?? true,
-    delivery_fee: Number(data.delivery_fee) || 2.5,
-    free_delivery_threshold: Number(data.free_delivery_threshold) || 25.0,
-    max_delivery_radius_miles: Number(data.max_delivery_radius_miles) || 3.0,
+    delivery_fee: data.delivery_fee != null ? Number(data.delivery_fee) : 2.5,
+    free_delivery_threshold: data.free_delivery_threshold != null ? Number(data.free_delivery_threshold) : 25.0,
+    max_delivery_radius_miles: data.max_delivery_radius_miles != null ? Number(data.max_delivery_radius_miles) : 3.0,
   };
 }
 

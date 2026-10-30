@@ -5,6 +5,8 @@ import { geocodeUkPostcode } from "@/lib/geo";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { cache } from "react";
+
 export interface ActionResult<T = unknown> {
   success: boolean;
   message?: string;
@@ -114,9 +116,9 @@ export async function logoutStoreOwner() {
 }
 
 /**
- * Get active logged-in store for the current session
+ * Get active logged-in store for the current session (cached per request)
  */
-export async function getCurrentStore() {
+export const getCurrentStore = cache(async () => {
   const supabase = await createClient();
   const {
     data: { user },
@@ -131,7 +133,7 @@ export async function getCurrentStore() {
     .single();
 
   return store;
-}
+});
 
 /**
  * Add or update an inventory item

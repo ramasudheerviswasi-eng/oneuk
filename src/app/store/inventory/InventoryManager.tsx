@@ -74,9 +74,10 @@ export function InventoryManager({
   const [customPackSize, setCustomPackSize] = useState("");
   const [customPrice, setCustomPrice] = useState("");
 
-  // Quick Price Edit inline
-  const [editingItemId, setEditingItemId] = useState<string | null>(null);
-  const [editPriceValue, setEditPriceValue] = useState("");
+  // Product Tap-to-Edit Sheet State
+  const [selectedItemForEdit, setSelectedItemForEdit] = useState<InventoryItem | null>(null);
+  const [editModalPrice, setEditModalPrice] = useState("");
+  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
 
   // Existing product IDs already on shelf
   const stockedProductIds = new Set(inventory.map((item) => item.master_product_id));
@@ -130,29 +131,35 @@ export function InventoryManager({
     );
   });
 
-  // 1. Toggle stock availability
-  async function handleToggleStock(item: InventoryItem) {
-    const newStatus = !item.is_available;
+  // 1. Toggle stock availability (optimistic)
+  async function handleToggleStock(item: InventoryItem, overrideStatus?: boolean) {
+    const newStatus = overrideStatus !== undefined ? overrideStatus : !item.is_available;
+    if (item.is_available === newStatus) return;
+
     // Optimistic update
     setInventory((prev) =>
       prev.map((i) => (i.id === item.id ? { ...i, is_available: newStatus } : i))
     );
+    if (selectedItemForEdit && selectedItemForEdit.id === item.id) {
+      setSelectedItemForEdit((prev) => (prev ? { ...prev, is_available: newStatus } : null));
+    }
 
     startTransition(async () => {
       await toggleInventoryStock(item.id, newStatus);
     });
   }
 
-  // 2. Save inline price edit
-  async function handleSavePrice(item: InventoryItem) {
-    const parsed = parseFloat(editPriceValue);
+  // 2. Save price edit from bottom sheet
+  async function handleSaveModalPrice(item: InventoryItem) {
+    const parsed = parseFloat(editModalPrice);
     if (isNaN(parsed) || parsed < 0) return;
 
     // Optimistic update
     setInventory((prev) =>
       prev.map((i) => (i.id === item.id ? { ...i, price: parsed } : i))
     );
-    setEditingItemId(null);
+    setSelectedItemForEdit(null);
+    setIsConfirmingDelete(false);
 
     startTransition(async () => {
       await updateInventoryPrice(item.id, parsed);
@@ -161,9 +168,9 @@ export function InventoryManager({
 
   // 3. Remove item from shelf
   async function handleDeleteItem(item: InventoryItem) {
-    if (!confirm(`Remove ${item.master_product?.name} from your shelf?`)) return;
-
     setInventory((prev) => prev.filter((i) => i.id !== item.id));
+    setSelectedItemForEdit(null);
+    setIsConfirmingDelete(false);
 
     startTransition(async () => {
       await deleteInventoryItem(item.id);
@@ -241,22 +248,22 @@ export function InventoryManager({
       {/* Top Action Row: Stats & Add Item Button */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs">
-          <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
-            Total Products
+          <span className="text-[11px] font-medium text-slate-500">
+            Total products
           </span>
           <p className="text-xl font-bold text-slate-900 mt-0.5">{inventory.length}</p>
         </div>
 
         <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs">
-          <span className="text-[11px] font-medium text-emerald-600 uppercase tracking-wider">
-            In Stock
+          <span className="text-[11px] font-medium text-emerald-700">
+            In stock
           </span>
           <p className="text-xl font-bold text-emerald-700 mt-0.5">{inStockCount}</p>
         </div>
 
         <div className="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs">
-          <span className="text-[11px] font-medium text-slate-500 uppercase tracking-wider">
-            Out of Stock
+          <span className="text-[11px] font-medium text-slate-500">
+            Out of stock
           </span>
           <p className="text-xl font-bold text-slate-600 mt-0.5">{outOfStockCount}</p>
         </div>
@@ -289,7 +296,7 @@ export function InventoryManager({
             <Tag className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-[#0F2747]">Your shelf is empty</h3>
+            <h3 className="text-sm font-bold text-slate-900">Your shelf is empty</h3>
             <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
               Add products from the UK master grocery catalog to start appearing in nearby customer price searches.
             </p>
@@ -307,16 +314,20 @@ export function InventoryManager({
           {filteredInventory.map((item) => {
             const product = item.master_product;
             if (!product) return null;
-            const isEditingPrice = editingItemId === item.id;
 
             return (
               <div
                 key={item.id}
-                className="p-3.5 sm:p-4 flex items-center justify-between gap-3 hover:bg-slate-50/60 transition-colors"
+                onClick={() => {
+                  setSelectedItemForEdit(item);
+                  setEditModalPrice(item.price.toFixed(2));
+                  setIsConfirmingDelete(false);
+                }}
+                className="p-3.5 sm:p-4 flex items-center justify-between gap-3 hover:bg-slate-50/80 active:bg-slate-100/80 transition-colors cursor-pointer select-none group"
               >
-                {/* Left: Icon & Details */}
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
+                {/* Left: Thumbnail & Details */}
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
                     {product.image_url ? (
                       <img
                         src={product.image_url}
@@ -333,93 +344,201 @@ export function InventoryManager({
                     )}
                   </div>
 
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-xs font-semibold text-slate-900 truncate">
-                        {product.name}
-                      </span>
-                      <span className="text-[11px] text-slate-500">
-                        • {product.pack_size}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 truncate">
-                      {product.brand} • {product.category}
+                  <div className="min-w-0 flex-1 pr-1">
+                    <h4 className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#0B8E3B] transition-colors">
+                      {product.name}
+                    </h4>
+                    <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                      {product.pack_size} • {product.brand}
                     </p>
                   </div>
                 </div>
 
-                {/* Right: Price & In-Stock Toggle */}
-                <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0">
-                  {/* Price */}
-                  {isEditingPrice ? (
-                    <div className="flex items-center gap-1">
-                      <span className="text-xs font-bold text-slate-500">£</span>
-                      <input
-                        type="number"
-                        step="0.01"
-                        autoFocus
-                        value={editPriceValue}
-                        onChange={(e) => setEditPriceValue(e.target.value)}
-                        className="w-16 px-1.5 py-1 text-xs font-bold border-2 border-[#0B8E3B] rounded-lg text-slate-900 focus:outline-none"
-                      />
-                      <button
-                        onClick={() => handleSavePrice(item)}
-                        className="p-1 text-[#0B8E3B] hover:bg-emerald-50 rounded-md active:scale-90 transition-transform"
-                      >
-                        <Check className="w-4 h-4" />
-                      </button>
-                      <button
-                        onClick={() => setEditingItemId(null)}
-                        className="p-1 text-slate-400 hover:bg-slate-100 rounded-md active:scale-90 transition-transform"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      onClick={() => {
-                        setEditingItemId(item.id);
-                        setEditPriceValue(item.price.toFixed(2));
-                      }}
-                      className="group flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-900 hover:text-[#0B8E3B] transition-colors cursor-pointer"
-                      title="Click to edit price"
-                    >
-                      <span className="text-sm font-bold tracking-tight">
-                        £{Number(item.price).toFixed(2)}
-                      </span>
-                      <Edit2 className="w-3 h-3 text-slate-400 group-hover:text-[#0B8E3B]" />
-                    </button>
-                  )}
-
-                  {/* Stock Toggle Button */}
-                  <button
-                    onClick={() => handleToggleStock(item)}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors flex items-center gap-1 ${
-                      item.is_available
-                        ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200"
-                        : "bg-slate-100 text-slate-500 hover:bg-slate-200"
-                    }`}
-                  >
+                {/* Right: Clean Price & Stock Status */}
+                <div className="flex flex-col items-end flex-shrink-0 pl-2">
+                  <span className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">
+                    £{Number(item.price).toFixed(2)}
+                  </span>
+                  <div className="flex items-center gap-1.5 mt-0.5">
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
                         item.is_available ? "bg-emerald-500" : "bg-slate-400"
                       }`}
                     />
-                    {item.is_available ? "In Stock" : "Out"}
-                  </button>
-
-                  {/* Delete */}
-                  <button
-                    onClick={() => handleDeleteItem(item)}
-                    className="p-1.5 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
-                    title="Remove from shelf"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                    <span
+                      className={`text-[10px] sm:text-[11px] font-semibold ${
+                        item.is_available ? "text-emerald-700" : "text-slate-500"
+                      }`}
+                    >
+                      {item.is_available ? "In Stock" : "Out of Stock"}
+                    </span>
+                  </div>
                 </div>
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* MODAL 0: Tap-to-Edit Product Bottom Sheet */}
+      {selectedItemForEdit && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div
+            onClick={() => {
+              setSelectedItemForEdit(null);
+              setIsConfirmingDelete(false);
+            }}
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity animate-in fade-in cursor-pointer"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom duration-200">
+            {/* Grab handle indicator for mobile */}
+            <div className="w-10 h-1 rounded-full bg-slate-200 mx-auto -mt-2 mb-1 sm:hidden" />
+
+            {/* Product Header */}
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
+                  {selectedItemForEdit.master_product?.image_url ? (
+                    <img
+                      src={selectedItemForEdit.master_product.image_url}
+                      alt={selectedItemForEdit.master_product.name}
+                      className="w-full h-full object-contain p-1"
+                    />
+                  ) : (
+                    <span className="text-[#0B8E3B]">
+                      {getCategoryIcon(selectedItemForEdit.master_product?.category_icon || "package")}
+                    </span>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-slate-900 leading-snug line-clamp-2">
+                    {selectedItemForEdit.master_product?.name}
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    {selectedItemForEdit.master_product?.pack_size} • {selectedItemForEdit.master_product?.brand}
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => {
+                  setSelectedItemForEdit(null);
+                  setIsConfirmingDelete(false);
+                }}
+                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Stock Availability Toggle */}
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-700">
+                Stock status
+              </label>
+              <div className="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+                <button
+                  type="button"
+                  onClick={() => handleToggleStock(selectedItemForEdit, true)}
+                  className={`py-2.5 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                    selectedItemForEdit.is_available
+                      ? "bg-white text-emerald-800 shadow-xs"
+                      : "text-slate-500 hover:text-slate-800"
+                  }`}
+                >
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  In Stock
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleToggleStock(selectedItemForEdit, false)}
+                  className={`py-2.5 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                    !selectedItemForEdit.is_available
+                      ? "bg-white text-rose-700 shadow-xs"
+                      : "text-slate-500 hover:text-slate-800"
+                  }`}
+                >
+                  <span className="w-2 h-2 rounded-full bg-rose-500" />
+                  Out of Stock
+                </button>
+              </div>
+            </div>
+
+            {/* Price Input */}
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-slate-700">
+                Store shelf price (£)
+              </label>
+              <div className="relative rounded-xl shadow-xs">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 font-bold text-lg">
+                  £
+                </div>
+                <input
+                  type="number"
+                  step="0.01"
+                  autoFocus
+                  required
+                  value={editModalPrice}
+                  onChange={(e) => setEditModalPrice(e.target.value)}
+                  className="block w-full pl-8 pr-3.5 py-3 text-lg font-bold text-slate-900 rounded-xl border border-slate-300 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 outline-none transition-all"
+                  placeholder="0.00"
+                />
+              </div>
+              <p className="text-[11px] text-slate-500">
+                Customers will see this live price when searching nearby.
+              </p>
+            </div>
+
+            {/* Save Button */}
+            <button
+              onClick={() => handleSaveModalPrice(selectedItemForEdit)}
+              disabled={isPending || !editModalPrice}
+              className="w-full py-3 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-bold text-sm shadow-sm active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            >
+              {isPending ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Check className="w-4 h-4" />
+              )}
+              Save Shelf Price
+            </button>
+
+            {/* Remove from Shelf Section */}
+            <div className="pt-2 border-t border-slate-100">
+              {isConfirmingDelete ? (
+                <div className="p-3 bg-rose-50 rounded-xl border border-rose-100 flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-rose-800">
+                    Remove item from shelf?
+                  </span>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setIsConfirmingDelete(false)}
+                      className="px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-rose-100 rounded-lg cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteItem(selectedItemForEdit)}
+                      className="px-2.5 py-1 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer"
+                    >
+                      Confirm
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsConfirmingDelete(true)}
+                  className="w-full py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Remove from shelf
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       )}
 
@@ -475,7 +594,7 @@ export function InventoryManager({
                     )}
                   </div>
                   <div>
-                    <h4 className="text-sm font-extrabold text-[#0F2747]">
+                    <h4 className="text-sm font-bold text-slate-900">
                       {selectedProduct.name}
                     </h4>
                     <p className="text-xs text-slate-600">
@@ -485,8 +604,8 @@ export function InventoryManager({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
-                    Your Store Price (£) *
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Your store price (£) *
                   </label>
                   <div className="mt-1 relative rounded-xl shadow-xs">
                     <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 font-bold">
@@ -588,7 +707,7 @@ export function InventoryManager({
                             )}
                           </div>
                           <div className="min-w-0">
-                            <h4 className="text-xs font-bold text-[#0F2747] truncate">
+                            <h4 className="text-xs font-bold text-slate-900 truncate">
                               {product.name}
                             </h4>
                             <p className="text-[10px] text-slate-500 truncate">

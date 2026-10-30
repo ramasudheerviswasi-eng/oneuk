@@ -205,7 +205,7 @@ export function CameraQrScanner({
             {/* Scanning Target Overlay */}
             {!scannerError && (
               <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center">
-                <div className="w-48 h-48 border-2 border-dashed border-[#A7D949] rounded-2xl relative animate-pulse">
+                <div className="w-48 h-48 border-2 border-dashed border-emerald-400/80 rounded-2xl relative animate-pulse">
                   <div className="absolute top-0 left-0 w-4 h-4 border-t-4 border-l-4 border-[#0B8E3B] rounded-tl" />
                   <div className="absolute top-0 right-0 w-4 h-4 border-t-4 border-r-4 border-[#0B8E3B] rounded-tr" />
                   <div className="absolute bottom-0 left-0 w-4 h-4 border-b-4 border-l-4 border-[#0B8E3B] rounded-bl" />
@@ -267,7 +267,7 @@ export function CameraQrScanner({
               maxLength={6}
               autoFocus
               placeholder="4821"
-              className="w-full text-center font-mono text-3xl font-black text-[#0F2747] tracking-widest py-3 px-8 rounded-2xl border-2 border-slate-200 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 outline-none transition-all placeholder:text-slate-300"
+              className="w-full text-center font-mono text-3xl font-black text-slate-900 tracking-widest py-3 px-8 rounded-2xl border-2 border-slate-200 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 outline-none transition-all placeholder:text-slate-300"
             />
           </div>
 

@@ -86,8 +86,10 @@ export default function CheckoutPage() {
     "Tomorrow Morning",
   ];
 
-  // Calculate delivery fee
-  const isFreeDelivery = grandTotal >= settings.free_delivery_threshold;
+  // Calculate delivery fee (threshold must be > 0 to offer free delivery; 0 means free delivery is disabled)
+  const isFreeDelivery =
+    settings.free_delivery_threshold > 0 &&
+    grandTotal >= settings.free_delivery_threshold;
   const deliveryFee = orderType === "delivery" ? (isFreeDelivery ? 0 : settings.delivery_fee) : 0;
   const finalPayableTotal = grandTotal + deliveryFee;
 
@@ -101,7 +103,7 @@ export default function CheckoutPage() {
 
   async function handleValidatePostcode(postcodeToTest: string) {
     const clean = postcodeToTest.trim().toUpperCase();
-    if (!clean || clean.length < 5) return;
+    if (!clean || clean.length < 2) return;
 
     setPostcodeValidating(true);
     setPostcodeError(null);

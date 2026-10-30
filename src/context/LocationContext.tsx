@@ -91,6 +91,7 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
 
           // Reverse geocode via postcodes.io
           let label = "Current Device Location";
+          let postcode: string | undefined = undefined;
           try {
             const res = await fetch(
               `https://api.postcodes.io/postcodes?lon=${lng}&lat=${lat}&limit=1`
@@ -99,6 +100,7 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
             if (data.status === 200 && data.result && data.result.length > 0) {
               const p = data.result[0];
               label = `${p.admin_district || p.parish || "Nearby"}, ${p.postcode}`;
+              postcode = p.postcode;
             }
           } catch {
             // Label fallback
@@ -108,6 +110,7 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
             lat,
             lng,
             label,
+            postcode,
             isGps: true,
           };
 
@@ -147,6 +150,19 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
     };
 
     saveLocation(newLoc);
+
+    // Sync saved customer profile postcode if profile exists
+    try {
+      const storedProfile = localStorage.getItem("oneuk_customer_profile");
+      if (storedProfile) {
+        const p = JSON.parse(storedProfile);
+        p.postcode = geo.postcode;
+        localStorage.setItem("oneuk_customer_profile", JSON.stringify(p));
+      }
+    } catch {
+      // Safe ignore
+    }
+
     setIsLoading(false);
     return true;
   };

@@ -22,6 +22,14 @@ export function LocationModal({ isOpen, onClose }: LocationModalProps) {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  // Sync postcodeInput whenever modal is opened or location updates
+  useEffect(() => {
+    if (isOpen) {
+      setPostcodeInput(location?.postcode || "");
+      setErrorMsg(null);
+    }
+  }, [isOpen, location?.postcode]);
+
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -60,7 +68,7 @@ export function LocationModal({ isOpen, onClose }: LocationModalProps) {
     if (success) {
       onClose();
     } else {
-      setErrorMsg("Postcode not found. Please try again.");
+      setErrorMsg("Postcode or area not found. Please try again (e.g. SW1A 1AA or SW1A).");
     }
   }
 
