@@ -4,10 +4,10 @@ import { ProductComparisonFeed } from "@/components/customer/ProductComparisonFe
 
 export default function CustomerHomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F9FAF7]">
+    <div className="min-h-screen flex flex-col bg-[#073B2E]">
       <CustomerHeader />
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-5 pb-24 md:pb-8">
+      <main className="flex-1 flex flex-col w-full">
         <ProductComparisonFeed />
       </main>
     </div>

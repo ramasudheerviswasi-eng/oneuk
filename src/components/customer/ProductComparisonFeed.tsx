@@ -303,54 +303,63 @@ export function ProductComparisonFeed() {
   }, [visibleCount, groupedProducts.length, BATCH_SIZE]);
 
   return (
-    <div className="space-y-4 pb-20 sm:pb-6">
-      {/* Search Bar with Forest Green Focus Ring */}
-      <div className="relative">
-        <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-[50%] pointer-events-none" />
-        <input
-          type="text"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Search milk, bread, eggs, apples, Lurpak..."
-          className="w-full h-11 bg-white rounded-2xl border border-slate-200/90 pl-10 pr-10 text-xs sm:text-sm text-[#073B2E] placeholder:text-slate-400 shadow-2xs hover:border-slate-300 focus:outline-none focus:border-[#073B2E] focus:ring-4 focus:ring-[#073B2E]/10 transition-all font-medium"
-        />
-        {searchTerm && (
-          <button
-            onClick={() => setSearchTerm("")}
-            className="absolute right-3.5 top-1/2 -translate-y-[50%] text-slate-400 hover:text-slate-600 cursor-pointer p-1"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
-      </div>
+    <div className="flex-1 flex flex-col w-full">
+      {/* Top Forest Green (#073B2E) Area: Search Bar & Hero Promo */}
+      <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 pt-1 sm:pt-2 pb-4 sm:pb-5 space-y-3 sm:space-y-4">
+        {/* Search Bar with Embedded Dark Green Button & Gold Icon matching reference */}
+        <div className="relative flex items-center h-12 sm:h-13 w-full bg-white rounded-full pl-4 pr-1.5 shadow-md transition-all focus-within:ring-2 focus-within:ring-[#C5A059]">
+          <Search className="w-4 h-4 text-slate-400 flex-shrink-0 mr-2.5" />
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Search for a product..."
+            className="flex-1 bg-transparent text-xs sm:text-sm text-[#073B2E] placeholder:text-slate-400 font-medium focus:outline-none min-w-0"
+          />
+          {searchTerm && (
+            <button
+              type="button"
+              onClick={() => setSearchTerm("")}
+              className="p-1 mr-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+              aria-label="Clear search"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+          {/* Embedded dark green button with gold search icon matching reference */}
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#073B2E] text-[#C5A059] flex items-center justify-center flex-shrink-0 shadow-xs cursor-default">
+            <Search className="w-4 h-4 text-[#C5A059] stroke-[2.5]" />
+          </div>
+        </div>
 
-      {/* Screen 2 Hero Promotional Banner */}
-      {!searchTerm && (
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#063226] via-[#0A4D3C] to-[#04241B] p-4 sm:p-5 text-white shadow-xs border border-[#C5A059]/30">
-          <div className="relative flex items-center justify-between gap-4">
-            <div className="space-y-1.5 max-w-[280px] sm:max-w-md">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/40 text-[#E8D3A2] text-[10px] font-extrabold tracking-wide uppercase">
-                <ShieldCheck className="w-3 h-3 text-[#C5A059]" />
-                OneUK Price Match
-              </span>
-              <h2 className="text-base sm:text-xl font-black text-white leading-tight tracking-tight">
-                Shop Local, Save More
+        {/* Hero Promotional Banner matching reference */}
+        {!searchTerm && (
+          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#C5A059]/70 bg-gradient-to-r from-[#05281E] via-[#073B2E] to-[#0A4D3B] p-4 sm:p-5 text-white shadow-lg flex items-center justify-between gap-3">
+            <div className="space-y-1 sm:space-y-1.5 max-w-[210px] sm:max-w-xs z-10 flex-shrink-0">
+              <h2 className="text-xl sm:text-2xl font-black text-white leading-tight tracking-tight">
+                Shop Local<br />Save More
               </h2>
-              <p className="text-xs text-white/80 leading-relaxed font-medium">
-                Compare real live prices across nearby independent shops and collect fresh groceries.
+              <p className="text-xs sm:text-sm text-white/80 leading-snug font-medium">
+                Compare prices at nearby independent shops.
               </p>
             </div>
 
-            {/* Visual Grocery Basket Badge */}
-            <div className="hidden xs:flex flex-col items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/10 border border-[#C5A059]/30 p-2 flex-shrink-0 shadow-inner">
-              <ShoppingBag className="w-8 h-8 sm:w-10 sm:h-10 text-[#C5A059] mb-1 drop-shadow-sm" />
-              <span className="text-[9px] font-extrabold text-[#E8D3A2] tracking-wider uppercase text-center leading-tight">
-                Best Prices
-              </span>
+            {/* Rustic Harvest Basket Illustration */}
+            <div className="w-28 h-20 sm:w-36 sm:h-24 md:w-44 md:h-28 relative flex-shrink-0 flex items-center justify-end">
+              <img
+                src="/brand/grocery-basket-hero.jpg"
+                alt="Shop Local Save More"
+                className="max-h-full max-w-full object-contain drop-shadow-md rounded-lg"
+                loading="eager"
+              />
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
+
+      {/* Pure White Body Container with Curved Top Corners directly below Hero Card */}
+      <div className="w-full flex-1 bg-white rounded-t-[32px] sm:rounded-t-[36px] shadow-2xl pt-5 sm:pt-6 px-3 sm:px-4 pb-24 md:pb-12">
+        <div className="max-w-5xl mx-auto space-y-4">
 
       {/* Screen 2 Visual Category Action Tiles */}
       <div className="space-y-2">
@@ -796,6 +805,8 @@ export function ProductComparisonFeed() {
           )}
         </div>
       )}
+        </div>
+      </div>
 
       {/* Floating Bottom Basket Bar for Mobile (Subtle White Pill with Forest Green Accents) */}
       {totalItemCount > 0 && (

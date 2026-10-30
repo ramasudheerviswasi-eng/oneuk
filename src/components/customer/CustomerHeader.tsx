@@ -45,9 +45,9 @@ export function CustomerHeader() {
 
   return (
     <>
-      <header className="bg-white border-b border-slate-200/80 sticky top-0 z-40">
+      <header className="bg-[#073B2E] border-none sticky top-0 z-40">
         <div className="max-w-5xl mx-auto px-3 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-4">
-          {/* Logo (Official Gold E Brand Logo) */}
+          {/* Logo (3D Swirl with Gold ONEUK text matching reference) */}
           <Link
             href="/"
             className="flex items-center flex-shrink-0 active:scale-98 transition-transform"
@@ -61,18 +61,18 @@ export function CustomerHeader() {
             </div>
           </Link>
 
-          {/* Location Selector: Clean & transparent, zero background highlight */}
+          {/* Location Selector: Minimalist '📍 London' matching reference */}
           <button
             onClick={() => setIsLocationModalOpen(true)}
-            className="flex items-center gap-1.5 h-9 px-2.5 rounded-xl text-slate-800 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors active:scale-95 flex-shrink-0 cursor-pointer ml-auto md:ml-0 border border-transparent hover:border-slate-200/80"
+            className="flex items-center gap-1.5 h-9 px-2.5 rounded-xl text-white hover:bg-white/10 transition-colors active:scale-95 flex-shrink-0 cursor-pointer ml-auto md:ml-0"
             aria-label={`Location: ${location?.label || "Set Location"}`}
             title={`Active location: ${location?.label || "Set Location"} (Click to edit)`}
           >
-            <MapPin className="w-4 h-4 text-[#073B2E] flex-shrink-0 -translate-y-[0.5px]" />
-            <span className="text-xs font-bold text-[#073B2E] leading-none">
+            <MapPin className="w-4 h-4 text-[#C5A059] flex-shrink-0 -translate-y-[0.5px]" />
+            <span className="text-xs font-bold text-white leading-none">
               {displayLocation}
             </span>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+            <ChevronDown className="w-3 h-3 text-white/60 flex-shrink-0" />
           </button>
 
           {/* Right Actions: Desktop Only (Mobile navigates via tactile CustomerBottomNav) */}
@@ -80,55 +80,55 @@ export function CustomerHeader() {
             {/* How it works modal trigger */}
             <button
               onClick={() => setIsAboutModalOpen(true)}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               title="How OneUK works"
             >
-              <HelpCircle className="w-4 h-4 text-slate-400" />
+              <HelpCircle className="w-4 h-4 text-white/60" />
               <span>How it works</span>
             </button>
 
             {/* Customer Orders Modal Trigger */}
             <button
               onClick={() => setIsOrdersModalOpen(true)}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               title="My Orders & Pickups"
             >
-              <ClipboardList className="w-4 h-4 text-slate-400" />
+              <ClipboardList className="w-4 h-4 text-white/60" />
               <span>Orders</span>
             </button>
 
             {/* Store Portal Link */}
             <Link
               href="/store"
-              className="hidden lg:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors"
+              className="hidden lg:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10 transition-colors"
             >
-              <Store className="w-3.5 h-3.5 text-slate-400" />
+              <Store className="w-3.5 h-3.5 text-white/60" />
               <span>For Stores</span>
             </Link>
 
             {/* Customer Account Trigger */}
             <button
               onClick={() => setIsProfileModalOpen(true)}
-              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
               title="My Account Details"
             >
-              <User className="w-4 h-4 text-slate-400" />
+              <User className="w-4 h-4 text-white/60" />
               <span>Profile</span>
             </button>
 
-            {/* Tactile Basket Button */}
+            {/* Tactile Basket Button (Gold Brand Accent) */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative flex items-center justify-center gap-2 h-9 sm:h-10 px-3 sm:px-4 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-bold text-xs shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer flex-shrink-0"
+              className="relative flex items-center justify-center gap-2 h-9 sm:h-10 px-3 sm:px-4 rounded-xl bg-[#C5A059] hover:bg-[#B38F48] text-[#073B2E] font-black text-xs shadow-md transition-all active:scale-95 cursor-pointer flex-shrink-0"
               aria-label="View Shopping Basket"
             >
-              <ShoppingBag className="w-4 h-4 text-[#C5A059]" />
+              <ShoppingBag className="w-4 h-4 text-[#073B2E]" />
               <span>
                 {totalItemCount > 0 ? `£${grandTotal.toFixed(2)}` : "Basket"}
               </span>
 
               {totalItemCount > 0 && (
-                <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#C5A059] text-[#073B2E] text-[10px] font-black shadow-xs">
+                <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#073B2E] text-white text-[10px] font-black shadow-xs">
                   {totalItemCount}
                 </span>
               )}
