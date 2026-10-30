@@ -305,7 +305,7 @@ export function ProductComparisonFeed() {
   return (
     <div className="flex-1 flex flex-col w-full">
       {/* Top Forest Green (#073B2E) Area: Search Bar & Hero Promo */}
-      <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 pt-1 sm:pt-2 pb-4 sm:pb-5 space-y-3 sm:space-y-4">
+      <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4 pb-4 sm:pb-5 space-y-3 sm:space-y-4">
         {/* Search Bar with Embedded Dark Green Button & Gold Icon matching reference */}
         <div className="relative flex items-center h-12 sm:h-13 w-full bg-white rounded-full pl-4 pr-1.5 shadow-md transition-all focus-within:ring-2 focus-within:ring-[#C5A059]">
           <Search className="w-4 h-4 text-slate-400 flex-shrink-0 mr-2.5" />
