@@ -115,16 +115,16 @@ export function ProductComparisonFeed() {
     setVisibleCount(BATCH_SIZE);
   }, [searchTerm, selectedCategory]);
 
-  // Visual Category Action Tiles (Matching Screen 2 Reference)
+  // Visual Category Action Tiles (Strict Single-Word Labels - Zero Truncation)
   const categoryTiles = [
     { label: "All", icon: ShoppingBag, categoryMatch: "All" },
-    { label: "Dairy & Eggs", icon: Milk, categoryMatch: "Dairy & Eggs" },
-    { label: "Fresh Food", icon: Apple, categoryMatch: "Fresh Produce" },
+    { label: "Dairy", icon: Milk, categoryMatch: "Dairy & Eggs" },
+    { label: "Fresh", icon: Apple, categoryMatch: "Fresh Produce" },
     { label: "Bakery", icon: Wheat, categoryMatch: "Bakery" },
     { label: "Drinks", icon: Coffee, categoryMatch: "Drinks" },
     { label: "Pantry", icon: Package, categoryMatch: "Pantry" },
     { label: "Snacks", icon: Cookie, categoryMatch: "Snacks" },
-    { label: "Household", icon: Sparkles, categoryMatch: "Household" },
+    { label: "Home", icon: Sparkles, categoryMatch: "Household" },
   ];
 
   // Helper to open Store Info modal and JIT-fetch store phone
