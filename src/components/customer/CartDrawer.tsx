@@ -12,6 +12,7 @@ import {
   Trash2,
   Store,
   ArrowRight,
+  ArrowLeft,
 } from "lucide-react";
 
 export function CartDrawer() {
@@ -46,39 +47,37 @@ export function CartDrawer() {
       {/* Backdrop */}
       <div
         onClick={() => setIsCartOpen(false)}
-        className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity animate-in fade-in duration-200 cursor-pointer"
+        className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200 cursor-pointer"
         aria-hidden="true"
       />
 
       <div className="fixed inset-x-0 bottom-0 sm:inset-y-0 sm:left-auto sm:right-0 max-w-full flex flex-col justify-end sm:justify-start">
-        <div className="w-full sm:w-screen sm:max-w-md bg-white shadow-2xl flex flex-col rounded-t-3xl sm:rounded-none max-h-[90vh] sm:max-h-full overflow-hidden animate-in slide-in-from-bottom sm:slide-in-from-right duration-250">
-          {/* Mobile Bottom Sheet Drag Handle */}
-          <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mt-2.5 mb-1 sm:hidden flex-shrink-0" />
-
-          {/* Header */}
-          <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between flex-shrink-0">
+        <div className="w-full sm:w-screen sm:max-w-md bg-[#073B2E] shadow-2xl flex flex-col rounded-t-[32px] sm:rounded-none max-h-[92vh] sm:max-h-full overflow-hidden animate-in slide-in-from-bottom sm:slide-in-from-right duration-250">
+          
+          {/* Top Heading Area: Forest Green (#073B2E) */}
+          <div className="p-4 sm:p-5 flex items-center justify-between text-white flex-shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#E8F5E9] text-[#073B2E] flex items-center justify-center flex-shrink-0 border border-emerald-200/80">
-                <ShoppingBag className="w-5 h-5" />
-              </div>
+              <button
+                onClick={() => setIsCartOpen(false)}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+                aria-label="Back"
+              >
+                <ArrowLeft className="w-4 h-4 text-white" />
+              </button>
               <div>
-                <h2 className="text-base font-extrabold text-[#073B2E]">Your Basket</h2>
-                <p className="text-xs text-slate-500 font-medium">
+                <h2 className="text-base font-extrabold text-white">Your Basket</h2>
+                <p className="text-xs text-white/70 font-medium">
                   {totalItemCount} {totalItemCount === 1 ? "item" : "items"} · {storeGroups.length} {storeGroups.length === 1 ? "local shop" : "local shops"}
                 </p>
               </div>
             </div>
 
-            <button
-              onClick={() => setIsCartOpen(false)}
-              className="p-2 text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer active:scale-95"
-              aria-label="Close basket"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="w-8 h-8" />
           </div>
 
-          {/* Cart Body */}
+          {/* Main Body Content: Pure White with Circular Corners */}
+          <div className="flex-1 bg-white rounded-t-[32px] sm:rounded-none flex flex-col overflow-hidden">
+            {/* Cart Body */}
           {items.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-3">
               <div className="w-16 h-16 rounded-full bg-slate-50 text-slate-400 flex items-center justify-center border border-slate-100">
@@ -223,6 +222,7 @@ export function CartDrawer() {
               </div>
             </>
           )}
+          </div>
         </div>
       </div>
     </div>

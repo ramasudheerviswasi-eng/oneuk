@@ -16,6 +16,7 @@ import {
   AlertCircle,
   Truck,
   Info,
+  ArrowLeft,
 } from "lucide-react";
 
 export interface StoredOrder {
@@ -160,37 +161,33 @@ export function OrdersModal({ isOpen, onClose }: OrdersModalProps) {
       />
 
       <div className="fixed inset-x-0 bottom-0 sm:inset-y-0 sm:left-auto sm:right-0 max-w-full flex flex-col justify-end sm:justify-start">
-        <div className="w-full sm:w-screen sm:max-w-md bg-white shadow-2xl flex flex-col rounded-t-3xl sm:rounded-none max-h-[90vh] sm:max-h-full overflow-hidden animate-in slide-in-from-bottom sm:slide-in-from-right duration-250">
-          {/* Mobile Bottom Sheet Handle */}
-          <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mt-2.5 mb-1 sm:hidden flex-shrink-0" />
-
-          {/* Header */}
-          <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between flex-shrink-0">
+        <div className="w-full sm:w-screen sm:max-w-md bg-[#073B2E] shadow-2xl flex flex-col rounded-t-[32px] sm:rounded-none max-h-[92vh] sm:max-h-full overflow-hidden animate-in slide-in-from-bottom sm:slide-in-from-right duration-250">
+          
+          {/* Top Heading Area: Forest Green (#073B2E) */}
+          <div className="p-4 sm:p-5 flex items-center justify-between text-white flex-shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#E8F5E9] text-[#073B2E] flex items-center justify-center border border-emerald-200/80 -translate-y-[0.5px]">
-                <ClipboardList className="w-5 h-5" />
-              </div>
+              <button
+                onClick={onClose}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+                aria-label="Back"
+              >
+                <ArrowLeft className="w-4 h-4 text-white" />
+              </button>
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-[#073B2E] leading-tight">
+                <h2 className="text-base font-extrabold text-white leading-tight">
                   Orders & Pickups
                 </h2>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-white/70">
                   Active till QR passes & receipts
                 </p>
               </div>
             </div>
 
-            <button
-              onClick={onClose}
-              className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
-              aria-label="Close orders modal"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <div className="w-8 h-8" />
           </div>
 
-          {/* Body Content */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+          {/* Body Content: Pure White with Circular Corners */}
+          <div className="flex-1 bg-white rounded-t-[32px] sm:rounded-none overflow-y-auto p-4 sm:p-5 space-y-4">
             {/* Recent Orders Section */}
             <div>
               <div className="flex items-center justify-between mb-2">

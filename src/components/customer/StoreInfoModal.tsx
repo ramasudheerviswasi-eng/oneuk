@@ -150,8 +150,8 @@ export function StoreInfoModal({ isOpen, onClose, store }: StoreInfoModalProps) 
             </div>
           </div>
 
-          {/* Details Body */}
-          <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
+          {/* Details Body: Pure White with Circular Corners */}
+          <div className="flex-1 bg-white rounded-t-[32px] overflow-y-auto p-5 space-y-4 text-xs">
             {/* Physical Location Card */}
             <div className="p-4 rounded-2xl bg-[#F9FAF7] border border-slate-200/80 space-y-1.5">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -161,25 +161,15 @@ export function StoreInfoModal({ isOpen, onClose, store }: StoreInfoModalProps) 
                 {store.address}
               </p>
               <p className="text-slate-500 text-[11px]">
-                Click & collect pickup location. Your order will be prepared ready for collection here.
+                OneUK click & collect pickup counter.
               </p>
             </div>
 
-            {/* About the Shop */}
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 space-y-1.5 shadow-2xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                About this Shop
-              </span>
-              <p className="text-slate-700 leading-relaxed text-xs">
-                Your trusted local independent grocer offering fresh daily produce, dairy, bakery, and pantry essentials. Supporting {store.name} directly strengthens your local high street.
-              </p>
-            </div>
-
-            {/* Service Type Note */}
+            {/* Quick Partner Trust Badge */}
             <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/60 flex items-center gap-2.5">
               <Clock className="w-4 h-4 text-[#073B2E] flex-shrink-0" />
               <p className="text-[11px] text-[#073B2E] font-medium leading-tight">
-                Orders placed on OneUK are confirmed directly with store staff for fast collection.
+                Confirmed directly with store staff for fast pickup.
               </p>
             </div>
           </div>
