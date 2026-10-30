@@ -88,7 +88,7 @@ export function StoreNav({}: StoreNavProps) {
                 "flex flex-col items-center justify-center gap-1 h-full py-1 rounded-xl transition-all active:scale-95 text-center min-w-0 select-none cursor-pointer",
                 "md:flex-row md:gap-2 md:px-4 md:py-2 md:h-10",
                 isActive
-                  ? "text-[#0B8E3B] font-bold md:bg-emerald-50 md:text-[#0B8E3B]"
+                  ? "text-[#073B2E] font-bold md:bg-[#E8F5E9] md:text-[#073B2E]"
                   : "text-slate-500 hover:text-slate-900 md:hover:bg-slate-100 font-medium"
               )}
             >
@@ -96,12 +96,12 @@ export function StoreNav({}: StoreNavProps) {
                 <Icon
                   className={cn(
                     "w-5 h-5 md:w-4 h-4 flex-shrink-0 transition-transform",
-                    isActive ? "scale-105 text-[#0B8E3B]" : "text-slate-400"
+                    isActive ? "scale-105 text-[#073B2E]" : "text-slate-400"
                   )}
                 />
                 {/* Active dot indicator on mobile */}
                 {isActive && (
-                  <span className="w-1 h-1 rounded-full bg-[#0B8E3B] absolute -bottom-1 left-1/2 -translate-x-1/2 md:hidden" />
+                  <span className="w-1 h-1 rounded-full bg-[#073B2E] absolute -bottom-1 left-1/2 -translate-x-1/2 md:hidden" />
                 )}
               </div>
 

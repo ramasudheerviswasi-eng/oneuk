@@ -32,7 +32,7 @@ export default function StoreLoginPage() {
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center">
-          <div className="w-12 h-12 rounded-xl bg-[#0B8E3B] flex items-center justify-center text-white shadow-xs">
+          <div className="w-12 h-12 rounded-xl bg-[#073B2E] flex items-center justify-center text-white shadow-xs">
             <Store className="w-6 h-6" />
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function StoreLoginPage() {
                 required
                 autoComplete="email"
                 placeholder="store@example.co.uk"
-                className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#0B8E3B] focus:ring-1 focus:ring-[#0B8E3B] text-sm"
+                className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#073B2E] focus:ring-1 focus:ring-[#073B2E] text-sm"
               />
             </div>
 
@@ -78,14 +78,14 @@ export default function StoreLoginPage() {
                 required
                 autoComplete="current-password"
                 placeholder="••••••••"
-                className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#0B8E3B] focus:ring-1 focus:ring-[#0B8E3B] text-sm"
+                className="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#073B2E] focus:ring-1 focus:ring-[#073B2E] text-sm"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] px-4 py-3 text-sm font-bold text-white shadow-xs active:scale-98 transition-all cursor-pointer disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#073B2E] hover:bg-[#052C22] px-4 py-3 text-sm font-bold text-white shadow-xs active:scale-98 transition-all cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -106,7 +106,7 @@ export default function StoreLoginPage() {
               New store?{" "}
               <Link
                 href="/store/register"
-                className="font-semibold text-[#0B8E3B] hover:text-[#087531] hover:underline"
+                className="font-semibold text-[#073B2E] hover:text-[#052C22] hover:underline"
               >
                 Register here
               </Link>

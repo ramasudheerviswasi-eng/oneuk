@@ -34,21 +34,21 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
       />
 
       <div className="min-h-full flex items-center justify-center p-4">
-        <div className="relative bg-white w-full max-w-lg rounded-3xl p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150">
+        <div className="relative bg-white w-full max-w-lg rounded-xl p-5 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <OneUKLogo showTagline size="sm" />
             <button
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-slate-700 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Mission statement */}
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900">
               Local Groceries, Made Easier
             </h2>
             <p className="text-xs text-slate-600 mt-1 leading-relaxed">
@@ -57,14 +57,14 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
           </div>
 
           {/* How It Works - 4 Steps */}
-          <div className="space-y-3 pt-1">
+          <div className="space-y-2.5 pt-1">
             <h3 className="text-xs font-bold text-slate-700">
               How collection works
             </h3>
 
-            <div className="space-y-2.5 text-xs">
-              <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-bold flex-shrink-0">
+            <div className="space-y-2 text-xs">
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div className="w-6 h-6 rounded-lg bg-[#E8F5E9] text-[#073B2E] flex items-center justify-center font-bold text-xs flex-shrink-0">
                   1
                 </div>
                 <div>
@@ -75,8 +75,8 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-bold flex-shrink-0">
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div className="w-6 h-6 rounded-lg bg-[#E8F5E9] text-[#073B2E] flex items-center justify-center font-bold text-xs flex-shrink-0">
                   2
                 </div>
                 <div>
@@ -87,8 +87,8 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-bold flex-shrink-0">
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div className="w-6 h-6 rounded-lg bg-[#E8F5E9] text-[#073B2E] flex items-center justify-center font-bold text-xs flex-shrink-0">
                   3
                 </div>
                 <div>
@@ -99,8 +99,8 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                <div className="w-7 h-7 rounded-xl bg-emerald-100 text-[#0B8E3B] flex items-center justify-center font-bold flex-shrink-0">
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div className="w-6 h-6 rounded-lg bg-[#E8F5E9] text-[#073B2E] flex items-center justify-center font-bold text-xs flex-shrink-0">
                   4
                 </div>
                 <div>
@@ -116,7 +116,7 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
           {/* Dismiss button */}
           <button
             onClick={onClose}
-            className="w-full py-3 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-bold text-xs shadow-xs transition-all cursor-pointer"
           >
             Got it, let's shop
           </button>

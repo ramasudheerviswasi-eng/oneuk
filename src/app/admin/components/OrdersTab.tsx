@@ -137,7 +137,7 @@ Please bring pocket card reader (SumUp/Zettle). Tap Apple Pay/card at doorstep.`
   if (loading && orders.length === 0) {
     return (
       <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
-        <Loader2 className="w-6 h-6 animate-spin text-[#0B8E3B] mx-auto" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#073B2E] mx-auto" />
         <p className="text-xs font-semibold text-slate-500">Loading orders...</p>
       </div>
     );
@@ -179,7 +179,7 @@ Please bring pocket card reader (SumUp/Zettle). Tap Apple Pay/card at doorstep.`
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by pickup code (#1234), customer name, postcode, or phone..."
-          className="w-full bg-white rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] shadow-2xs"
+          className="w-full bg-white rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#073B2E] shadow-2xs"
         />
       </div>
 
@@ -201,7 +201,7 @@ Please bring pocket card reader (SumUp/Zettle). Tap Apple Pay/card at doorstep.`
                 {/* Order Header */}
                 <div className="flex items-start justify-between border-b border-slate-100 pb-3 flex-wrap gap-2">
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="font-mono text-base font-black text-[#0B8E3B] bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-200/80 shadow-2xs">
+                    <span className="font-mono text-base font-black text-[#073B2E] bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-200/80 shadow-2xs">
                       #{chk.pickup_code}
                     </span>
 

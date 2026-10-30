@@ -84,98 +84,98 @@ export function LocationModal({ isOpen, onClose }: LocationModalProps) {
       />
 
       {/* Modal Dialog */}
-      <div className="relative z-10 bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 animate-in slide-in-from-bottom sm:zoom-in-95 duration-200 select-none">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#0B8E3B] flex items-center justify-center border border-emerald-100/80 -translate-y-[0.5px]">
-              <MapPin className="w-4 h-4" />
-            </div>
-            <h3 className="text-base font-bold text-slate-900 leading-tight">
+      <div className="relative z-10 bg-white w-full sm:max-w-md rounded-t-xl sm:rounded-xl shadow-2xl overflow-hidden animate-in slide-in-from-bottom sm:zoom-in-95 duration-200 select-none">
+        {/* Top Heading Area: Forest Green (#073B2E) - Sleek compact single line */}
+        <div className="bg-[#073B2E] px-3.5 py-2.5 sm:px-4 sm:py-2.5 flex items-center justify-between text-white flex-shrink-0">
+          <div className="flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-[#C5A059] flex-shrink-0 -translate-y-[0.5px]" />
+            <h3 className="text-xs sm:text-sm font-bold text-white truncate leading-none">
               Location & Radius
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
             aria-label="Close"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5 text-white" />
           </button>
         </div>
 
-        {errorMsg && (
-          <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center gap-2 text-xs text-rose-700">
-            <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-600" />
-            <span>{errorMsg}</span>
-          </div>
-        )}
-
-        {/* Current Location GPS Button */}
-        <button
-          onClick={handleGpsClick}
-          disabled={loading}
-          className="w-full flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-bold text-xs transition-all active:scale-98 cursor-pointer disabled:opacity-50"
-        >
-          {loading ? (
-            <Loader2 className="w-4 h-4 animate-spin text-[#0B8E3B]" />
-          ) : (
-            <Navigation className="w-4 h-4 text-[#0B8E3B]" />
+        <div className="p-4 sm:p-5 space-y-4">
+          {errorMsg && (
+            <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center gap-2 text-xs text-rose-700">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-600" />
+              <span>{errorMsg}</span>
+            </div>
           )}
-          <span>Use current location</span>
-        </button>
 
-        {/* Subtractive divider: quiet lowercase 'or' */}
-        <div className="relative flex items-center justify-center py-1">
-          <div className="border-t border-slate-200 w-full" />
-          <span className="bg-white px-2.5 text-xs text-slate-400 absolute">
-            or
-          </span>
-        </div>
-
-        {/* Postcode Input (Zero all-caps labels) */}
-        <form onSubmit={handlePostcodeSubmit} className="flex gap-2">
-          <input
-            type="text"
-            value={postcodeInput}
-            onChange={(e) => setPostcodeInput(e.target.value)}
-            placeholder="Enter UK postcode (e.g. SW1A 1AA)"
-            className="flex-1 h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-mono uppercase font-bold text-slate-900 placeholder:text-slate-400 placeholder:normal-case placeholder:font-sans placeholder:font-normal focus:outline-none focus:border-[#0B8E3B] focus:bg-white transition-all"
-          />
+          {/* Current Location GPS Button */}
           <button
-            type="submit"
-            disabled={loading || !postcodeInput.trim()}
-            className="h-10 px-4 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-bold transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-1 cursor-pointer flex-shrink-0"
+            onClick={handleGpsClick}
+            disabled={loading}
+            className="w-full flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-bold text-xs transition-all active:scale-98 cursor-pointer disabled:opacity-50"
           >
             {loading ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin text-[#073B2E]" />
             ) : (
-              <Check className="w-3.5 h-3.5" />
+              <Navigation className="w-4 h-4 text-[#073B2E]" />
             )}
-            <span>Set</span>
+            <span>Use current location</span>
           </button>
-        </form>
 
-        {/* Radius Selector: Clean label, zero shouty caps, zero duplicate '3 miles' echo */}
-        <div className="pt-2 border-t border-slate-100 space-y-2">
-          <span className="text-xs font-bold text-slate-700 block">
-            Search radius
-          </span>
-          <div className="grid grid-cols-5 gap-1.5">
-            {radiusOptions.map((miles) => (
-              <button
-                key={miles}
-                type="button"
-                onClick={() => setRadiusMiles(miles)}
-                className={`h-9 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer ${
-                  radiusMiles === miles
-                    ? "bg-[#0B8E3B] text-white shadow-2xs"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                {miles} mi
-              </button>
-            ))}
+          {/* Subtractive divider: quiet lowercase 'or' */}
+          <div className="relative flex items-center justify-center py-1">
+            <div className="border-t border-slate-200 w-full" />
+            <span className="bg-white px-2.5 text-xs text-slate-400 absolute">
+              or
+            </span>
+          </div>
+
+          {/* Postcode Input (Zero all-caps labels) */}
+          <form onSubmit={handlePostcodeSubmit} className="flex gap-2">
+            <input
+              type="text"
+              value={postcodeInput}
+              onChange={(e) => setPostcodeInput(e.target.value)}
+              placeholder="Enter UK postcode (e.g. SW1A 1AA)"
+              className="flex-1 h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-mono uppercase font-bold text-slate-900 placeholder:text-slate-400 placeholder:normal-case placeholder:font-sans placeholder:font-normal focus:outline-none focus:border-[#073B2E] focus:bg-white transition-all"
+            />
+            <button
+              type="submit"
+              disabled={loading || !postcodeInput.trim()}
+              className="h-10 px-4 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white text-xs font-bold transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-1 cursor-pointer flex-shrink-0"
+            >
+              {loading ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Check className="w-3.5 h-3.5" />
+              )}
+              <span>Set</span>
+            </button>
+          </form>
+
+          {/* Radius Selector: Clean label, zero shouty caps, zero duplicate '3 miles' echo */}
+          <div className="pt-2 border-t border-slate-100 space-y-2">
+            <span className="text-xs font-bold text-slate-700 block">
+              Search radius
+            </span>
+            <div className="grid grid-cols-5 gap-1.5">
+              {radiusOptions.map((miles) => (
+                <button
+                  key={miles}
+                  type="button"
+                  onClick={() => setRadiusMiles(miles)}
+                  className={`h-9 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer ${
+                    radiusMiles === miles
+                      ? "bg-[#073B2E] text-white shadow-2xs"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  {miles} mi
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>

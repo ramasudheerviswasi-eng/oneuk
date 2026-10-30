@@ -11,7 +11,7 @@ export default function StoreLoading() {
 
       {/* Card Skeleton */}
       <div className="bg-white rounded-2xl border border-slate-200/80 p-8 flex flex-col items-center justify-center space-y-3 min-h-[220px]">
-        <Loader2 className="w-6 h-6 animate-spin text-[#0B8E3B]" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#073B2E]" />
         <p className="text-xs font-semibold text-slate-500">Loading store data...</p>
       </div>
     </div>

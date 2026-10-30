@@ -29,7 +29,7 @@ export function OneUKLogo({
   if (variant === "icon") {
     return (
       <div
-        className={`w-10 h-10 rounded-2xl bg-[#0B8E3B] flex items-center justify-center shadow-xs overflow-hidden ${className}`}
+        className={`w-10 h-10 rounded-2xl bg-[#073B2E] flex items-center justify-center shadow-xs overflow-hidden ${className}`}
       >
         <img
           src="/brand/oneuk-logo-white.png"
@@ -73,7 +73,7 @@ export function OneUKLogo({
             isLeft ? "items-start text-left" : "items-center text-center"
           } gap-1 mt-1`}
         >
-          <div className="w-8 h-[2px] rounded-full bg-[#0B8E3B]" />
+          <div className="w-8 h-[2px] rounded-full bg-[#073B2E]" />
           <span
             className={`text-[10px] font-semibold leading-tight ${
               isDark ? "text-slate-300" : "text-slate-600"

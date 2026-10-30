@@ -244,11 +244,11 @@ export function ImageCropModal({
       />
 
       {/* Modal Dialog */}
-      <div className="relative z-10 bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-4 sm:p-5 shadow-2xl space-y-4 text-white">
+      <div className="relative z-10 bg-slate-900 border border-slate-800 w-full max-w-md rounded-xl p-4 sm:p-5 shadow-2xl space-y-4 text-white">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2">
-            <CropIcon className="w-4 h-4 text-[#0B8E3B]" />
+            <CropIcon className="w-4 h-4 text-[#073B2E]" />
             <h3 className="text-sm font-bold text-slate-100">Crop & Frame Product</h3>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
               1:1 Square
@@ -329,7 +329,7 @@ export function ImageCropModal({
               step="0.05"
               value={zoom}
               onChange={(e) => handleZoomChange(parseFloat(e.target.value))}
-              className="flex-1 accent-[#0B8E3B] h-1.5 bg-slate-700 rounded-lg cursor-pointer"
+              className="flex-1 accent-[#073B2E] h-1.5 bg-slate-700 rounded-lg cursor-pointer"
             />
 
             <button
@@ -366,7 +366,7 @@ export function ImageCropModal({
             type="button"
             onClick={handleApplyCrop}
             disabled={isProcessing}
-            className="flex-1 py-2.5 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white text-xs font-bold transition-all active:scale-95 flex items-center justify-center gap-1.5 shadow-md shadow-emerald-950/40 cursor-pointer disabled:opacity-50"
+            className="flex-1 py-2.5 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white text-xs font-bold transition-all active:scale-95 flex items-center justify-center gap-1.5 shadow-md shadow-emerald-950/40 cursor-pointer disabled:opacity-50"
           >
             {isProcessing ? (
               <Loader2 className="w-4 h-4 animate-spin" />

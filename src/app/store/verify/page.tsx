@@ -97,9 +97,9 @@ export default async function StoreVerifyPage({ searchParams }: VerifyPageProps)
 
   return (
     <div className="max-w-md mx-auto space-y-4">
-      <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+      <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <span className="font-mono text-2xl font-black text-[#0B8E3B] bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200/80">
+          <span className="font-mono text-2xl font-black text-[#073B2E] bg-[#E8F5E9] px-3 py-1 rounded-xl border border-emerald-200/80">
             #{cleanCode}
           </span>
           <span
@@ -122,7 +122,7 @@ export default async function StoreVerifyPage({ searchParams }: VerifyPageProps)
         </div>
 
         {/* Amount to collect */}
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-between">
           <span className="text-xs font-semibold text-emerald-950">
             Total to collect at till
           </span>
@@ -151,7 +151,7 @@ export default async function StoreVerifyPage({ searchParams }: VerifyPageProps)
           <form action={completeOrderAction} className="pt-2">
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-bold text-sm shadow-xs flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-bold text-sm shadow-xs flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer"
             >
               <CheckCircle className="w-5 h-5 text-white" />
               <span>Complete collection · £{Number(matchedOrder.subtotal).toFixed(2)}</span>

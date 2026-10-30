@@ -67,7 +67,7 @@ export function MetaPortalsPopover({ isOpen, onClose }: MetaPortalsPopoverProps)
           className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-800 hover:text-slate-900 hover:bg-slate-50 transition-colors active:scale-98"
           role="menuitem"
         >
-          <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#0B8E3B] border border-emerald-100 flex items-center justify-center flex-shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-[#E8F5E9] text-[#073B2E] border border-emerald-200/60 flex items-center justify-center flex-shrink-0">
             <Store className="w-4 h-4" />
           </div>
           <span>Store Partner</span>

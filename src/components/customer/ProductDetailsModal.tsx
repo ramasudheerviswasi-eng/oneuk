@@ -49,27 +49,28 @@ export function ProductDetailsModal({
       />
 
       {/* Modal / Bottom Sheet Container */}
-      <div className="relative z-10 bg-[#073B2E] w-full sm:max-w-md rounded-t-[32px] sm:rounded-3xl shadow-2xl flex flex-col max-h-[92vh] sm:max-h-[88vh] overflow-hidden animate-in slide-in-from-bottom sm:zoom-in-95 duration-200">
+      <div className="relative z-10 bg-[#073B2E] w-full sm:max-w-md rounded-t-xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[92vh] sm:max-h-[88vh] overflow-hidden animate-in slide-in-from-bottom sm:zoom-in-95 duration-200">
         
-        {/* Top Heading Area: Forest Green (#073B2E) */}
-        <div className="px-5 pt-4 pb-3 flex items-center justify-between text-white flex-shrink-0">
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors active:scale-95 cursor-pointer"
-            aria-label="Back"
-          >
-            <ArrowLeft className="w-4 h-4 text-white" />
-          </button>
+        {/* Top Heading Area: Forest Green (#073B2E) - Sleek compact single line */}
+        <div className="px-3.5 py-2.5 sm:px-4 sm:py-2.5 flex items-center justify-between text-white flex-shrink-0 bg-[#073B2E]">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={onClose}
+              className="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors active:scale-95 cursor-pointer text-white"
+              aria-label="Back"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-white" />
+            </button>
+            <span className="text-xs sm:text-sm font-bold text-white truncate leading-none">
+              Product Details
+            </span>
+          </div>
 
-          <span className="text-xs font-bold tracking-wide uppercase text-white/80">
-            Product Details
-          </span>
-
-          <div className="w-8 h-8" />
+          <div className="w-7 h-7" />
         </div>
 
-        {/* Main Body Content: Pure White with Circular Corners */}
-        <div className="flex-1 bg-white rounded-t-[32px] overflow-y-auto p-5 space-y-5 text-slate-800">
+        {/* Main Body Content */}
+        <div className="flex-1 bg-white overflow-y-auto p-4 sm:p-5 space-y-5 text-slate-800">
           
           {/* Packshot Image Hero */}
           <div className="relative w-full aspect-square max-h-56 bg-[#F9FAF7] rounded-2xl border border-slate-100 p-4 flex items-center justify-center overflow-hidden">

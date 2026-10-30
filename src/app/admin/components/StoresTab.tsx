@@ -57,7 +57,7 @@ export function StoresTab({
   if (loading && stores.length === 0) {
     return (
       <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
-        <Loader2 className="w-6 h-6 animate-spin text-[#0B8E3B] mx-auto" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#073B2E] mx-auto" />
         <p className="text-xs font-semibold text-slate-500">Loading verified stores...</p>
       </div>
     );
@@ -74,7 +74,7 @@ export function StoresTab({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search stores by name, city, or postcode..."
-            className="w-full bg-white rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0B8E3B] shadow-2xs"
+            className="w-full bg-white rounded-xl border border-slate-300 pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#073B2E] shadow-2xs"
           />
         </div>
 

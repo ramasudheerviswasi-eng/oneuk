@@ -9,11 +9,11 @@ export default function StoreVerifyLoading() {
       </div>
 
       <div className="bg-white rounded-2xl border border-slate-200/90 p-8 flex flex-col items-center justify-center space-y-3 min-h-[300px]">
-        <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#0B8E3B] flex items-center justify-center border border-emerald-100">
+        <div className="w-12 h-12 rounded-2xl bg-[#E8F5E9] text-[#073B2E] flex items-center justify-center border border-emerald-200/80">
           <QrCode className="w-6 h-6 animate-pulse" />
         </div>
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-          <Loader2 className="w-4 h-4 animate-spin text-[#0B8E3B]" />
+          <Loader2 className="w-4 h-4 animate-spin text-[#073B2E]" />
           <span>Opening Till & Scanner...</span>
         </div>
       </div>

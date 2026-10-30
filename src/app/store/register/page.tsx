@@ -32,7 +32,7 @@ export default function StoreRegisterPage() {
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-lg">
         <div className="flex justify-center">
-          <div className="w-12 h-12 rounded-xl bg-[#0B8E3B] flex items-center justify-center text-white shadow-xs">
+          <div className="w-12 h-12 rounded-xl bg-[#073B2E] flex items-center justify-center text-white shadow-xs">
             <Store className="w-6 h-6" />
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function StoreRegisterPage() {
                   type="text"
                   required
                   placeholder="e.g. High Street Grocers"
-                  className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#0B8E3B] focus:ring-1 focus:ring-[#0B8E3B] text-sm"
+                  className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#073B2E] focus:ring-1 focus:ring-[#073B2E] text-sm"
                 />
               </div>
 
@@ -76,7 +76,7 @@ export default function StoreRegisterPage() {
                   name="fullName"
                   type="text"
                   placeholder="e.g. David Smith"
-                  className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#0B8E3B] focus:ring-1 focus:ring-[#0B8E3B] text-sm"
+                  className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#073B2E] focus:ring-1 focus:ring-[#073B2E] text-sm"
                 />
               </div>
             </div>
@@ -91,7 +91,7 @@ export default function StoreRegisterPage() {
                   type="email"
                   required
                   placeholder="store@example.co.uk"
-                  className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#0B8E3B] focus:ring-1 focus:ring-[#0B8E3B] text-sm"
+                  className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#073B2E] focus:ring-1 focus:ring-[#073B2E] text-sm"
                 />
               </div>
 
@@ -104,7 +104,7 @@ export default function StoreRegisterPage() {
                   type="tel"
                   required
                   placeholder="07123 456789"
-                  className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#0B8E3B] focus:ring-1 focus:ring-[#0B8E3B] text-sm"
+                  className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#073B2E] focus:ring-1 focus:ring-[#073B2E] text-sm"
                 />
               </div>
             </div>
@@ -118,13 +118,13 @@ export default function StoreRegisterPage() {
                 type="password"
                 required
                 placeholder="At least 6 characters"
-                className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#0B8E3B] focus:ring-1 focus:ring-[#0B8E3B] text-sm"
+                className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#073B2E] focus:ring-1 focus:ring-[#073B2E] text-sm"
               />
             </div>
 
             <div className="pt-2 border-t border-slate-200">
               <div className="flex items-center gap-1.5 mb-2 text-slate-900">
-                <MapPin className="w-4 h-4 text-[#0B8E3B]" />
+                <MapPin className="w-4 h-4 text-[#073B2E]" />
                 <span className="text-xs font-bold text-slate-800">
                   Store location
                 </span>
@@ -140,7 +140,7 @@ export default function StoreRegisterPage() {
                     type="text"
                     required
                     placeholder="e.g. SW1A 1AA"
-                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 font-mono shadow-sm focus:border-[#0B8E3B] focus:ring-1 focus:ring-[#0B8E3B] text-sm uppercase"
+                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 font-mono shadow-sm focus:border-[#073B2E] focus:ring-1 focus:ring-[#073B2E] text-sm uppercase"
                   />
                 </div>
 
@@ -153,14 +153,14 @@ export default function StoreRegisterPage() {
                     type="text"
                     required
                     placeholder="e.g. 14 High Street"
-                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#0B8E3B] focus:ring-1 focus:ring-[#0B8E3B] text-sm"
+                    className="mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-[#073B2E] focus:ring-1 focus:ring-[#073B2E] text-sm"
                   />
                 </div>
               </div>
             </div>
 
             <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/80 flex items-start gap-2.5 text-xs text-emerald-950">
-              <CheckCircle2 className="w-4 h-4 text-[#0B8E3B] flex-shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#073B2E] flex-shrink-0 mt-0.5" />
               <span>
                 Nearby shoppers within pickup or delivery distance will discover your store based on this postcode.
               </span>
@@ -169,7 +169,7 @@ export default function StoreRegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-4 w-full flex items-center justify-center gap-2 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] px-4 py-3 text-sm font-bold text-white shadow-xs disabled:opacity-50 transition-all cursor-pointer"
+              className="mt-4 w-full flex items-center justify-center gap-2 rounded-xl bg-[#073B2E] hover:bg-[#052C22] px-4 py-3 text-sm font-bold text-white shadow-xs disabled:opacity-50 transition-all cursor-pointer"
             >
               {loading ? (
                 <>
@@ -190,7 +190,7 @@ export default function StoreRegisterPage() {
               Already have a store account?{" "}
               <Link
                 href="/store/login"
-                className="font-semibold text-[#0B8E3B] hover:text-[#087531] hover:underline"
+                className="font-semibold text-[#073B2E] hover:text-[#052C22] hover:underline"
               >
                 Log in here
               </Link>

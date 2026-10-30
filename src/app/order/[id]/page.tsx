@@ -37,7 +37,7 @@ export default async function OrderConfirmationPage({ params }: OrderPageProps) 
         <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
           <Link
             href="/"
-            className="flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-[#0B8E3B] transition-colors"
+            className="flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-[#073B2E] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Storefront</span>
@@ -49,15 +49,15 @@ export default async function OrderConfirmationPage({ params }: OrderPageProps) 
 
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-6 space-y-6">
         {/* Top Status Card */}
-        <div className="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 text-center space-y-3.5 shadow-sm relative overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200/90 p-5 sm:p-6 text-center space-y-3.5 shadow-sm relative overflow-hidden">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200/60">
-            <CheckCircle2 className="w-4 h-4 text-[#0B8E3B]" />
+            <CheckCircle2 className="w-4 h-4 text-[#073B2E]" />
             <span>{isDelivery ? "Home delivery booked" : "Collection booking confirmed"}</span>
           </div>
 
           {/* Collection Code Block */}
-          <div className="bg-emerald-50/50 rounded-2xl border border-emerald-100/80 py-4 px-5 space-y-1">
-            <div className="font-mono text-4xl sm:text-5xl font-black text-[#0B8E3B] tracking-wider">
+          <div className="bg-[#E8F5E9]/60 rounded-xl border border-emerald-200/80 py-4 px-5 space-y-1">
+            <div className="font-mono text-4xl sm:text-5xl font-black text-[#073B2E] tracking-wider">
               #{checkout.pickup_code}
             </div>
             <p className="text-xs font-semibold text-slate-700">
@@ -67,9 +67,9 @@ export default async function OrderConfirmationPage({ params }: OrderPageProps) 
 
           {/* Delivery Details or QR Code */}
           {isDelivery ? (
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-left space-y-2">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-left space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
-                <Truck className="w-4 h-4 text-[#0B8E3B]" />
+                <Truck className="w-4 h-4 text-[#073B2E]" />
                 <span>Delivering to your address</span>
               </div>
               <p className="text-xs text-slate-700 font-medium pl-6">
@@ -97,7 +97,7 @@ export default async function OrderConfirmationPage({ params }: OrderPageProps) 
           {isDelivery ? (
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-left flex items-center justify-between text-xs">
               <span className="text-slate-600 font-medium flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-[#0B8E3B]" />
+                <CreditCard className="w-4 h-4 text-[#073B2E]" />
                 <span>Pay courier at door via card</span>
               </span>
               <span className="font-extrabold text-sm text-slate-800">

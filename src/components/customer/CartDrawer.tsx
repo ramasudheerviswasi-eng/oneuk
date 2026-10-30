@@ -52,31 +52,26 @@ export function CartDrawer() {
       />
 
       <div className="fixed inset-x-0 bottom-0 sm:inset-y-0 sm:left-auto sm:right-0 max-w-full flex flex-col justify-end sm:justify-start">
-        <div className="w-full sm:w-screen sm:max-w-md bg-[#073B2E] shadow-2xl flex flex-col rounded-t-[32px] sm:rounded-none max-h-[92vh] sm:max-h-full overflow-hidden animate-in slide-in-from-bottom sm:slide-in-from-right duration-250">
+        <div className="w-full sm:w-screen sm:max-w-md bg-[#073B2E] shadow-2xl flex flex-col rounded-t-xl sm:rounded-none max-h-[92vh] sm:max-h-full overflow-hidden animate-in slide-in-from-bottom sm:slide-in-from-right duration-250">
           
-          {/* Top Heading Area: Forest Green (#073B2E) */}
-          <div className="p-4 sm:p-5 flex items-center justify-between text-white flex-shrink-0">
-            <div className="flex items-center gap-2.5">
+          {/* Top Heading Area: Forest Green (#073B2E) - Sleek compact single line */}
+          <div className="px-3.5 py-2.5 sm:px-4 sm:py-2.5 flex items-center justify-between text-white flex-shrink-0 bg-[#073B2E]">
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsCartOpen(false)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+                className="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
                 aria-label="Back"
               >
-                <ArrowLeft className="w-4 h-4 text-white" />
+                <ArrowLeft className="w-3.5 h-3.5 text-white" />
               </button>
-              <div>
-                <h2 className="text-base font-extrabold text-white">Your Basket</h2>
-                <p className="text-xs text-white/70 font-medium">
-                  {totalItemCount} {totalItemCount === 1 ? "item" : "items"} · {storeGroups.length} {storeGroups.length === 1 ? "local shop" : "local shops"}
-                </p>
-              </div>
+              <h2 className="text-xs sm:text-sm font-bold text-white truncate leading-none">Your Basket</h2>
             </div>
 
-            <div className="w-8 h-8" />
+            <div className="w-7 h-7" />
           </div>
 
-          {/* Main Body Content: Pure White with Circular Corners */}
-          <div className="flex-1 bg-white rounded-t-[32px] sm:rounded-none flex flex-col overflow-hidden">
+          {/* Main Body Content */}
+          <div className="flex-1 bg-white flex flex-col overflow-hidden">
             {/* Cart Body */}
           {items.length === 0 ? (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-3">
@@ -140,7 +135,7 @@ export function CartDrawer() {
                                   }}
                                 />
                               ) : (
-                                <span className="text-[#0B8E3B]">
+                                <span className="text-[#073B2E]">
                                   {getCategoryIcon(item.categoryIcon || "package", "w-4 h-4")}
                                 </span>
                               )}

@@ -97,7 +97,7 @@ export function AddProductModal({
       />
 
       {/* Modal Dialog */}
-      <div className="relative z-10 bg-white w-full max-w-md rounded-2xl p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div className="relative z-10 bg-white w-full max-w-md rounded-xl p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <h3 className="text-sm font-bold text-slate-900">New product</h3>
           <button
@@ -117,7 +117,7 @@ export function AddProductModal({
               placeholder="e.g. Semi Skimmed Milk or Sourdough Loaf"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#0B8E3B] focus:outline-none"
+              className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#073B2E] focus:outline-none"
             />
           </div>
 
@@ -129,7 +129,7 @@ export function AddProductModal({
                 placeholder="e.g. Cravendale or Warburtons"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#0B8E3B] focus:outline-none"
+                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#073B2E] focus:outline-none"
               />
             </div>
 
@@ -141,7 +141,7 @@ export function AddProductModal({
                 placeholder="e.g. 2 Litres or 800g"
                 value={packSize}
                 onChange={(e) => setPackSize(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#0B8E3B] focus:outline-none"
+                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#073B2E] focus:outline-none"
               />
             </div>
           </div>
@@ -152,7 +152,7 @@ export function AddProductModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#0B8E3B] focus:outline-none"
+                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#073B2E] focus:outline-none"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -167,7 +167,7 @@ export function AddProductModal({
               <select
                 value={icon}
                 onChange={(e) => setIcon(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#0B8E3B] focus:outline-none"
+                className="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-[#073B2E] focus:outline-none"
               >
                 {ICONS.map((i) => (
                   <option key={i.value} value={i.value}>
@@ -224,7 +224,7 @@ export function AddProductModal({
                   setImagePreview(e.target.value);
                 }
               }}
-              className="mt-2 block w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-900 focus:border-[#0B8E3B] focus:outline-none placeholder:text-slate-400"
+              className="mt-2 block w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-900 focus:border-[#073B2E] focus:outline-none placeholder:text-slate-400"
             />
           </div>
 
@@ -239,7 +239,7 @@ export function AddProductModal({
             <button
               type="submit"
               disabled={isPending || !name || !packSize}
-              className="flex-1 py-2.5 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-xs font-bold text-white disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-all cursor-pointer"
+              className="flex-1 py-2.5 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-xs font-bold text-white disabled:opacity-50 flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-all cursor-pointer"
             >
               {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
               <span>Add product</span>

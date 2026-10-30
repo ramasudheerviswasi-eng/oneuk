@@ -170,7 +170,7 @@ export function CameraQrScanner({
           }}
           className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
             mode === "camera"
-              ? "bg-white text-[#0B8E3B] shadow-2xs"
+              ? "bg-white text-[#073B2E] shadow-2xs"
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
@@ -186,7 +186,7 @@ export function CameraQrScanner({
           }}
           className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
             mode === "manual"
-              ? "bg-white text-[#0B8E3B] shadow-2xs"
+              ? "bg-white text-[#073B2E] shadow-2xs"
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
@@ -206,10 +206,10 @@ export function CameraQrScanner({
             {!scannerError && (
               <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center">
                 <div className="w-48 h-48 border-2 border-dashed border-emerald-400/80 rounded-2xl relative animate-pulse">
-                  <div className="absolute top-0 left-0 w-4 h-4 border-t-4 border-l-4 border-[#0B8E3B] rounded-tl" />
-                  <div className="absolute top-0 right-0 w-4 h-4 border-t-4 border-r-4 border-[#0B8E3B] rounded-tr" />
-                  <div className="absolute bottom-0 left-0 w-4 h-4 border-b-4 border-l-4 border-[#0B8E3B] rounded-bl" />
-                  <div className="absolute bottom-0 right-0 w-4 h-4 border-b-4 border-r-4 border-[#0B8E3B] rounded-br" />
+                  <div className="absolute top-0 left-0 w-4 h-4 border-t-4 border-l-4 border-[#073B2E] rounded-tl" />
+                  <div className="absolute top-0 right-0 w-4 h-4 border-t-4 border-r-4 border-[#073B2E] rounded-tr" />
+                  <div className="absolute bottom-0 left-0 w-4 h-4 border-b-4 border-l-4 border-[#073B2E] rounded-bl" />
+                  <div className="absolute bottom-0 right-0 w-4 h-4 border-b-4 border-r-4 border-[#073B2E] rounded-br" />
                 </div>
                 <p className="text-[11px] font-semibold text-white/80 bg-black/50 px-2.5 py-1 rounded-full mt-3 backdrop-blur-xs">
                   Point camera at customer's QR pass
@@ -228,7 +228,7 @@ export function CameraQrScanner({
                 <div className="flex gap-2 pt-1">
                   <button
                     onClick={startCameraScanner}
-                    className="px-3 py-1.5 rounded-lg bg-[#0B8E3B] text-white text-[11px] font-bold flex items-center gap-1 active:scale-95 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg bg-[#073B2E] text-white text-[11px] font-bold flex items-center gap-1 active:scale-95 cursor-pointer"
                   >
                     <RefreshCw className="w-3 h-3" />
                     Retry Camera
@@ -246,7 +246,7 @@ export function CameraQrScanner({
 
           {scannedSuccessCode && (
             <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-center gap-2 text-emerald-800 text-xs font-bold animate-in fade-in">
-              <CheckCircle2 className="w-4 h-4 text-[#0B8E3B]" />
+              <CheckCircle2 className="w-4 h-4 text-[#073B2E]" />
               <span>Scanned Code: #{scannedSuccessCode}! Opening order...</span>
             </div>
           )}
@@ -267,14 +267,14 @@ export function CameraQrScanner({
               maxLength={6}
               autoFocus
               placeholder="4821"
-              className="w-full text-center font-mono text-3xl font-black text-slate-900 tracking-widest py-3 px-8 rounded-2xl border-2 border-slate-200 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 outline-none transition-all placeholder:text-slate-300"
+              className="w-full text-center font-mono text-3xl font-black text-slate-900 tracking-widest py-3 px-8 rounded-2xl border-2 border-slate-200 focus:border-[#073B2E] focus:ring-4 focus:ring-[#073B2E]/10 outline-none transition-all placeholder:text-slate-300"
             />
           </div>
 
           <button
             type="submit"
             disabled={!manualCode.trim()}
-            className="w-full py-3 px-4 bg-[#0B8E3B] hover:bg-[#087531] disabled:opacity-40 text-white rounded-xl text-xs font-extrabold shadow-2xs active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-1.5"
+            className="w-full py-3 px-4 bg-[#073B2E] hover:bg-[#052C22] disabled:opacity-40 text-white rounded-xl text-xs font-extrabold shadow-2xs active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-1.5"
           >
             <span>Verify Pickup Code</span>
           </button>

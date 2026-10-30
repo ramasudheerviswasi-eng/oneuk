@@ -216,7 +216,7 @@ export default function CheckoutPage() {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-3xl border border-slate-200 p-8 max-w-md w-full text-center space-y-4 shadow-sm">
-          <div className="w-16 h-16 rounded-full bg-emerald-50 text-[#0B8E3B] flex items-center justify-center mx-auto border border-emerald-100">
+          <div className="w-16 h-16 rounded-full bg-emerald-50 text-[#073B2E] flex items-center justify-center mx-auto border border-emerald-100">
             <ShoppingBag className="w-8 h-8" />
           </div>
           <h2 className="text-xl font-bold text-[#0F2747]">Your basket is empty</h2>
@@ -225,7 +225,7 @@ export default function CheckoutPage() {
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-bold text-xs shadow-xs active:scale-95 transition-all"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-bold text-xs shadow-xs active:scale-95 transition-all"
           >
             <ChevronLeft className="w-4 h-4" />
             Back to Price Comparison
@@ -242,7 +242,7 @@ export default function CheckoutPage() {
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
           <Link
             href="/"
-            className="flex items-center gap-1.5 text-xs font-bold text-[#0F2747] hover:text-[#0B8E3B] transition-colors"
+            className="flex items-center gap-1.5 text-xs font-bold text-[#0F2747] hover:text-[#073B2E] transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Back to Store Feed</span>
@@ -276,7 +276,7 @@ export default function CheckoutPage() {
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                <Store className="w-4 h-4 text-[#0B8E3B]" />
+                <Store className="w-4 h-4 text-[#073B2E]" />
                 <span>Store Pickup (Free)</span>
               </button>
 
@@ -292,7 +292,7 @@ export default function CheckoutPage() {
                     : "opacity-50 cursor-not-allowed text-slate-400"
                 }`}
               >
-                <Truck className="w-4 h-4 text-[#0B8E3B]" />
+                <Truck className="w-4 h-4 text-[#073B2E]" />
                 <span>
                   Home Delivery {isFreeDelivery ? "(Free)" : `(£${settings.delivery_fee.toFixed(2)})`}
                 </span>
@@ -302,14 +302,14 @@ export default function CheckoutPage() {
             {/* DYNAMIC PAYMENT / SETTLEMENT NOTICE */}
             {orderType === "delivery" ? (
               <div className="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200/80 flex items-center gap-3 text-xs text-emerald-950">
-                <CreditCard className="w-4 h-4 text-[#0B8E3B] flex-shrink-0" />
+                <CreditCard className="w-4 h-4 text-[#073B2E] flex-shrink-0" />
                 <span className="font-medium">
                   Pay courier at your doorstep via contactless card or phone.
                 </span>
               </div>
             ) : (
               <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3 text-xs text-slate-700">
-                <Store className="w-4 h-4 text-[#0B8E3B] flex-shrink-0" />
+                <Store className="w-4 h-4 text-[#073B2E] flex-shrink-0" />
                 <span className="font-medium">
                   Pay each shop directly at the till counter upon collecting your bags.
                 </span>
@@ -352,7 +352,7 @@ export default function CheckoutPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Sarah Miller"
-                      className="block w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 rounded-xl border border-slate-300 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 focus:outline-none transition-all"
+                      className="block w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 rounded-xl border border-slate-300 focus:border-[#073B2E] focus:ring-4 focus:ring-[#073B2E]/10 focus:outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -369,7 +369,7 @@ export default function CheckoutPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="07123 456789"
-                      className="block w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 rounded-xl border border-slate-300 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 focus:outline-none font-mono transition-all"
+                      className="block w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 rounded-xl border border-slate-300 focus:border-[#073B2E] focus:ring-4 focus:ring-[#073B2E]/10 focus:outline-none font-mono transition-all"
                     />
                   </div>
                 </div>
@@ -379,7 +379,7 @@ export default function CheckoutPage() {
               {orderType === "delivery" && (
                 <div className="pt-2 border-t border-slate-100 space-y-3">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                    <MapPin className="w-4 h-4 text-[#0B8E3B]" />
+                    <MapPin className="w-4 h-4 text-[#073B2E]" />
                     <span>Delivery address</span>
                   </div>
 
@@ -393,7 +393,7 @@ export default function CheckoutPage() {
                       value={deliveryAddress}
                       onChange={(e) => setDeliveryAddress(e.target.value)}
                       placeholder="e.g. Flat 4B, 22 Commercial Street"
-                      className="mt-1 block w-full px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 rounded-xl border border-slate-300 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 focus:outline-none transition-all"
+                      className="mt-1 block w-full px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 rounded-xl border border-slate-300 focus:border-[#073B2E] focus:ring-4 focus:ring-[#073B2E]/10 focus:outline-none transition-all"
                     />
                   </div>
 
@@ -409,7 +409,7 @@ export default function CheckoutPage() {
                         onChange={(e) => setDeliveryPostcode(e.target.value)}
                         onBlur={(e) => handleValidatePostcode(e.target.value)}
                         placeholder="e.g. E1 6AN"
-                        className="block w-full px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 uppercase font-mono rounded-xl border border-slate-300 focus:border-[#0B8E3B] focus:ring-4 focus:ring-[#0B8E3B]/10 focus:outline-none transition-all"
+                        className="block w-full px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 uppercase font-mono rounded-xl border border-slate-300 focus:border-[#073B2E] focus:ring-4 focus:ring-[#073B2E]/10 focus:outline-none transition-all"
                       />
                       {postcodeValidating && (
                         <div className="absolute right-3 top-3">
@@ -435,12 +435,12 @@ export default function CheckoutPage() {
                       key={opt}
                       className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer text-xs transition-colors ${
                         pickupTime === opt
-                          ? "bg-emerald-50/80 border-[#0B8E3B] text-[#0B8E3B] font-bold"
+                          ? "bg-emerald-50/80 border-[#073B2E] text-[#073B2E] font-bold"
                           : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-[#0B8E3B]" />
+                        <Clock className="w-3.5 h-3.5 text-[#073B2E]" />
                         <span>{opt}</span>
                       </div>
                       <input
@@ -449,7 +449,7 @@ export default function CheckoutPage() {
                         value={opt}
                         checked={pickupTime === opt}
                         onChange={() => setPickupTime(opt)}
-                        className="text-[#0B8E3B] focus:ring-0"
+                        className="text-[#073B2E] focus:ring-0"
                       />
                     </label>
                   ))}
@@ -461,7 +461,7 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={loading || isTooFarForDelivery}
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#0B8E3B] hover:bg-[#087531] text-white font-black text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-black text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -490,7 +490,7 @@ export default function CheckoutPage() {
                 <h2 className="text-sm font-bold text-slate-900">
                   Order Summary ({totalItemCount} items)
                 </h2>
-                <span className="text-[11px] text-[#0B8E3B] font-bold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">
+                <span className="text-[11px] text-[#073B2E] font-bold bg-[#E8F5E9] px-2.5 py-0.5 rounded-full border border-emerald-200/80">
                   {storeGroups.length} {storeGroups.length === 1 ? "Shop" : "Shops"}
                 </span>
               </div>
@@ -504,13 +504,13 @@ export default function CheckoutPage() {
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5 font-bold text-slate-900 min-w-0">
-                        <Store className="w-3.5 h-3.5 text-[#0B8E3B] flex-shrink-0" />
+                        <Store className="w-3.5 h-3.5 text-[#073B2E] flex-shrink-0" />
                         <span className="truncate">{group.storeName}</span>
                         <span className="text-[10px] text-slate-400 font-normal">
                           ({group.distanceMiles.toFixed(1)} mi)
                         </span>
                       </div>
-                      <span className="font-extrabold text-[#0B8E3B] flex-shrink-0">
+                      <span className="font-extrabold text-[#073B2E] flex-shrink-0">
                         £{group.subtotal.toFixed(2)}
                       </span>
                     </div>
@@ -571,7 +571,7 @@ export default function CheckoutPage() {
             </div>
 
             <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200/80 text-[11px] text-emerald-900 flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#0B8E3B] flex-shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#073B2E] flex-shrink-0 mt-0.5" />
               <span>
                 {orderType === "delivery"
                   ? "Our driver will arrive with a card machine. Have your card or phone ready."

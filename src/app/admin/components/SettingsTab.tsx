@@ -74,7 +74,7 @@ export function SettingsTab({
     <div className="max-w-2xl mx-auto space-y-4">
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-6">
         <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#0B8E3B]">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#073B2E]">
             <Truck className="w-5 h-5" />
           </div>
           <div>
@@ -98,7 +98,7 @@ export function SettingsTab({
                 onChange={(e) => setDeliveryEnabled(e.target.checked)}
                 className="sr-only peer"
               />
-              <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0B8E3B]"></div>
+              <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#073B2E]"></div>
             </label>
           </div>
 
@@ -117,7 +117,7 @@ export function SettingsTab({
                   required
                   value={deliveryFee}
                   onChange={(e) => setDeliveryFee(e.target.value)}
-                  className="w-full bg-white rounded-xl border border-slate-300 pl-7 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#0B8E3B]"
+                  className="w-full bg-white rounded-xl border border-slate-300 pl-7 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#073B2E]"
                 />
               </div>
               <p className="text-[10px] text-slate-400 mt-1">Charged on orders below the threshold</p>
@@ -137,7 +137,7 @@ export function SettingsTab({
                   required
                   value={freeThreshold}
                   onChange={(e) => setFreeThreshold(e.target.value)}
-                  className="w-full bg-white rounded-xl border border-slate-300 pl-7 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#0B8E3B]"
+                  className="w-full bg-white rounded-xl border border-slate-300 pl-7 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#073B2E]"
                 />
               </div>
               <p className="text-[10px] text-slate-400 mt-1">Orders at or above this amount get free delivery. Enter £0 to disable free delivery completely.</p>
@@ -157,7 +157,7 @@ export function SettingsTab({
               required
               value={radius}
               onChange={(e) => setRadius(e.target.value)}
-              className="w-full bg-white rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#0B8E3B]"
+              className="w-full bg-white rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#073B2E]"
             />
             <p className="text-[10px] text-slate-400 mt-1 flex items-center gap-1">
               <Info className="w-3 h-3 text-slate-400 inline" />

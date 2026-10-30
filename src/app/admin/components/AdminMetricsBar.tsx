@@ -63,7 +63,7 @@ export function AdminMetricsBar({
         <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all">
           <div className="flex items-center justify-between text-slate-600 text-xs font-semibold">
             <div className="flex items-center gap-1.5">
-              <Store className="w-4 h-4 text-[#0B8E3B]" />
+              <Store className="w-4 h-4 text-[#073B2E]" />
               <span>Stores</span>
             </div>
             {summary.pendingStores > 0 && (
@@ -78,7 +78,7 @@ export function AdminMetricsBar({
         {/* Active Stores */}
         <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all">
           <div className="flex items-center gap-1.5 text-emerald-700 text-xs font-semibold">
-            <CheckCircle className="w-4 h-4 text-[#0B8E3B]" />
+            <CheckCircle className="w-4 h-4 text-[#073B2E]" />
             <span>Active</span>
           </div>
           <p className="text-2xl font-black text-emerald-700 mt-1">{summary.activeStores}</p>
@@ -114,7 +114,7 @@ export function AdminMetricsBar({
         {/* GMV Volume */}
         <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs hover:border-slate-300 transition-all">
           <div className="flex items-center gap-1.5 text-slate-600 text-xs font-semibold">
-            <TrendingUp className="w-4 h-4 text-[#0B8E3B]" />
+            <TrendingUp className="w-4 h-4 text-[#073B2E]" />
             <span>GMV volume</span>
           </div>
           <p className="text-2xl font-black text-slate-900 mt-1">

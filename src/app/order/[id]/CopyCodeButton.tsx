@@ -24,8 +24,8 @@ export function CopyCodeButton({ code }: { code: string }) {
     >
       {copied ? (
         <>
-          <Check className="w-3.5 h-3.5 text-[#0B8E3B]" />
-          <span className="text-[#0B8E3B]">Copied!</span>
+          <Check className="w-3.5 h-3.5 text-[#073B2E]" />
+          <span className="text-[#073B2E]">Copied!</span>
         </>
       ) : (
         <>

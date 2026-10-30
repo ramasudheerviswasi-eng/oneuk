@@ -177,7 +177,7 @@ export function LiveOrderTracker({
       {/* Completed Banner */}
       {allCompleted && (
         <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200/80 flex items-center gap-3 shadow-2xs">
-          <div className="w-8 h-8 rounded-xl bg-[#0B8E3B] text-white flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#073B2E] text-white flex items-center justify-center flex-shrink-0">
             <CheckCircle2 className="w-4 h-4" />
           </div>
           <div className="space-y-0.5">
@@ -215,7 +215,7 @@ export function LiveOrderTracker({
             {isDelivery ? `Stores fulfilling delivery (${storeOrders.length})` : `Collection stops (${storeOrders.length})`}
           </h2>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/60">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0B8E3B] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#073B2E] animate-pulse" />
             Live Sync
           </span>
         </div>
@@ -284,7 +284,7 @@ export function LiveOrderTracker({
               <div className="border-b border-slate-100 pb-3 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-6 h-6 rounded-lg bg-emerald-50 text-[#0B8E3B] border border-emerald-200/80 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                    <span className="w-6 h-6 rounded-lg bg-[#E8F5E9] text-[#073B2E] border border-emerald-200/80 font-bold text-xs flex items-center justify-center flex-shrink-0">
                       {idx + 1}
                     </span>
                     <h3 className="text-sm font-bold text-slate-800 truncate">
@@ -307,7 +307,7 @@ export function LiveOrderTracker({
                   {store?.phone && (
                     <a
                       href={`tel:${store.phone}`}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B8E3B] hover:text-[#087531]"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#073B2E] hover:text-[#052C22]"
                     >
                       <Phone className="w-3 h-3" />
                       <span>{store.phone}</span>
