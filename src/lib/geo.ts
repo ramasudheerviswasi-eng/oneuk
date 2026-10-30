@@ -18,6 +18,24 @@ export function isUkPostcodePattern(text: string): boolean {
 }
 
 /**
+ * Automatically formats a UK postcode with standard space separation (e.g. "SW1A1AA" -> "SW1A 1AA")
+ */
+export function formatUkPostcode(raw: string): string {
+  if (!raw) return "";
+  const clean = raw.trim().replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+  if (clean.length > 7) {
+    return formatUkPostcode(clean.slice(0, 7));
+  }
+  // Full UK postcode pattern without space (5-7 chars)
+  if (clean.length >= 5 && /^[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$/.test(clean)) {
+    const outward = clean.slice(0, -3);
+    const inward = clean.slice(-3);
+    return `${outward} ${inward}`;
+  }
+  return clean;
+}
+
+/**
  * Geocodes a UK postcode or area outcode using the free, official open API (api.postcodes.io).
  * Employs a 3-tier fallback:
  * 1. Exact full postcode match (/postcodes/{code})
@@ -26,7 +44,7 @@ export function isUkPostcodePattern(text: string): boolean {
  */
 export async function geocodeUkPostcode(postcode: string): Promise<GeocodeResult | null> {
   const cleanPostcode = postcode.trim().replace(/\s+/g, "").toUpperCase();
-  if (!cleanPostcode || cleanPostcode.length < 2) {
+  if (!cleanPostcode || cleanPostcode.length < 2 || !isUkPostcodePattern(cleanPostcode)) {
     return null;
   }
 

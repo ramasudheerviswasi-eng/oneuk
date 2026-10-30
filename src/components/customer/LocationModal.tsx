@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useLocation } from "@/context/LocationContext";
+import { isUkPostcodePattern, formatUkPostcode } from "@/lib/geo";
 import { MapPin, Navigation, X, Check, Loader2, AlertCircle } from "lucide-react";
 
 interface LocationModalProps {
@@ -21,6 +22,10 @@ export function LocationModal({ isOpen, onClose }: LocationModalProps) {
   const [postcodeInput, setPostcodeInput] = useState(location?.postcode || "");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const hasInput = postcodeInput.trim().length > 0;
+  const isValidFormat = isUkPostcodePattern(postcodeInput);
+  const isInputInvalid = hasInput && !isValidFormat;
 
   // Sync postcodeInput whenever modal is opened or location updates
   useEffect(() => {
@@ -58,17 +63,21 @@ export function LocationModal({ isOpen, onClose }: LocationModalProps) {
 
   async function handlePostcodeSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!postcodeInput.trim()) return;
+    const formatted = formatUkPostcode(postcodeInput);
+    if (!formatted || !isUkPostcodePattern(formatted)) {
+      setErrorMsg("Please enter a valid UK postcode (e.g. SW1A 1AA or M1).");
+      return;
+    }
 
     setLoading(true);
     setErrorMsg(null);
-    const success = await setManualPostcode(postcodeInput);
+    const success = await setManualPostcode(formatted);
     setLoading(false);
 
     if (success) {
       onClose();
     } else {
-      setErrorMsg("Postcode or area not found. Please try again (e.g. SW1A 1AA or SW1A).");
+      setErrorMsg("Postcode not found in the UK registry. Please check and try again.");
     }
   }
 
@@ -132,28 +141,75 @@ export function LocationModal({ isOpen, onClose }: LocationModalProps) {
             </span>
           </div>
 
-          {/* Postcode Input (Zero all-caps labels) */}
-          <form onSubmit={handlePostcodeSubmit} className="flex gap-2">
-            <input
-              type="text"
-              value={postcodeInput}
-              onChange={(e) => setPostcodeInput(e.target.value)}
-              placeholder="Enter UK postcode (e.g. SW1A 1AA)"
-              className="flex-1 h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-mono uppercase font-bold text-slate-900 placeholder:text-slate-400 placeholder:normal-case placeholder:font-sans placeholder:font-normal focus:outline-none focus:border-[#073B2E] focus:bg-white transition-all"
-            />
-            <button
-              type="submit"
-              disabled={loading || !postcodeInput.trim()}
-              className="h-10 px-4 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white text-xs font-bold transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-1 cursor-pointer flex-shrink-0"
-            >
-              {loading ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              ) : (
-                <Check className="w-3.5 h-3.5" />
-              )}
-              <span>Set</span>
-            </button>
-          </form>
+          {/* Postcode Input with UK format masking */}
+          <div className="space-y-1.5">
+            <form onSubmit={handlePostcodeSubmit} className="flex gap-2">
+              <input
+                type="text"
+                value={postcodeInput}
+                maxLength={8}
+                onChange={(e) => {
+                  const clean = e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g, "").slice(0, 8);
+                  setPostcodeInput(clean);
+                  if (errorMsg) setErrorMsg(null);
+                }}
+                onBlur={() => {
+                  if (postcodeInput.trim()) {
+                    setPostcodeInput(formatUkPostcode(postcodeInput));
+                  }
+                }}
+                placeholder="e.g. SW1A 1AA or M1"
+                className={`flex-1 h-10 px-3.5 rounded-xl border text-xs font-mono uppercase font-bold text-slate-900 placeholder:text-slate-400 placeholder:normal-case placeholder:font-sans placeholder:font-normal focus:outline-none transition-all ${
+                  isInputInvalid
+                    ? "border-amber-400 bg-amber-50/20 focus:border-amber-500"
+                    : "border-slate-200 bg-slate-50 focus:border-[#073B2E] focus:bg-white"
+                }`}
+              />
+              <button
+                type="submit"
+                disabled={loading || !isValidFormat}
+                className="h-10 px-4 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white text-xs font-bold transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 cursor-pointer flex-shrink-0"
+              >
+                {loading ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Check className="w-3.5 h-3.5" />
+                )}
+                <span>Set</span>
+              </button>
+            </form>
+
+            {isInputInvalid && (
+              <p className="text-[11px] text-amber-700 font-medium pl-1 animate-in fade-in duration-150">
+                UK postcode format required (e.g. SW1A 1AA, EC1A 1BB, or outcode like M1).
+              </p>
+            )}
+
+            {/* Quick Pilot Postcodes */}
+            <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
+              <span className="text-slate-400 font-medium">Quick:</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setPostcodeInput("SW1A 1AA");
+                  setErrorMsg(null);
+                }}
+                className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-[#E8F5E9] hover:text-[#073B2E] text-slate-700 font-bold transition-all active:scale-95 cursor-pointer"
+              >
+                SW1A 1AA (London)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPostcodeInput("M1 1AE");
+                  setErrorMsg(null);
+                }}
+                className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-[#E8F5E9] hover:text-[#073B2E] text-slate-700 font-bold transition-all active:scale-95 cursor-pointer"
+              >
+                M1 1AE (Manchester)
+              </button>
+            </div>
+          </div>
 
           {/* Radius Selector: Clean label, zero shouty caps, zero duplicate '3 miles' echo */}
           <div className="pt-2 border-t border-slate-100 space-y-2">
