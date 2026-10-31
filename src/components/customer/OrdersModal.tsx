@@ -71,6 +71,33 @@ export function OrdersModal({ isOpen, onClose }: OrdersModalProps) {
     });
   };
 
+  const removeRecentOrder = (orderId: string, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setRecentOrders((prev) => {
+      const updated = prev.filter((o) => o.id !== orderId);
+      if (typeof window !== "undefined") {
+        try {
+          localStorage.setItem("oneuk_recent_orders", JSON.stringify(updated));
+        } catch (err) {
+          console.warn("Could not remove order from localStorage:", err);
+        }
+      }
+      return updated;
+    });
+  };
+
+  const clearAllRecentOrders = () => {
+    setRecentOrders([]);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.removeItem("oneuk_recent_orders");
+      } catch (err) {
+        console.warn("Could not clear recent orders:", err);
+      }
+    }
+  };
+
   const syncOrdersForPhone = async (phone: string) => {
     if (!phone || phone.trim().length < 3) return;
     setSearchLoading(true);
@@ -190,9 +217,13 @@ export function OrdersModal({ isOpen, onClose }: OrdersModalProps) {
                   Recent Orders
                 </h3>
                 {recentOrders.length > 0 && (
-                  <span className="text-[11px] text-slate-400">
-                    {recentOrders.length} saved
-                  </span>
+                  <button
+                    type="button"
+                    onClick={clearAllRecentOrders}
+                    className="text-[11px] font-semibold text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+                  >
+                    Clear history
+                  </button>
                 )}
               </div>
 
@@ -222,9 +253,19 @@ export function OrdersModal({ isOpen, onClose }: OrdersModalProps) {
                             )}
                           </span>
                         </div>
-                        <span className="text-xs font-black text-[#073B2E]">
-                          £{Number(ord.total || 0).toFixed(2)}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-black text-[#073B2E]">
+                            £{Number(ord.total || 0).toFixed(2)}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => removeRecentOrder(ord.id, e)}
+                            title="Remove from saved orders"
+                            className="text-slate-300 hover:text-rose-500 p-0.5 rounded transition-colors active:scale-95 cursor-pointer"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
                       </div>
 
                       {ord.stores && ord.stores.length > 0 && (

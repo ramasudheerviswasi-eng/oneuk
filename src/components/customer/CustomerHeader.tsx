@@ -31,16 +31,23 @@ export function CustomerHeader() {
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isPortalsPopoverOpen, setIsPortalsPopoverOpen] = useState(false);
 
-  // Ultra-minimal, high-signal location pill (prominently displays active UK postcode or area)
+  // Natural area/city name for top bar outside (e.g. "London", "Manchester", "Birmingham")
   const displayLocation = useMemo(() => {
     if (!location) return "Set Location";
-    if (location.postcode) return location.postcode;
     if (location.label) {
-      const primary = location.label.split(",")[0].trim();
-      const firstWord = primary.split(" ")[0].trim();
-      return firstWord || primary;
+      // 1. Remove parenthetical postcodes like "(SW1A)" or "(SW1A 1AA)"
+      const clean = location.label.replace(/\s*\([A-Z0-9\s]+\)/i, "").trim();
+      // 2. If it mentions London anywhere (e.g. "Westminster, London"), show "London"
+      if (clean.toLowerCase().includes("london")) {
+        return "London";
+      }
+      // 3. For other UK areas (e.g. "Manchester", "Birmingham"), take the primary town/city name
+      const parts = clean.split(",").map((p) => p.trim()).filter(Boolean);
+      if (parts.length > 0) {
+        return parts[0];
+      }
     }
-    return "Set Location";
+    return "London";
   }, [location]);
 
   return (

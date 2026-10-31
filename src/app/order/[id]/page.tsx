@@ -1,8 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { OrderQrCode } from "./OrderQrCode";
 import { LiveOrderTracker } from "./LiveOrderTracker";
+import { OrderNotFoundState } from "./OrderNotFoundState";
 import { OneUKLogo } from "@/components/brand/OneUKLogo";
 import {
   CheckCircle2,
@@ -24,7 +24,7 @@ export default async function OrderConfirmationPage({ params }: OrderPageProps) 
   const { success, checkout, storeOrders: fetchedOrders } = await getCheckoutStatus(id);
 
   if (!success || !checkout) {
-    notFound();
+    return <OrderNotFoundState orderId={id} />;
   }
 
   const storeOrders = fetchedOrders || [];

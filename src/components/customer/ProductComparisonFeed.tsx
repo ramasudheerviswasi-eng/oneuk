@@ -472,15 +472,7 @@ export function ProductComparisonFeed() {
               className="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#073B2E] text-xs font-bold border border-emerald-200/80 transition-all active:scale-95 cursor-pointer flex items-center gap-1"
             >
               <MapPin className="w-3.5 h-3.5" />
-              <span>London Pilot (SW1A)</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setManualPostcode("M1 1AE")}
-              className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200/80 transition-all active:scale-95 cursor-pointer flex items-center gap-1"
-            >
-              <MapPin className="w-3.5 h-3.5" />
-              <span>Manchester Pilot (M1)</span>
+              <span>London (SW1A)</span>
             </button>
           </div>
         </div>

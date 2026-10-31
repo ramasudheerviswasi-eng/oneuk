@@ -185,7 +185,7 @@ export function LocationModal({ isOpen, onClose }: LocationModalProps) {
               </p>
             )}
 
-            {/* Quick Pilot Postcodes */}
+            {/* Quick Example Postcode */}
             <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
               <span className="text-slate-400 font-medium">Quick:</span>
               <button
@@ -197,16 +197,6 @@ export function LocationModal({ isOpen, onClose }: LocationModalProps) {
                 className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-[#E8F5E9] hover:text-[#073B2E] text-slate-700 font-bold transition-all active:scale-95 cursor-pointer"
               >
                 SW1A 1AA (London)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setPostcodeInput("M1 1AE");
-                  setErrorMsg(null);
-                }}
-                className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-[#E8F5E9] hover:text-[#073B2E] text-slate-700 font-bold transition-all active:scale-95 cursor-pointer"
-              >
-                M1 1AE (Manchester)
               </button>
             </div>
           </div>
