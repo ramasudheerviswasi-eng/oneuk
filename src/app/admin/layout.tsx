@@ -28,7 +28,7 @@ export default async function AdminLayout({
                 href="/admin"
                 className="flex items-center gap-2"
               >
-                <OneUKLogo variant="dark" size="sm" />
+                <OneUKLogo size="sm" showTagline={false} />
                 <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-950/80 text-[#A7D949] border border-emerald-700/60 px-2 py-0.5 rounded-full">
                   Admin
                 </span>

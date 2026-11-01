@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import { Truck, ShieldCheck, Check, Loader2, Info } from "lucide-react";
+import { Truck, ShieldCheck, Check, Loader2, Info, MapPin, DollarSign, Gift } from "lucide-react";
 import { updateMarketplaceDeliverySettings } from "../actions";
+import { ContextualInfoSheet } from "@/components/common/ContextualInfoSheet";
 
 interface MarketplaceSettings {
   id: string;
@@ -38,6 +39,7 @@ export function SettingsTab({
   );
   const [isPending, startTransition] = useTransition();
   const [savedSuccess, setSavedSuccess] = useState(false);
+  const [isInfoOpen, setIsInfoOpen] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -77,8 +79,17 @@ export function SettingsTab({
           <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[#073B2E]">
             <Truck className="w-5 h-5" />
           </div>
-          <div>
+          <div className="flex items-center gap-2">
             <h3 className="text-sm font-bold text-slate-900">Delivery settings</h3>
+            <button
+              type="button"
+              onClick={() => setIsInfoOpen(true)}
+              className="w-5 h-5 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition-all active:scale-90 cursor-pointer"
+              aria-label="Delivery parameters guide"
+              title="What do these delivery parameters mean?"
+            >
+              <Info className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
 
@@ -192,6 +203,45 @@ export function SettingsTab({
           </div>
         </form>
       </div>
+
+      {/* Delivery Settings Guide Sheet (Instagram Geometry) */}
+      <ContextualInfoSheet
+        isOpen={isInfoOpen}
+        onClose={() => setIsInfoOpen(false)}
+        title="Delivery Settings Guide"
+        subtitle="Platform-wide delivery controls and radius thresholds"
+        items={[
+          {
+            title: "Doorstep Delivery",
+            badge: "Platform Switch",
+            badgeColor: "bg-emerald-100 text-emerald-800",
+            icon: Truck,
+            desc: "Master platform toggle enabling customers to order for home delivery in addition to click-and-collect pickup.",
+          },
+          {
+            title: "Standard Delivery Fee",
+            badge: "Flat Rate",
+            badgeColor: "bg-slate-100 text-slate-700",
+            icon: DollarSign,
+            desc: "The fixed delivery surcharge added to customer checkouts when doorstep fulfillment is selected.",
+          },
+          {
+            title: "Free Delivery Threshold",
+            badge: "Basket Incentive",
+            badgeColor: "bg-indigo-100 text-indigo-800",
+            icon: Gift,
+            desc: "Minimum basket subtotal required before the platform automatically waives the customer delivery fee (£0.00).",
+          },
+          {
+            title: "Max Delivery Radius",
+            badge: "Geofence",
+            badgeColor: "bg-blue-100 text-blue-800",
+            icon: MapPin,
+            desc: "Hard distance boundary in miles measured straight-line from customer postcode to participating stores.",
+          },
+        ]}
+        footnote="- modified delivery rules apply across all active checkouts immediately upon saving."
+      />
     </div>
   );
 }

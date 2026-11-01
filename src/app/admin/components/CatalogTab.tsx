@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { Search, Plus, Camera, Trash2, Loader2, Package } from "lucide-react";
+import { Search, Plus, Camera, Trash2, Loader2, Package, Info, Store, CheckCircle } from "lucide-react";
 import { getCategoryIcon } from "@/lib/icons";
 import { ImageCropModal } from "./ImageCropModal";
+import { ContextualInfoSheet } from "@/components/common/ContextualInfoSheet";
 
 interface MasterProduct {
   id: string;
@@ -37,6 +38,7 @@ export function CatalogTab({
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [cropFile, setCropFile] = useState<File | null>(null);
   const [cropTargetProductId, setCropTargetProductId] = useState<string | null>(null);
+  const [isInfoOpen, setIsInfoOpen] = useState(false);
 
   // Extract unique categories from products
   const categories = useMemo(() => {
@@ -105,6 +107,17 @@ export function CatalogTab({
           >
             <Plus className="w-4 h-4" />
             <span>Add product</span>
+          </button>
+
+          {/* Catalog Guide Trigger */}
+          <button
+            type="button"
+            onClick={() => setIsInfoOpen(true)}
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-800 hover:bg-slate-100 border border-slate-200 shadow-2xs transition-all active:scale-90 cursor-pointer shrink-0"
+            aria-label="Master catalog guide"
+            title="What is the Master Catalog?"
+          >
+            <Info className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
@@ -210,6 +223,38 @@ export function CatalogTab({
           setCropFile(null);
           setCropTargetProductId(null);
         }}
+      />
+
+      {/* Master Catalog Guide Sheet (Instagram Geometry) */}
+      <ContextualInfoSheet
+        isOpen={isInfoOpen}
+        onClose={() => setIsInfoOpen(false)}
+        title="Master Catalog Guide"
+        subtitle="Universal grocery blueprints shared across all partner stores"
+        items={[
+          {
+            title: "Universal SKU Blueprints",
+            badge: "Standardized",
+            badgeColor: "bg-indigo-100 text-indigo-800",
+            icon: Package,
+            desc: "Global product entries (brand, pack size, category, verified studio photo) shared across the platform.",
+          },
+          {
+            title: "Store Shelf Linking",
+            badge: "Zero Re-entry",
+            badgeColor: "bg-emerald-100 text-emerald-800",
+            icon: Store,
+            desc: "Independent shops search and attach these items to their shelf, instantly inheriting photography and details.",
+          },
+          {
+            title: "Price Independence",
+            badge: "Local Margins",
+            badgeColor: "bg-amber-100 text-amber-800",
+            icon: CheckCircle,
+            desc: "Each store sets their own independent retail price; customer comparison feeds compare prices transparently.",
+          },
+        ]}
+        footnote="- deleting a master SKU safely unlinks store inventories while preserving completed order receipts."
       />
     </div>
   );

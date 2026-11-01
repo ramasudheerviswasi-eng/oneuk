@@ -18,7 +18,7 @@ export function OneUKLogo({
   className = "",
 }: OneUKLogoProps) {
   const isDark = variant === "dark" || variant === "white";
-  const logoSrc = isDark ? "/brand/oneuk-logo-white.png" : "/brand/oneuk-logo.png";
+  const logoSrc = "/brand/oneuk-logo.png";
 
   const heightClasses = {
     sm: "h-6 sm:h-7",
@@ -32,7 +32,7 @@ export function OneUKLogo({
         className={`w-10 h-10 rounded-2xl bg-[#073B2E] flex items-center justify-center shadow-xs overflow-hidden ${className}`}
       >
         <img
-          src="/brand/oneuk-logo-white.png"
+          src="/brand/oneuk-logo.png"
           alt="OneUK"
           className="w-8 h-auto object-contain"
         />

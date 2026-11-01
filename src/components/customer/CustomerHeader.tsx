@@ -20,6 +20,7 @@ import {
   HelpCircle,
   ClipboardList,
   User,
+  ShieldCheck,
 } from "lucide-react";
 
 export function CustomerHeader() {
@@ -107,10 +108,21 @@ export function CustomerHeader() {
             {/* Store Portal Link */}
             <Link
               href="/store"
-              className="hidden lg:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors whitespace-nowrap"
+              title="Store Partner Portal"
             >
               <Store className="w-3.5 h-3.5 text-slate-400" />
               <span>For Stores</span>
+            </Link>
+
+            {/* Admin Portal Link */}
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#073B2E] hover:bg-[#F3F5F3] transition-colors whitespace-nowrap"
+              title="Admin Dashboard"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
+              <span>Admin</span>
             </Link>
 
             {/* Customer Account Trigger */}

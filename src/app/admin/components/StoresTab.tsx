@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { Search, MapPin, Phone, CheckCircle, XCircle, Loader2 } from "lucide-react";
+import { Search, MapPin, Phone, CheckCircle, XCircle, Loader2, Info, Store } from "lucide-react";
+import { ContextualInfoSheet } from "@/components/common/ContextualInfoSheet";
 
 interface StoreRecord {
   id: string;
@@ -31,6 +32,7 @@ export function StoresTab({
 }: StoresTabProps) {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "approved" | "suspended">("all");
+  const [isInfoOpen, setIsInfoOpen] = useState(false);
 
   const counts = useMemo(() => {
     return {
@@ -94,6 +96,17 @@ export function StoresTab({
               <span className="ml-1.5 opacity-75 text-[11px]">({counts[status]})</span>
             </button>
           ))}
+
+          {/* Info Guide Trigger */}
+          <button
+            type="button"
+            onClick={() => setIsInfoOpen(true)}
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-800 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-all active:scale-90 cursor-pointer flex-shrink-0"
+            aria-label="Store status guide"
+            title="What do these store statuses mean?"
+          >
+            <Info className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
 
@@ -170,6 +183,38 @@ export function StoresTab({
           ))
         )}
       </div>
+
+      {/* Store Lifecycle Status Guide (Instagram Geometry) */}
+      <ContextualInfoSheet
+        isOpen={isInfoOpen}
+        onClose={() => setIsInfoOpen(false)}
+        title="Store Lifecycle Guide"
+        subtitle="Operational stages for verified shops on OneUK"
+        items={[
+          {
+            title: "Pending",
+            badge: "Awaiting Verification",
+            badgeColor: "bg-amber-100 text-amber-800",
+            icon: Store,
+            desc: "Newly registered shop awaiting admin identity, address, and trading verification before going live.",
+          },
+          {
+            title: "Approved",
+            badge: "Live on Storefront",
+            badgeColor: "bg-emerald-100 text-emerald-800",
+            icon: CheckCircle,
+            desc: "Active verified store; appears in customer radius search, publishes stock, and accepts pickup/delivery orders.",
+          },
+          {
+            title: "Suspended",
+            badge: "Deactivated",
+            badgeColor: "bg-rose-100 text-rose-800",
+            icon: XCircle,
+            desc: "Temporarily deactivated shop; all inventory is hidden from customer feeds in 0ms and order acceptance is blocked.",
+          },
+        ]}
+        footnote="- approving or suspending a store updates live customer radius feeds instantly across the platform."
+      />
     </div>
   );
 }
