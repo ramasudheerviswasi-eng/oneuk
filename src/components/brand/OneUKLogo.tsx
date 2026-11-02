@@ -29,12 +29,12 @@ export function OneUKLogo({
   if (variant === "icon") {
     return (
       <div
-        className={`w-10 h-10 rounded-2xl bg-[#073B2E] flex items-center justify-center shadow-xs overflow-hidden ${className}`}
+        className={`w-10 h-10 rounded-2xl bg-[#073B2E] p-1 flex items-center justify-center shadow-xs overflow-hidden border border-emerald-900/30 ${className}`}
       >
         <img
-          src="/brand/oneuk-logo.png"
+          src="/brand/pwa/ring-badge.png"
           alt="OneUK"
-          className="w-8 h-auto object-contain"
+          className="w-full h-full object-contain"
         />
       </div>
     );
