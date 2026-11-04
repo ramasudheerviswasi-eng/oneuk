@@ -7,9 +7,14 @@ import { OneUKLogo } from "@/components/brand/OneUKLogo";
 interface AboutModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenGetStarted?: () => void;
 }
 
-export function AboutModal({ isOpen, onClose }: AboutModalProps) {
+export function AboutModal({
+  isOpen,
+  onClose,
+  onOpenGetStarted,
+}: AboutModalProps) {
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -113,13 +118,24 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
             </div>
           </div>
 
-          {/* Dismiss button */}
-          <button
-            onClick={onClose}
-            className="w-full py-2.5 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-bold text-xs shadow-xs transition-all cursor-pointer"
-          >
-            Got it, let's shop
-          </button>
+          {/* Actions */}
+          <div className="space-y-2 pt-1">
+            <button
+              onClick={onClose}
+              className="w-full py-2.5 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-bold text-xs shadow-xs transition-all cursor-pointer"
+            >
+              Got it, let's shop
+            </button>
+
+            {onOpenGetStarted && (
+              <button
+                onClick={onOpenGetStarted}
+                className="w-full py-2 rounded-xl bg-lime-500/10 hover:bg-lime-500/20 text-[#073B2E] font-bold text-[11px] border border-lime-500/30 transition-all cursor-pointer active:scale-95"
+              >
+                Replay Get Started & Switch Portals
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

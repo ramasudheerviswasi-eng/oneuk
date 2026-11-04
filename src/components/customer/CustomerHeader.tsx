@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { useLocation } from "@/context/LocationContext";
 import { useCart } from "@/context/CartContext";
@@ -11,6 +11,7 @@ import { OrdersModal } from "./OrdersModal";
 import { CustomerProfileModal } from "./CustomerProfileModal";
 import { MetaPortalsPopover } from "./MetaPortalsPopover";
 import { CustomerBottomNav } from "./CustomerBottomNav";
+import { GetStartedModal } from "./GetStartedModal";
 import { OneUKLogo } from "@/components/brand/OneUKLogo";
 import {
   ShoppingBag,
@@ -21,6 +22,7 @@ import {
   ClipboardList,
   User,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 
 export function CustomerHeader() {
@@ -31,6 +33,21 @@ export function CustomerHeader() {
   const [isOrdersModalOpen, setIsOrdersModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isPortalsPopoverOpen, setIsPortalsPopoverOpen] = useState(false);
+  const [isGetStartedOpen, setIsGetStartedOpen] = useState(false);
+
+  // Automatically trigger Get Started onboarding for first-time visitors
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const hasOnboarded = localStorage.getItem("oneuk_onboarded_v1");
+        if (!hasOnboarded) {
+          setIsGetStartedOpen(true);
+        }
+      } catch {
+        // Fallback
+      }
+    }
+  }, []);
 
   // Natural area/city name for top bar outside (e.g. "London", "Manchester", "Birmingham")
   const displayLocation = useMemo(() => {
@@ -85,6 +102,16 @@ export function CustomerHeader() {
 
           {/* Right Actions: Desktop Only (Mobile navigates via tactile CustomerBottomNav) */}
           <div className="hidden md:flex items-center gap-1.5 flex-shrink-0">
+            {/* Get Started / Welcome Experience Trigger */}
+            <button
+              onClick={() => setIsGetStartedOpen(true)}
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-xl text-xs font-bold text-[#071F18] bg-[#A3E635]/20 hover:bg-[#A3E635]/30 border border-[#A3E635]/40 transition-colors cursor-pointer active:scale-95"
+              title="Welcome & Experience Switcher"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-lime-700" />
+              <span>Get Started</span>
+            </button>
+
             {/* How it works modal trigger */}
             <button
               onClick={() => setIsAboutModalOpen(true)}
@@ -164,6 +191,10 @@ export function CustomerHeader() {
       <AboutModal
         isOpen={isAboutModalOpen}
         onClose={() => setIsAboutModalOpen(false)}
+        onOpenGetStarted={() => {
+          setIsAboutModalOpen(false);
+          setIsGetStartedOpen(true);
+        }}
       />
       <OrdersModal
         isOpen={isOrdersModalOpen}
@@ -174,6 +205,12 @@ export function CustomerHeader() {
         onClose={() => setIsProfileModalOpen(false)}
       />
       <CartDrawer />
+
+      {/* Welcome / Get Started Experience Modal */}
+      <GetStartedModal
+        isOpen={isGetStartedOpen}
+        onClose={() => setIsGetStartedOpen(false)}
+      />
 
       {/* Meta-Style Floating Portals Popover */}
       <MetaPortalsPopover
