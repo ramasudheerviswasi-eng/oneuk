@@ -35,7 +35,7 @@ export function OneUKLogo({
     >
       {/* Pure Neon Wheel Logo (Includes top location pin, zero dark square background, zero duplicate text) */}
       <img
-        src="/brand/oneuk-wheel-logo.png"
+        src="/brand/oneuk-wheel-transparent.png"
         alt="ONEUK"
         className={`${heightClasses} w-auto object-contain select-none drop-shadow-sm`}
         loading="eager"

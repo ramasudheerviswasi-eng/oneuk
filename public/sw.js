@@ -1,10 +1,11 @@
 // OneUK Progressive Web App Service Worker
-// Version: 1.0.0
+// Version: 1.0.1
 
-const CACHE_NAME = 'oneuk-pwa-v1';
+const CACHE_NAME = 'oneuk-pwa-v2';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
+  '/brand/oneuk-wheel-transparent.png',
   '/brand/pwa/icon-192.png',
   '/brand/pwa/icon-512.png',
   '/brand/pwa/icon-maskable-512.png',
