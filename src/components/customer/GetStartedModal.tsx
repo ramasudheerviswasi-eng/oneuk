@@ -121,7 +121,7 @@ export function GetStartedModal({ isOpen, onClose }: GetStartedModalProps) {
               <img
                 src="/brand/oneuk-wheel-logo.png"
                 alt="OneUK Neon Delivery Wheel"
-                className="relative w-full h-full object-contain rounded-2xl drop-shadow-[0_0_25px_rgba(163,230,53,0.35)]"
+                className="relative w-full h-full object-contain drop-shadow-[0_0_25px_rgba(163,230,53,0.35)]"
               />
             </div>
 
