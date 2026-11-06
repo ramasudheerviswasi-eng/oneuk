@@ -1,7 +1,7 @@
 import React from "react";
 
 interface OneUKLogoProps {
-  variant?: "default" | "dark" | "white" | "icon";
+  variant?: "default" | "dark" | "white" | "icon" | "wheel";
   showTagline?: boolean;
   showSubtext?: boolean;
   size?: "sm" | "md" | "lg";
@@ -18,12 +18,17 @@ export function OneUKLogo({
   className = "",
 }: OneUKLogoProps) {
   const isDark = variant === "dark" || variant === "white";
+  const isWheel = variant === "icon" || variant === "wheel";
 
   const heightClasses = {
-    sm: "h-8 sm:h-9",
-    md: "h-10 sm:h-12",
-    lg: "h-14 sm:h-16",
+    sm: isWheel ? "h-8 sm:h-9" : "h-7 sm:h-8",
+    md: isWheel ? "h-10 sm:h-12" : "h-9 sm:h-10",
+    lg: isWheel ? "h-14 sm:h-16" : "h-12 sm:h-14",
   }[size];
+
+  const logoSrc = isWheel
+    ? "/brand/oneuk-wheel-transparent.png"
+    : "/brand/oneuk-wordmark-transparent.png";
 
   const isLeft = align === "left";
 
@@ -33,9 +38,9 @@ export function OneUKLogo({
         isLeft ? "items-start text-left" : "items-center text-center"
       } ${className}`}
     >
-      {/* Pure Neon Wheel Logo (Includes top location pin, zero dark square background, zero duplicate text) */}
+      {/* Official Transparent ONEUK Logo Overlay (Zero green background, zero box) */}
       <img
-        src="/brand/oneuk-wheel-transparent.png"
+        src={logoSrc}
         alt="ONEUK"
         className={`${heightClasses} w-auto object-contain select-none drop-shadow-sm`}
         loading="eager"
