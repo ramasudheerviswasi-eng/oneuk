@@ -64,37 +64,47 @@ export interface GroupedComparisonProduct {
   listings: NearbyProductRow[];
 }
 
-function ProductPackshotHero({
-  src,
-  alt,
-  categoryIcon,
-}: {
-  src?: string | null;
-  alt: string;
-  categoryIcon: string;
-}) {
-  const [hasError, setHasError] = useState(false);
+// Calculate clean UK grocery unit pricing matching quick-commerce reference standard
+function formatUnitPrice(price: number, packSize?: string): string {
+  if (!packSize) return "";
+  const trimmed = packSize.trim();
 
-  if (!src || hasError) {
-    return (
-      <div className="w-full aspect-[4/3] sm:aspect-square max-h-44 sm:max-h-48 rounded-xl bg-slate-50/80 border border-slate-100 flex items-center justify-center text-slate-300">
-        {getCategoryIcon(categoryIcon, "w-8 h-8 opacity-40")}
-      </div>
-    );
+  // Volume: "2L", "2 L", "1.5L", "500ml", "750 ml", "1 litre"
+  const volMatch = trimmed.match(/^([\d.]+)\s*(l|litre|litres|ml)\b/i);
+  if (volMatch) {
+    const val = parseFloat(volMatch[1]);
+    const unit = volMatch[2].toLowerCase();
+    if (unit.startsWith("l") && val > 0) {
+      return `${trimmed} · £${(price / val).toFixed(2)}/l`;
+    }
+    if (unit === "ml" && val > 0) {
+      return `${trimmed} · £${((price / val) * 100).toFixed(2)}/100ml`;
+    }
   }
 
-  return (
-    <div className="w-full aspect-[4/3] sm:aspect-square max-h-44 sm:max-h-48 rounded-xl bg-[#F8FAFC]/80 border border-slate-100/90 p-2.5 flex items-center justify-center overflow-hidden">
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        onError={() => setHasError(true)}
-        className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-      />
-    </div>
-  );
+  // Weight: "800g", "1kg", "1.5 kg", "250 g", "500g"
+  const weightMatch = trimmed.match(/^([\d.]+)\s*(kg|kilo|kilos|g|gram|grams)\b/i);
+  if (weightMatch) {
+    const val = parseFloat(weightMatch[1]);
+    const unit = weightMatch[2].toLowerCase();
+    if (unit.startsWith("kg") && val > 0) {
+      return `${trimmed} · £${(price / val).toFixed(2)}/kg`;
+    }
+    if (unit.startsWith("g") && val > 0) {
+      return `${trimmed} · £${((price / val) * 100).toFixed(2)}/100g`;
+    }
+  }
+
+  // Count / Pack: "1pcs", "12pcs", "6 pack", "4pk", "12 pk", "4 rolls", "6 cans"
+  const countMatch = trimmed.match(/^([\d.]+)\s*(pcs|pieces|pack|pk|rolls|bottles|cans)\b/i);
+  if (countMatch) {
+    const val = parseFloat(countMatch[1]);
+    if (val > 0) {
+      return `${trimmed} · £${(price / val).toFixed(2)}/each`;
+    }
+  }
+
+  return trimmed;
 }
 
 export function ProductComparisonFeed() {
@@ -107,22 +117,9 @@ export function ProductComparisonFeed() {
   const [rawProducts, setRawProducts] = useState<NearbyProductRow[]>([]);
   const [selectedStoreForModal, setSelectedStoreForModal] = useState<StoreInfoModalData | null>(null);
   const [selectedProductForDetails, setSelectedProductForDetails] = useState<GroupedComparisonProduct | null>(null);
-  const [expandedCardIds, setExpandedCardIds] = useState<Set<string>>(new Set());
-
-  const toggleCardExpanded = (id: string) => {
-    setExpandedCardIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
-      return next;
-    });
-  };
 
   // Progressive Lazy-Loading Batching (Just-in-Time Rendering)
-  const BATCH_SIZE = 6;
+  const BATCH_SIZE = 10;
   const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
@@ -426,10 +423,10 @@ export function ProductComparisonFeed() {
         </div>
       </div>
 
-      {/* Feed Items (Blinkit-Style Decluttered Comparison Cards with Just-in-Time Skeletons) */}
+      {/* Feed Items (Compact Quick-Commerce Vertical Cards) */}
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => (
             <FeedCardSkeleton key={i} />
           ))}
         </div>
@@ -478,309 +475,170 @@ export function ProductComparisonFeed() {
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
             {displayedProducts.map((group) => {
               const hasMultipleStores = group.listings.length > 1;
               const maxSavings = group.maxPrice - group.minPrice;
               const lowestPrice = Number(group.listings[0]?.price || 0);
               const cheapestListing = group.listings[0];
               const cheapestQty = cheapestListing ? getItemQuantity(cheapestListing.inventory_id) : 0;
-              const isExpanded = expandedCardIds.has(group.masterProductId);
+              const unitPriceText = formatUnitPrice(lowestPrice, group.packSize);
 
               return (
                 <div
                   key={group.masterProductId}
-                  className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-xs hover:border-slate-300 transition-all overflow-hidden flex flex-col"
+                  onClick={() => setSelectedProductForDetails(group)}
+                  className="group/card bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col overflow-hidden relative cursor-pointer"
                 >
-                  {/* Primary Card Row: Left Image, Right Details + Add */}
-                  <div className="p-3 sm:p-3.5 flex items-start gap-3 sm:gap-3.5">
-                    {/* Left Side: Product Packshot Thumbnail */}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProductForDetails(group)}
-                      className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#F9FAF7] border border-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden group/img cursor-pointer p-1.5 transition-transform active:scale-95"
-                      title="View full product details"
-                    >
-                      {group.imageUrl ? (
-                        <img
-                          src={group.imageUrl}
-                          alt={group.name}
-                          className="w-full h-full object-contain group-hover/img:scale-105 transition-transform duration-200"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <span className="text-[#073B2E]">
-                          {getCategoryIcon(group.categoryIcon || "package", "w-8 h-8")}
-                        </span>
-                      )}
+                  {/* Top Packshot Image Container with floating action button */}
+                  <div className="relative w-full aspect-square bg-[#F8FAFC] p-2.5 sm:p-3 flex items-center justify-center overflow-hidden group-hover/card:bg-slate-50 transition-colors">
+                    {/* Deal / Savings / Store Badge Top-Left */}
+                    {hasMultipleStores && maxSavings > 0 ? (
+                      <span className="absolute top-2 left-2 z-10 bg-[#E8F5E9] text-[#073B2E] text-[10px] sm:text-[10.5px] font-extrabold px-2 py-0.5 rounded-full border border-emerald-200/80 shadow-2xs leading-none">
+                        {Math.round((maxSavings / group.maxPrice) * 100)}% OFF
+                      </span>
+                    ) : hasMultipleStores ? (
+                      <span className="absolute top-2 left-2 z-10 bg-white/95 backdrop-blur-xs text-[#073B2E] text-[9.5px] font-bold px-2 py-0.5 rounded-full border border-slate-200/80 shadow-2xs leading-none">
+                        {group.listings.length} stores
+                      </span>
+                    ) : null}
 
-                    </button>
+                    {/* Product Image Packshot */}
+                    {group.imageUrl ? (
+                      <img
+                        src={group.imageUrl}
+                        alt={group.name}
+                        className="w-full h-full object-contain group-hover/card:scale-105 transition-transform duration-200 drop-shadow-2xs"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span className="text-[#073B2E]/50 group-hover/card:scale-105 transition-transform duration-200">
+                        {getCategoryIcon(group.categoryIcon || "package", "w-10 h-10")}
+                      </span>
+                    )}
 
-                    {/* Right Side: Name, Quantity/Pack Size, Lowest Price + Add inline, Best Price underneath */}
-                    <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch">
-                      <div>
-                        {group.brand && (
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block truncate leading-tight">
-                            {group.brand}
-                          </span>
-                        )}
-                        <h3
-                          onClick={() => setSelectedProductForDetails(group)}
-                          className="text-xs sm:text-sm font-bold text-slate-900 leading-snug line-clamp-2 cursor-pointer hover:text-[#073B2E] transition-colors"
-                          title={group.name}
-                        >
-                          {group.name}
-                        </h3>
-
-                        {group.packSize && (
-                          <span className="text-[11px] text-slate-500 font-medium block mt-0.5">
-                            {group.packSize}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Bottom Area: Lowest Price inline with Add button, Best Price badge directly under price */}
-                      <div className="mt-2.5 pt-0.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-base sm:text-lg font-black text-[#073B2E] leading-none">
-                            £{lowestPrice.toFixed(2)}
-                          </span>
-
-                          {/* Add Button or Stepper for Lowest Price Listing */}
-                          <div className="flex-shrink-0">
-                            {cheapestQty > 0 ? (
-                              <div className="flex items-center gap-0.5 h-7 bg-[#073B2E] text-white rounded-lg px-1.5 shadow-2xs">
-                                <button
-                                  onClick={() =>
-                                    updateQuantity(cheapestListing.inventory_id, cheapestQty - 1)
-                                  }
-                                  className="p-1 hover:bg-[#052C22] rounded active:scale-90 transition-transform cursor-pointer"
-                                  aria-label="Decrease quantity"
-                                >
-                                  <Minus className="w-3 h-3" />
-                                </button>
-                                <span className="text-xs font-bold px-1.5 min-w-[14px] text-center">
-                                  {cheapestQty}
-                                </span>
-                                <button
-                                  onClick={() =>
-                                    updateQuantity(cheapestListing.inventory_id, cheapestQty + 1)
-                                  }
-                                  className="p-1 hover:bg-[#052C22] rounded active:scale-90 transition-transform cursor-pointer"
-                                  aria-label="Increase quantity"
-                                >
-                                  <Plus className="w-3 h-3" />
-                                </button>
-                              </div>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  addItem({
-                                    inventoryId: cheapestListing.inventory_id,
-                                    masterProductId: cheapestListing.master_product_id,
-                                    name: cheapestListing.product_name,
-                                    brand: cheapestListing.product_brand,
-                                    packSize: cheapestListing.pack_size,
-                                    price: Number(cheapestListing.price),
-                                    categoryIcon: cheapestListing.category_icon || "package",
-                                    imageUrl: group.imageUrl || cheapestListing.image_url || null,
-                                    storeId: cheapestListing.store_id,
-                                    storeName: cheapestListing.store_name,
-                                    storeAddress: cheapestListing.store_address,
-                                    storeLogoUrl: cheapestListing.store_logo_url || null,
-                                    distanceMiles: cheapestListing.distance_miles,
-                                  })
-                                }
-                                className="h-7 px-3 rounded-lg bg-[#073B2E] hover:bg-[#052C22] text-white font-bold text-xs shadow-2xs active:scale-95 transition-all flex items-center gap-1 cursor-pointer"
-                              >
-                                <Plus className="w-3 h-3" />
-                                <span>Add</span>
-                              </button>
-                            )}
-                          </div>
-                        </div>
-
-                        {hasMultipleStores && (
-                          <div className="mt-1">
-                            <span className="inline-block text-[9px] font-extrabold text-[#073B2E] bg-[#E8F5E9] border border-emerald-200/80 px-1.5 py-0.5 rounded leading-none">
-                              Best Price
+                    {/* Floating Circular Add Button in Bottom-Right */}
+                    {cheapestListing && (
+                      <div
+                        className="absolute bottom-2 right-2 z-20"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {cheapestQty > 0 ? (
+                          <div className="flex items-center gap-1 h-7 sm:h-8 bg-[#073B2E] text-white rounded-full px-1.5 shadow-md border border-[#073B2E] active:scale-95 transition-all">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                updateQuantity(cheapestListing.inventory_id, cheapestQty - 1);
+                              }}
+                              className="w-5 h-5 rounded-full hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer active:scale-90"
+                              aria-label="Decrease quantity"
+                            >
+                              <Minus className="w-3 h-3 text-white" />
+                            </button>
+                            <span className="text-xs font-black min-w-[14px] text-center text-white">
+                              {cheapestQty}
                             </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                updateQuantity(cheapestListing.inventory_id, cheapestQty + 1);
+                              }}
+                              className="w-5 h-5 rounded-full hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer active:scale-90"
+                              aria-label="Increase quantity"
+                            >
+                              <Plus className="w-3 h-3 text-white" />
+                            </button>
                           </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              addItem({
+                                inventoryId: cheapestListing.inventory_id,
+                                masterProductId: cheapestListing.master_product_id,
+                                name: cheapestListing.product_name,
+                                brand: cheapestListing.product_brand,
+                                packSize: cheapestListing.pack_size,
+                                price: Number(cheapestListing.price),
+                                categoryIcon: cheapestListing.category_icon || "package",
+                                imageUrl: group.imageUrl || cheapestListing.image_url || null,
+                                storeId: cheapestListing.store_id,
+                                storeName: cheapestListing.store_name,
+                                storeAddress: cheapestListing.store_address,
+                                storeLogoUrl: cheapestListing.store_logo_url || null,
+                                distanceMiles: cheapestListing.distance_miles,
+                              });
+                            }}
+                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white shadow-md border border-slate-200/90 flex items-center justify-center text-slate-800 hover:bg-[#073B2E] hover:text-white hover:border-[#073B2E] active:scale-90 transition-all cursor-pointer"
+                            aria-label="Add to basket"
+                          >
+                            <Plus className="w-4 h-4 stroke-[2.5]" />
+                          </button>
                         )}
                       </div>
-                    </div>
+                    )}
                   </div>
 
-                  {/* Multi-Store Comparison Bar & Accordion (or Single Store Bar) */}
-                  {hasMultipleStores ? (
-                    <div className="border-t border-slate-100 bg-[#F9FAF7]/70">
-                      <button
-                        type="button"
-                        onClick={() => toggleCardExpanded(group.masterProductId)}
-                        className="w-full px-3 py-2 flex items-center justify-between text-left text-[11px] font-bold text-[#073B2E] hover:bg-[#F3F5F3] transition-colors cursor-pointer select-none"
+                  {/* Details Section */}
+                  <div className="p-2.5 sm:p-3 flex flex-col flex-1 justify-between gap-1.5">
+                    {/* Product Name (clamped to 2 lines with consistent min-height) */}
+                    <div>
+                      <h3
+                        className="text-xs sm:text-[13px] font-bold text-slate-900 leading-snug line-clamp-2 min-h-[32px] sm:min-h-[36px] group-hover/card:text-[#073B2E] transition-colors"
+                        title={group.name}
                       >
-                        <span className="flex items-center gap-1.5">
-                          <Store className="w-3.5 h-3.5 text-[#073B2E]" />
-                          <span>Compare {group.listings.length} nearby stores</span>
-                          {maxSavings > 0 && (
-                            <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-100/70 px-1.5 py-0.2 rounded">
-                              Save £{maxSavings.toFixed(2)}
-                            </span>
-                          )}
-                        </span>
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
-                            isExpanded ? "rotate-180" : ""
-                          }`}
-                        />
-                      </button>
-
-                      {/* Expanded Other Store List (Exact Image 3 Layout) */}
-                      {isExpanded && (
-                        <div className="p-2 pt-1 space-y-1.5 border-t border-slate-100 animate-in fade-in duration-150">
-                          {group.listings.map((listing, idx) => {
-                            const isCheapest = idx === 0;
-                            const priceDiff = idx > 0 ? Number(listing.price) - lowestPrice : 0;
-                            const qtyInCart = getItemQuantity(listing.inventory_id);
-
-                            return (
-                              <div
-                                key={listing.inventory_id}
-                                className={`px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 border transition-all ${
-                                  isCheapest
-                                    ? "bg-[#E8F5E9]/60 border-emerald-200/90 shadow-2xs"
-                                    : "bg-white border-slate-200/70 hover:border-slate-300"
-                                }`}
-                              >
-                                {/* Store Logo/Icon & Name */}
-                                <button
-                                  type="button"
-                                  onClick={() => handleOpenStoreModal(listing)}
-                                  className="min-w-0 flex items-center gap-2 flex-1 text-left cursor-pointer group/store"
-                                >
-                                  {listing.store_logo_url ? (
-                                    <div className="w-5 h-5 rounded-md bg-white border border-slate-200/70 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
-                                      <img
-                                        src={listing.store_logo_url}
-                                        alt={listing.store_name}
-                                        className="w-full h-full object-cover"
-                                      />
-                                    </div>
-                                  ) : (
-                                    <Store
-                                      className={`w-3.5 h-3.5 flex-shrink-0 ${
-                                        isCheapest ? "text-[#073B2E]" : "text-slate-400"
-                                      }`}
-                                    />
-                                  )}
-                                  <div className="min-w-0 flex-1">
-                                    <div className="flex items-center gap-1">
-                                      <span className="text-[11px] font-bold text-[#073B2E] group-hover/store:underline truncate block">
-                                        {listing.store_name}
-                                      </span>
-                                      <Info className="w-2.5 h-2.5 text-slate-400 opacity-60 group-hover/store:opacity-100 flex-shrink-0" />
-                                    </div>
-                                    <span className="text-[9.5px] text-slate-400 block leading-tight">
-                                      {listing.distance_miles.toFixed(1)} mi away
-                                    </span>
-                                  </div>
-                                </button>
-
-                                {/* Price & Difference Badge */}
-                                <div className="flex flex-col items-end justify-center flex-shrink-0 pl-1 text-right">
-                                  <span className="text-xs font-bold text-[#073B2E]">
-                                    £{Number(listing.price).toFixed(2)}
-                                  </span>
-                                  {isCheapest ? (
-                                    <span className="text-[8.5px] font-extrabold text-[#073B2E] bg-[#E8F5E9] px-1.5 py-0.2 rounded">
-                                      Best Price
-                                    </span>
-                                  ) : priceDiff > 0 ? (
-                                    <span className="text-[9px] font-medium text-slate-400">
-                                      +£{priceDiff.toFixed(2)}
-                                    </span>
-                                  ) : null}
-                                </div>
-
-                                {/* Basket Stepper or Add Button */}
-                                <div className="flex-shrink-0">
-                                  {qtyInCart > 0 ? (
-                                    <div className="flex items-center gap-0.5 h-6 bg-[#073B2E] text-white rounded-lg px-1 shadow-2xs">
-                                      <button
-                                        onClick={() =>
-                                          updateQuantity(listing.inventory_id, qtyInCart - 1)
-                                        }
-                                        className="p-0.5 hover:bg-[#052C22] rounded cursor-pointer active:scale-90"
-                                        aria-label="Decrease quantity"
-                                      >
-                                        <Minus className="w-2.5 h-2.5" />
-                                      </button>
-                                      <span className="text-[10.5px] font-bold px-1 min-w-[12px] text-center">
-                                        {qtyInCart}
-                                      </span>
-                                      <button
-                                        onClick={() =>
-                                          updateQuantity(listing.inventory_id, qtyInCart + 1)
-                                        }
-                                        className="p-0.5 hover:bg-[#052C22] rounded cursor-pointer active:scale-90"
-                                        aria-label="Increase quantity"
-                                      >
-                                        <Plus className="w-2.5 h-2.5" />
-                                      </button>
-                                    </div>
-                                  ) : (
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        addItem({
-                                          inventoryId: listing.inventory_id,
-                                          masterProductId: listing.master_product_id,
-                                          name: listing.product_name,
-                                          brand: listing.product_brand,
-                                          packSize: listing.pack_size,
-                                          price: Number(listing.price),
-                                          categoryIcon: listing.category_icon || "package",
-                                          imageUrl: group.imageUrl || listing.image_url || null,
-                                          storeId: listing.store_id,
-                                          storeName: listing.store_name,
-                                          storeAddress: listing.store_address,
-                                          storeLogoUrl: listing.store_logo_url || null,
-                                          distanceMiles: listing.distance_miles,
-                                        })
-                                      }
-                                      className={`h-6 px-2.5 rounded-lg font-bold text-[10.5px] transition-all active:scale-95 flex items-center gap-1 cursor-pointer ${
-                                        isCheapest
-                                          ? "bg-[#073B2E] hover:bg-[#052C22] text-white shadow-2xs"
-                                          : "bg-slate-100 hover:bg-slate-200 text-slate-700"
-                                      }`}
-                                    >
-                                      <Plus className="w-2.5 h-2.5" />
-                                      <span>Add</span>
-                                    </button>
-                                  )}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
+                        {group.name}
+                      </h3>
                     </div>
-                  ) : cheapestListing ? (
-                    <div className="border-t border-slate-100 bg-[#F9FAF7]/70 px-3 py-1.5 flex items-center justify-between text-[11px] text-slate-500">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenStoreModal(cheapestListing)}
-                        className="flex items-center gap-1.5 text-slate-500 hover:text-[#073B2E] transition-colors truncate group/store cursor-pointer text-left"
-                      >
-                        <Store className="w-3.5 h-3.5 text-[#073B2E] flex-shrink-0" />
-                        <span className="font-medium truncate group-hover/store:underline">
+
+                    {/* Price & Unit Price Section */}
+                    <div className="space-y-0.5">
+                      <div className="flex items-baseline gap-1.5 flex-wrap">
+                        <span className="text-sm sm:text-base font-black text-[#073B2E] leading-none">
+                          £{lowestPrice.toFixed(2)}
+                        </span>
+                        {hasMultipleStores && maxSavings > 0 && (
+                          <span className="text-xs text-slate-400 line-through font-medium leading-none">
+                            £{group.maxPrice.toFixed(2)}
+                          </span>
+                        )}
+                      </div>
+
+                      {unitPriceText ? (
+                        <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate leading-tight">
+                          {unitPriceText}
+                        </p>
+                      ) : cheapestListing ? (
+                        <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate leading-tight">
                           {cheapestListing.store_name}
-                        </span>
-                        <span className="text-slate-400">· {cheapestListing.distance_miles.toFixed(1)} mi</span>
-                      </button>
+                        </p>
+                      ) : null}
                     </div>
-                  ) : null}
+
+                    {/* Multi-Store Comparison Footer Indicator */}
+                    <div className="pt-1.5 border-t border-slate-100/90 mt-auto">
+                      {hasMultipleStores ? (
+                        <div className="flex items-center justify-between text-[10.5px] font-bold text-[#073B2E]">
+                          <span className="flex items-center gap-1 truncate">
+                            <Store className="w-3 h-3 text-[#073B2E] flex-shrink-0" />
+                            <span className="truncate">Compare {group.listings.length} stores</span>
+                          </span>
+                          <span className="text-[10px] text-[#073B2E] font-extrabold flex-shrink-0 pl-1">
+                            View &rarr;
+                          </span>
+                        </div>
+                      ) : cheapestListing ? (
+                        <div className="flex items-center gap-1 text-[10px] text-slate-400 truncate font-medium">
+                          <Store className="w-2.5 h-2.5 flex-shrink-0 text-slate-400" />
+                          <span className="truncate">{cheapestListing.store_name}</span>
+                          <span className="flex-shrink-0">· {cheapestListing.distance_miles.toFixed(1)} mi</span>
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
                 </div>
               );
             })}
