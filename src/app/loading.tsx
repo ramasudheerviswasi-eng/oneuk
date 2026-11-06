@@ -3,9 +3,8 @@ import React from "react";
 export function FeedCardSkeleton() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden flex flex-col animate-pulse">
-      {/* Packshot Image Skeleton */}
-      <div className="w-full aspect-square bg-slate-100/80 p-3 flex items-center justify-center relative">
-        <div className="w-12 h-12 rounded-xl bg-slate-200/60" />
+      {/* Packshot Image Skeleton (Full-Bleed Canvas) */}
+      <div className="w-full aspect-square bg-slate-100 relative overflow-hidden">
         <div className="absolute bottom-2 right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-200/80" />
       </div>
 

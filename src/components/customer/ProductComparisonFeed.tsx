@@ -490,31 +490,20 @@ export function ProductComparisonFeed() {
                   onClick={() => setSelectedProductForDetails(group)}
                   className="group/card bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col overflow-hidden relative cursor-pointer"
                 >
-                  {/* Top Packshot Image Container with floating action button */}
-                  <div className="relative w-full aspect-square bg-[#F8FAFC] p-2.5 sm:p-3 flex items-center justify-center overflow-hidden group-hover/card:bg-slate-50 transition-colors">
-                    {/* Deal / Savings / Store Badge Top-Left */}
-                    {hasMultipleStores && maxSavings > 0 ? (
-                      <span className="absolute top-2 left-2 z-10 bg-[#E8F5E9] text-[#073B2E] text-[10px] sm:text-[10.5px] font-extrabold px-2 py-0.5 rounded-full border border-emerald-200/80 shadow-2xs leading-none">
-                        {Math.round((maxSavings / group.maxPrice) * 100)}% OFF
-                      </span>
-                    ) : hasMultipleStores ? (
-                      <span className="absolute top-2 left-2 z-10 bg-white/95 backdrop-blur-xs text-[#073B2E] text-[9.5px] font-bold px-2 py-0.5 rounded-full border border-slate-200/80 shadow-2xs leading-none">
-                        {group.listings.length} stores
-                      </span>
-                    ) : null}
-
-                    {/* Product Image Packshot */}
+                  {/* Top Packshot Image Container with floating action button (Full-Bleed Canvas) */}
+                  <div className="relative w-full aspect-square bg-[#F8FAFC] overflow-hidden group-hover/card:bg-slate-50 transition-colors">
+                    {/* Product Image Packshot - Full-Bleed Edge-to-Edge */}
                     {group.imageUrl ? (
                       <img
                         src={group.imageUrl}
                         alt={group.name}
-                        className="w-full h-full object-contain group-hover/card:scale-105 transition-transform duration-200 drop-shadow-2xs"
+                        className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
                     ) : (
-                      <span className="text-[#073B2E]/50 group-hover/card:scale-105 transition-transform duration-200">
+                      <div className="w-full h-full flex items-center justify-center bg-slate-50 text-[#073B2E]/40 group-hover/card:scale-105 transition-transform duration-200">
                         {getCategoryIcon(group.categoryIcon || "package", "w-10 h-10")}
-                      </span>
+                      </div>
                     )}
 
                     {/* Floating Circular Add Button in Bottom-Right */}
@@ -594,18 +583,11 @@ export function ProductComparisonFeed() {
                       </h3>
                     </div>
 
-                    {/* Price & Unit Price Section */}
+                    {/* Price & Unit Price Section - Clean Bold Price Only */}
                     <div className="space-y-0.5">
-                      <div className="flex items-baseline gap-1.5 flex-wrap">
-                        <span className="text-sm sm:text-base font-black text-[#073B2E] leading-none">
-                          £{lowestPrice.toFixed(2)}
-                        </span>
-                        {hasMultipleStores && maxSavings > 0 && (
-                          <span className="text-xs text-slate-400 line-through font-medium leading-none">
-                            £{group.maxPrice.toFixed(2)}
-                          </span>
-                        )}
-                      </div>
+                      <span className="text-sm sm:text-base font-black text-[#073B2E] leading-none block">
+                        £{lowestPrice.toFixed(2)}
+                      </span>
 
                       {unitPriceText ? (
                         <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate leading-tight">
