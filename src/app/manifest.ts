@@ -12,23 +12,23 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#073B2E",
     icons: [
       {
-        src: "/brand/pwa/icon-192.png?v=5",
+        src: "/brand/pwa/icon-192.png?v=6",
         sizes: "192x192",
         type: "image/png",
       },
       {
-        src: "/brand/pwa/icon-512.png?v=5",
+        src: "/brand/pwa/icon-512.png?v=6",
         sizes: "512x512",
         type: "image/png",
       },
       {
-        src: "/brand/pwa/icon-maskable-512.png?v=5",
+        src: "/brand/pwa/icon-maskable-512.png?v=6",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
       },
       {
-        src: "/apple-touch-icon.png?v=5",
+        src: "/apple-touch-icon.png?v=6",
         sizes: "180x180",
         type: "image/png",
       },
