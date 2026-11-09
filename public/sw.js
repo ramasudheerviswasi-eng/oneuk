@@ -1,7 +1,7 @@
 // OneUK Progressive Web App Service Worker
 // Version: 1.0.5
 
-const CACHE_NAME = 'oneuk-pwa-v6';
+const CACHE_NAME = 'oneuk-pwa-v7';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
@@ -10,6 +10,7 @@ const STATIC_ASSETS = [
   '/brand/pwa/icon-192.png',
   '/brand/pwa/icon-512.png',
   '/brand/pwa/icon-maskable-512.png',
+  '/brand/pwa/apple-touch-icon-v7.png',
   '/brand/pwa/ring-badge.png',
   '/apple-touch-icon.png',
   '/apple-touch-icon-precomposed.png',
