@@ -54,20 +54,29 @@ export function CartDrawer() {
       <div className="fixed inset-x-0 bottom-0 sm:inset-y-0 sm:left-auto sm:right-0 max-w-full flex flex-col justify-end sm:justify-start">
         <div className="w-full sm:w-screen sm:max-w-md bg-[#073B2E] shadow-2xl flex flex-col rounded-t-xl sm:rounded-none max-h-[92vh] sm:max-h-full overflow-hidden animate-in slide-in-from-bottom sm:slide-in-from-right duration-250">
           
-          {/* Top Heading Area: Forest Green (#073B2E) - Sleek compact single line */}
-          <div className="px-3.5 py-2.5 sm:px-4 sm:py-2.5 flex items-center justify-between text-white flex-shrink-0 bg-[#073B2E]">
-            <div className="flex items-center gap-2">
+          {/* Top Heading Area: Forest Green (#073B2E) matching reference mockup */}
+          <div className="px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between text-white flex-shrink-0 bg-[#073B2E]">
+            <div className="flex items-center gap-2.5">
               <button
                 onClick={() => setIsCartOpen(false)}
-                className="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
                 aria-label="Back"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-white" />
+                <ArrowLeft className="w-4 h-4 text-white" />
               </button>
-              <h2 className="text-xs sm:text-sm font-bold text-white truncate leading-none">Your Basket</h2>
+              <h2 className="text-sm sm:text-base font-bold text-white tracking-tight">Your Basket</h2>
             </div>
 
-            <div className="w-7 h-7" />
+            {items.length > 0 && (
+              <button
+                onClick={clearCart}
+                className="p-1.5 text-white/70 hover:text-white rounded-lg transition-colors cursor-pointer active:scale-95 flex items-center gap-1 text-xs"
+                title="Clear entire basket"
+                aria-label="Clear basket"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
           {/* Main Body Content */}
@@ -92,127 +101,166 @@ export function CartDrawer() {
           ) : (
             <>
               {/* Multi-Store Items List */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-3.5 bg-slate-50/50">
                 {storeGroups.map((group, groupIdx) => (
                   <div
                     key={group.storeId}
-                    className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs"
+                    className="space-y-3"
                   >
-                    {/* Store Title Bar */}
-                    <div className="p-3 bg-[#F9FAF7] border-b border-slate-100 flex items-center justify-between">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="w-5 h-5 rounded-md bg-[#073B2E] text-white text-[10px] font-black flex items-center justify-center flex-shrink-0">
-                          {groupIdx + 1}
-                        </span>
-                        <span className="text-xs font-bold text-[#073B2E] break-words">
-                          {group.storeName}
-                        </span>
-                        <span className="text-[10px] bg-white px-1.5 py-0.5 rounded-md text-slate-500 border border-slate-200/70 font-semibold flex-shrink-0">
-                          {group.distanceMiles.toFixed(1)} mi
-                        </span>
+                    {/* Store Info Card Matching Mockup */}
+                    <div className="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center flex-shrink-0 text-[#073B2E]">
+                          <Store className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                            {group.storeName}
+                          </h3>
+                          <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
+                            <span className="text-amber-500 font-bold">★ 4.7</span>
+                            <span>·</span>
+                            <span>{group.distanceMiles.toFixed(1)} miles away</span>
+                          </div>
+                        </div>
                       </div>
-                      <span className="text-xs font-extrabold text-[#073B2E] flex-shrink-0">
-                        £{group.subtotal.toFixed(2)}
+
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10.5px] font-bold text-[#073B2E] flex-shrink-0">
+                        Pickup Only
                       </span>
                     </div>
 
-                    {/* Store Item Rows */}
-                    <div className="divide-y divide-slate-100 p-1.5">
-                      {group.items.map((item) => (
-                        <div
-                          key={item.inventoryId}
-                          className="py-2 px-2 flex items-center justify-between gap-2.5"
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="w-8 h-8 rounded-lg bg-white border border-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xs">
-                              {item.imageUrl ? (
-                                <img
-                                  src={item.imageUrl}
-                                  alt={item.name}
-                                  className="w-full h-full object-contain p-0.5"
-                                  onError={(e) => {
-                                    (e.currentTarget as HTMLElement).style.display = "none";
-                                  }}
-                                />
-                              ) : (
-                                <span className="text-[#073B2E]">
-                                  {getCategoryIcon(item.categoryIcon || "package", "w-4 h-4")}
-                                </span>
-                              )}
-                            </div>
-                            <div className="min-w-0">
-                              <h4 className="text-xs font-bold text-[#0F2747] break-words leading-tight">
-                                {item.name}
-                              </h4>
-                              <p className="text-[10px] text-slate-400 truncate">
-                                {item.brand} {item.packSize ? `· ${item.packSize}` : ""}
-                              </p>
-                              <span className="text-xs font-black text-[#0F2747]">
-                                £{Number(item.price).toFixed(2)}
-                              </span>
-                            </div>
-                          </div>
+                    {/* Items Section Card */}
+                    <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
+                      <div className="px-4 py-2.5 border-b border-slate-100 bg-[#FBFDFB] flex items-center justify-between">
+                        <span className="text-xs font-bold text-slate-800">
+                          Items ({group.items.reduce((s, it) => s + it.quantity, 0)})
+                        </span>
+                        <span className="text-xs font-black text-[#073B2E]">
+                          £{group.subtotal.toFixed(2)}
+                        </span>
+                      </div>
 
-                          {/* Quantity Controls */}
-                          <div className="flex items-center gap-1 flex-shrink-0">
-                            <div className="flex items-center gap-1 h-7 bg-slate-100 text-slate-700 rounded-lg px-1 border border-slate-200/70">
-                              <button
-                                onClick={() =>
-                                  updateQuantity(item.inventoryId, item.quantity - 1)
-                                }
-                                className="p-1 hover:bg-slate-200 rounded active:scale-90 transition-transform cursor-pointer"
-                                aria-label="Decrease quantity"
-                              >
-                                <Minus className="w-2.5 h-2.5" />
-                              </button>
-                              <span className="text-xs font-bold px-1 min-w-[14px] text-center">
-                                {item.quantity}
-                              </span>
-                              <button
-                                onClick={() =>
-                                  updateQuantity(item.inventoryId, item.quantity + 1)
-                                }
-                                className="p-1 hover:bg-slate-200 rounded active:scale-90 transition-transform cursor-pointer"
-                                aria-label="Increase quantity"
-                              >
-                                <Plus className="w-2.5 h-2.5" />
-                              </button>
+                      <div className="divide-y divide-slate-100 p-2">
+                        {group.items.map((item) => (
+                          <div
+                            key={item.inventoryId}
+                            className="py-2.5 px-2 flex items-center justify-between gap-3"
+                          >
+                            {/* Product Info */}
+                            <div className="flex items-center gap-3 min-w-0 flex-1">
+                              <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                                {item.imageUrl ? (
+                                  <img
+                                    src={item.imageUrl}
+                                    alt={item.name}
+                                    className="w-full h-full object-contain p-1"
+                                    onError={(e) => {
+                                      (e.currentTarget as HTMLElement).style.display = "none";
+                                    }}
+                                  />
+                                ) : (
+                                  <span className="text-[#073B2E]">
+                                    {getCategoryIcon(item.categoryIcon || "package", "w-5 h-5")}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <h4 className="text-xs font-bold text-slate-900 truncate leading-snug">
+                                  {item.name}
+                                </h4>
+                                {item.packSize && (
+                                  <p className="text-[10px] text-slate-400 font-medium truncate">
+                                    {item.packSize}
+                                  </p>
+                                )}
+                                <span className="text-xs font-bold text-slate-700">
+                                  £{Number(item.price).toFixed(2)}
+                                </span>
+                              </div>
                             </div>
-                            <button
-                              onClick={() => removeItem(item.inventoryId)}
-                              className="p-1.5 text-slate-300 hover:text-rose-600 rounded-md active:scale-90 transition-all cursor-pointer"
-                              title="Remove item"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+
+                            {/* Mint Pill Stepper Controls */}
+                            <div className="flex items-center gap-1.5 flex-shrink-0">
+                              <div className="flex items-center gap-1 h-7 bg-emerald-50/80 border border-emerald-200/70 text-[#073B2E] rounded-full px-1.5 shadow-2xs">
+                                <button
+                                  onClick={() =>
+                                    updateQuantity(item.inventoryId, item.quantity - 1)
+                                  }
+                                  className="w-5 h-5 rounded-full hover:bg-emerald-100 flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+                                  aria-label="Decrease quantity"
+                                >
+                                  <Minus className="w-2.5 h-2.5 text-[#073B2E]" />
+                                </button>
+                                <span className="text-xs font-extrabold px-1 min-w-[14px] text-center text-[#073B2E]">
+                                  {item.quantity}
+                                </span>
+                                <button
+                                  onClick={() =>
+                                    updateQuantity(item.inventoryId, item.quantity + 1)
+                                  }
+                                  className="w-5 h-5 rounded-full hover:bg-emerald-100 flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+                                  aria-label="Increase quantity"
+                                >
+                                  <Plus className="w-2.5 h-2.5 text-[#073B2E]" />
+                                </button>
+                              </div>
+
+                              <span className="text-xs font-black text-slate-900 min-w-[42px] text-right">
+                                £{(Number(item.price) * item.quantity).toFixed(2)}
+                              </span>
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
                   </div>
                 ))}
-              </div>
 
-              {/* Footer Notice & Checkout */}
-              <div className="p-4 sm:p-5 border-t border-slate-200/80 bg-white space-y-3.5 shadow-lg flex-shrink-0">
-                {/* Grand Total */}
-                <div className="flex items-baseline justify-between pt-0.5">
-                  <span className="text-sm font-semibold text-slate-600">
-                    Grand total ({totalItemCount} {totalItemCount === 1 ? "item" : "items"})
-                  </span>
-                  <span className="text-2xl font-black text-[#073B2E]">
-                    £{grandTotal.toFixed(2)}
-                  </span>
+                {/* Price Breakdown Card Matching Mockup */}
+                <div className="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-2.5 shadow-2xs text-xs">
+                  <div className="flex items-center justify-between text-slate-600">
+                    <span>Subtotal ({totalItemCount} items)</span>
+                    <span className="font-semibold text-slate-800">£{grandTotal.toFixed(2)}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-slate-600">
+                    <span>Pickup Fee</span>
+                    <span className="font-bold text-emerald-700">£0.00</span>
+                  </div>
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-sm">
+                    <span className="font-bold text-slate-900">Total to Pay</span>
+                    <span className="text-base font-black text-[#073B2E]">£{grandTotal.toFixed(2)}</span>
+                  </div>
                 </div>
 
-                {/* Checkout Button */}
+                {/* Collection Method Pill Card Matching Mockup */}
+                {storeGroups[0] && (
+                  <div className="p-3.5 bg-white rounded-2xl border border-slate-200/80 flex items-center justify-between gap-3 text-xs shadow-2xs">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center flex-shrink-0 text-[#073B2E]">
+                        <ShoppingBag className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="font-bold text-slate-900 block leading-tight">Collection</span>
+                        <span className="text-[11px] text-slate-500 truncate block">
+                          Same-day pickup from {storeGroups[0].storeName}
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-400 flex-shrink-0" />
+                  </div>
+                )}
+              </div>
+
+              {/* Sticky Footer Notice & Checkout */}
+              <div className="p-4 sm:p-5 border-t border-slate-200/80 bg-white flex-shrink-0 shadow-lg">
                 <Link
                   href="/checkout"
                   onClick={() => setIsCartOpen(false)}
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-extrabold text-sm shadow-md hover:shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 px-4 rounded-full bg-[#073B2E] hover:bg-[#052C22] text-white font-extrabold text-sm shadow-md hover:shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Proceed to Checkout</span>
-                  <ArrowRight className="w-4 h-4 text-[#C5A059]" />
+                  <ArrowRight className="w-4 h-4 text-white" />
                 </Link>
               </div>
             </>

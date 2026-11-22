@@ -255,7 +255,33 @@ export default function CheckoutPage() {
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Left Column: Fulfillment Details & Form (7 cols) */}
-          <div className="md:col-span-7 space-y-5">
+          <div className="md:col-span-7 space-y-4">
+            {/* Store Banner Card Matching Mockup */}
+            {storeGroups[0] && (
+              <div className="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center flex-shrink-0 text-[#073B2E]">
+                    <Store className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                      {storeGroups[0].storeName}
+                      {storeGroups.length > 1 && ` (+${storeGroups.length - 1} more)`}
+                    </h3>
+                    <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
+                      <span className="text-amber-500 font-bold">★ 4.7</span>
+                      <span>·</span>
+                      <span>{storeGroups[0].distanceMiles.toFixed(1)} miles away</span>
+                    </div>
+                  </div>
+                </div>
+
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10.5px] font-bold text-[#073B2E] flex-shrink-0">
+                  {orderType === "delivery" ? "Local Delivery" : "Pickup Only"}
+                </span>
+              </div>
+            )}
+
             <div>
               <h1 className="text-xl font-bold text-slate-900">
                 Checkout & Fulfillment
@@ -461,21 +487,21 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={loading || isTooFarForDelivery}
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white font-black text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                  className="w-full py-4 px-6 rounded-full bg-[#073B2E] hover:bg-[#052C22] text-white font-extrabold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer active:scale-98"
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      Processing Order...
+                      <Loader2 className="w-4 h-4 animate-spin text-white" />
+                      <span>Processing Order...</span>
                     </>
                   ) : (
                     <>
                       <span>
                         {orderType === "delivery"
-                          ? `Book Delivery · £${finalPayableTotal.toFixed(2)}`
-                          : `Confirm & Book Pickup · £${grandTotal.toFixed(2)}`}
+                          ? `Pay £${finalPayableTotal.toFixed(2)} & Book Delivery`
+                          : `Pay £${grandTotal.toFixed(2)} & Book Pickup`}
                       </span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 text-white" />
                     </>
                   )}
                 </button>

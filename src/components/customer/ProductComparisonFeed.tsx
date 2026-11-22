@@ -355,8 +355,47 @@ export function ProductComparisonFeed() {
       </div>
 
       {/* Pure White Body Container with Curved Top Corners directly below Hero Card */}
-      <div className="w-full flex-1 bg-white rounded-t-[32px] sm:rounded-t-[36px] shadow-2xl pt-5 sm:pt-6 px-3 sm:px-4 pb-24 md:pb-12">
+      <div className="w-full flex-1 bg-white rounded-t-[32px] sm:rounded-t-[36px] shadow-2xl pt-4 sm:pt-5 px-3 sm:px-4 pb-24 md:pb-12">
         <div className="max-w-5xl mx-auto space-y-4">
+
+        {/* Quick Action Feature Highlights Matching Mockup */}
+        <div className="grid grid-cols-4 gap-2 pt-1 pb-1">
+          <div className="bg-emerald-50/70 border border-emerald-100/80 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center text-center gap-1 shadow-2xs">
+            <div className="w-8 h-8 rounded-full bg-white border border-emerald-200/60 flex items-center justify-center text-[#073B2E] shadow-2xs">
+              <Store className="w-4 h-4" />
+            </div>
+            <span className="text-[10px] sm:text-xs font-bold text-slate-800 leading-tight">
+              Local Shops
+            </span>
+          </div>
+
+          <div className="bg-emerald-50/70 border border-emerald-100/80 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center text-center gap-1 shadow-2xs">
+            <div className="w-8 h-8 rounded-full bg-white border border-emerald-200/60 flex items-center justify-center text-[#073B2E] shadow-2xs">
+              <ShoppingBag className="w-4 h-4" />
+            </div>
+            <span className="text-[10px] sm:text-xs font-bold text-slate-800 leading-tight">
+              Same-Day Pickup
+            </span>
+          </div>
+
+          <div className="bg-emerald-50/70 border border-emerald-100/80 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center text-center gap-1 shadow-2xs">
+            <div className="w-8 h-8 rounded-full bg-white border border-emerald-200/60 flex items-center justify-center text-[#073B2E] shadow-2xs">
+              <Tag className="w-4 h-4" />
+            </div>
+            <span className="text-[10px] sm:text-xs font-bold text-slate-800 leading-tight">
+              Great Deals
+            </span>
+          </div>
+
+          <div className="bg-emerald-50/70 border border-emerald-100/80 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center text-center gap-1 shadow-2xs">
+            <div className="w-8 h-8 rounded-full bg-white border border-emerald-200/60 flex items-center justify-center text-[#073B2E] shadow-2xs">
+              <ShieldCheck className="w-4 h-4" />
+            </div>
+            <span className="text-[10px] sm:text-xs font-bold text-slate-800 leading-tight">
+              No Delivery Fee
+            </span>
+          </div>
+        </div>
 
       {/* Screen 2 Visual Category Action Tiles */}
       <div className="space-y-2">
@@ -561,10 +600,10 @@ export function ProductComparisonFeed() {
                                 distanceMiles: cheapestListing.distance_miles,
                               });
                             }}
-                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white shadow-md border border-slate-200/90 flex items-center justify-center text-slate-800 hover:bg-[#073B2E] hover:text-white hover:border-[#073B2E] active:scale-90 transition-all cursor-pointer"
+                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-md flex items-center justify-center active:scale-90 transition-all cursor-pointer"
                             aria-label="Add to basket"
                           >
-                            <Plus className="w-4 h-4 stroke-[2.5]" />
+                            <Plus className="w-4 h-4 text-white stroke-[2.5]" />
                           </button>
                         )}
                       </div>
