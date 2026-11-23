@@ -18,54 +18,65 @@ export function OneUKLogo({
   className = "",
 }: OneUKLogoProps) {
   const isDark = variant === "dark" || variant === "white";
-  const isWheel = variant === "icon" || variant === "wheel";
+  const isIconOnly = variant === "icon" || variant === "wheel";
 
-  const heightClasses = {
-    sm: isWheel ? "h-8 sm:h-9" : "h-7 sm:h-8",
-    md: isWheel ? "h-10 sm:h-12" : "h-9 sm:h-10",
-    lg: isWheel ? "h-14 sm:h-16" : "h-12 sm:h-14",
+  const markHeightClasses = {
+    sm: "h-7 sm:h-8",
+    md: "h-9 sm:h-10",
+    lg: "h-12 sm:h-14",
   }[size];
 
-  const logoSrc = isWheel
-    ? "/brand/oneuk-wheel-transparent.png"
-    : "/brand/oneuk-wordmark-transparent.png";
+  const textClasses = {
+    sm: "text-base sm:text-lg",
+    md: "text-lg sm:text-xl",
+    lg: "text-2xl sm:text-3xl",
+  }[size];
 
   const isLeft = align === "left";
 
   return (
     <div
-      className={`inline-flex flex-col ${
-        isLeft ? "items-start text-left" : "items-center text-center"
+      className={`inline-flex items-center gap-2 select-none ${
+        isLeft ? "justify-start text-left" : "justify-center text-center"
       } ${className}`}
     >
-      {/* Official Transparent ONEUK Logo Overlay (Zero green background, zero box) */}
+      {/* Official Infinity Leaf Logo Mark */}
       <img
-        src={logoSrc}
-        alt="ONEUK"
-        className={`${heightClasses} w-auto object-contain select-none drop-shadow-sm`}
+        src="/brand/infinity-leaf-mark.png"
+        alt="OneUK"
+        className={`${markHeightClasses} w-auto object-contain flex-shrink-0 drop-shadow-2xs`}
         loading="eager"
         decoding="async"
       />
 
-      {/* Optional Tagline */}
-      {showTagline && (
-        <span
-          className={`font-bold tracking-tight mt-1 text-[10px] sm:text-[11px] ${
-            isLeft ? "text-left" : "text-center w-full"
-          } ${isDark ? "text-slate-300" : "text-[#0F2747]"}`}
-        >
-          Your Local Grocery, Ready for Pickup
-        </span>
+      {!isIconOnly && (
+        <div className="flex flex-col leading-none">
+          <span
+            className={`font-black tracking-tight ${textClasses} ${
+              isDark ? "text-white" : "text-[#073B2E]"
+            }`}
+          >
+            OneUK
+          </span>
+          {showTagline && (
+            <span
+              className={`font-bold tracking-tight text-[9px] sm:text-[10px] mt-0.5 ${
+                isDark ? "text-slate-300" : "text-slate-500"
+              }`}
+            >
+              Local Groceries, Made Simple.
+            </span>
+          )}
+        </div>
       )}
 
-      {/* Optional Subtext */}
       {showSubtext && (
         <div
           className={`flex flex-col ${
             isLeft ? "items-start text-left" : "items-center text-center"
           } gap-1 mt-1`}
         >
-          <div className="w-8 h-[2px] rounded-full bg-[#A3E635]" />
+          <div className="w-8 h-[2px] rounded-full bg-emerald-500" />
           <span
             className={`text-[10px] font-semibold leading-tight ${
               isDark ? "text-slate-400" : "text-slate-600"

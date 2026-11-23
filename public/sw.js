@@ -5,6 +5,8 @@ const CACHE_NAME = 'oneuk-pwa-v7';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
+  '/brand/infinity-leaf-mark.png',
+  '/brand/infinity-leaf-full.png',
   '/brand/oneuk-wordmark-transparent.png',
   '/brand/oneuk-wheel-transparent.png',
   '/brand/pwa/icon-192.png',
