@@ -71,19 +71,14 @@ export function CustomerHeader() {
   return (
     <>
       <header className="bg-white/95 backdrop-blur-md border-b border-slate-200/60 rounded-b-[24px] sm:rounded-b-[32px] shadow-sm sticky top-0 z-40">
-        <div className="max-w-5xl mx-auto px-3.5 sm:px-5 h-11 sm:h-12 flex items-center justify-between gap-3">
-          {/* Logo (3D Swirl with Gold ONEUK text matching reference) */}
+        <div className="max-w-5xl mx-auto px-3.5 sm:px-5 h-12 sm:h-13 flex items-center justify-between gap-3">
+          {/* Logo: Standalone Infinity Leaf Icon Matching Reference Mockup (Zero Text) */}
           <Link
             href="/"
-            className="flex items-center flex-shrink-0 active:scale-98 transition-transform"
+            className="flex items-center flex-shrink-0 active:scale-95 transition-transform"
             aria-label="OneUK Home"
           >
-            <div className="sm:hidden">
-              <OneUKLogo size="sm" showTagline={false} />
-            </div>
-            <div className="hidden sm:block">
-              <OneUKLogo size="sm" showTagline={false} />
-            </div>
+            <OneUKLogo variant="icon" size="md" />
           </Link>
 
           {/* Location Selector: Minimalist '📍 London' matching reference on white background */}
