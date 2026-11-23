@@ -42,7 +42,7 @@ export default async function OrderConfirmationPage({ params }: OrderPageProps) 
             <ArrowLeft className="w-4 h-4" />
             <span>Storefront</span>
           </Link>
-          <OneUKLogo size="sm" />
+          <OneUKLogo variant="icon" size="sm" />
           <div className="w-16" />
         </div>
       </header>

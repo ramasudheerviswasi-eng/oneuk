@@ -148,11 +148,11 @@ Please bring pocket card reader (SumUp/Zettle). Tap Apple Pay/card at doorstep.`
       {/* Header: Title, Light Transparent (i) Trigger & Order Count */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <h2 className="text-sm font-bold text-[#0F2747]">Customer Orders</h2>
+          <h2 className="text-sm font-bold text-[#073B2E]">Customer Orders</h2>
           <button
             type="button"
             onClick={() => setIsInfoOpen(true)}
-            className="w-5 h-5 rounded-full flex items-center justify-center text-slate-400 hover:text-[#0F2747] hover:bg-slate-100 transition-all active:scale-90 cursor-pointer"
+            className="w-5 h-5 rounded-full flex items-center justify-center text-slate-400 hover:text-[#073B2E] hover:bg-slate-100 transition-all active:scale-90 cursor-pointer"
             aria-label="Order status guide"
             title="What do these order statuses mean?"
           >

@@ -42,7 +42,7 @@ export function AboutModal({
         <div className="relative bg-white w-full max-w-lg rounded-xl p-5 sm:p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <OneUKLogo showTagline size="sm" />
+            <OneUKLogo variant="icon" size="sm" />
             <button
               onClick={onClose}
               className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"

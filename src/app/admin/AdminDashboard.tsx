@@ -284,14 +284,14 @@ export function AdminDashboard({ initialSummary }: AdminDashboardProps) {
             onClick={() => switchTab("stores")}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-2 shrink-0 ${
               activeTab === "stores"
-                ? "bg-[#0F2747] text-white shadow-xs"
+                ? "bg-[#073B2E] text-white shadow-xs"
                 : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
             }`}
           >
             <Store className="w-4 h-4" />
             <span>Stores</span>
             <span className={`text-[11px] px-1.5 py-0.2 rounded-full ${
-              activeTab === "stores" ? "bg-slate-700 text-slate-200" : "bg-slate-100 text-slate-500"
+              activeTab === "stores" ? "bg-emerald-800 text-emerald-100" : "bg-slate-100 text-slate-500"
             }`}>
               {summary.totalStores}
             </span>
@@ -302,14 +302,14 @@ export function AdminDashboard({ initialSummary }: AdminDashboardProps) {
             onClick={() => switchTab("products")}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-2 shrink-0 ${
               activeTab === "products"
-                ? "bg-[#0F2747] text-white shadow-xs"
+                ? "bg-[#073B2E] text-white shadow-xs"
                 : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
             }`}
           >
             <Package className="w-4 h-4" />
             <span>Catalog</span>
             <span className={`text-[11px] px-1.5 py-0.2 rounded-full ${
-              activeTab === "products" ? "bg-slate-700 text-slate-200" : "bg-slate-100 text-slate-500"
+              activeTab === "products" ? "bg-emerald-800 text-emerald-100" : "bg-slate-100 text-slate-500"
             }`}>
               {summary.masterSkus}
             </span>
@@ -320,14 +320,14 @@ export function AdminDashboard({ initialSummary }: AdminDashboardProps) {
             onClick={() => switchTab("orders")}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-2 shrink-0 ${
               activeTab === "orders"
-                ? "bg-[#0F2747] text-white shadow-xs"
+                ? "bg-[#073B2E] text-white shadow-xs"
                 : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
             }`}
           >
             <ShoppingBag className="w-4 h-4" />
             <span>Orders</span>
             <span className={`text-[11px] px-1.5 py-0.2 rounded-full ${
-              activeTab === "orders" ? "bg-slate-700 text-slate-200" : "bg-slate-100 text-slate-500"
+              activeTab === "orders" ? "bg-emerald-800 text-emerald-100" : "bg-slate-100 text-slate-500"
             }`}>
               {summary.totalOrders}
             </span>
@@ -338,7 +338,7 @@ export function AdminDashboard({ initialSummary }: AdminDashboardProps) {
             onClick={() => switchTab("settings")}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-2 shrink-0 ${
               activeTab === "settings"
-                ? "bg-[#0F2747] text-white shadow-xs"
+                ? "bg-[#073B2E] text-white shadow-xs"
                 : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
             }`}
           >

@@ -242,12 +242,12 @@ export default function CheckoutPage() {
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
           <Link
             href="/"
-            className="flex items-center gap-1.5 text-xs font-bold text-[#0F2747] hover:text-[#073B2E] transition-colors"
+            className="flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#073B2E] transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Back to Store Feed</span>
           </Link>
-          <OneUKLogo size="sm" />
+          <OneUKLogo variant="icon" size="sm" />
           <div className="w-16" />
         </div>
       </header>

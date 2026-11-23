@@ -103,7 +103,7 @@ export function CatalogTab({
           {/* Add Product Button */}
           <button
             onClick={onOpenAddModal}
-            className="px-3.5 py-2 rounded-xl bg-[#0F2747] hover:bg-[#163761] text-white text-xs font-bold shadow-xs flex items-center gap-1.5 transition-all active:scale-95 shrink-0 cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-[#073B2E] hover:bg-[#052C22] text-white text-xs font-bold shadow-xs flex items-center gap-1.5 transition-all active:scale-95 shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add product</span>

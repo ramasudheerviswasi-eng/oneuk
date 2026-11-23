@@ -88,7 +88,7 @@ export function StoresTab({
               onClick={() => setStatusFilter(status)}
               className={`px-3 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                 statusFilter === status
-                  ? "bg-[#0F2747] text-white shadow-2xs"
+                  ? "bg-[#073B2E] text-white shadow-2xs"
                   : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
               }`}
             >

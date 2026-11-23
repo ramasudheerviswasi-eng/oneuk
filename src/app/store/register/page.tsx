@@ -32,8 +32,8 @@ export default function StoreRegisterPage() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center px-4 py-10 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-lg">
-        <div className="flex justify-center mb-1">
-          <OneUKLogo size="md" />
+        <div className="flex justify-center mb-2">
+          <OneUKLogo variant="icon" size="lg" />
         </div>
         <h2 className="mt-4 text-center text-2xl font-bold tracking-tight text-slate-900">
           Register Your Store
