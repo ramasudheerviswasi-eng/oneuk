@@ -8,27 +8,27 @@ export default function manifest(): MetadataRoute.Manifest {
       "Discover local independent shops, compare product prices, and order click-and-collect across multiple nearby stores.",
     start_url: "/",
     display: "standalone",
-    background_color: "#073B2E",
-    theme_color: "#073B2E",
+    background_color: "#FFFFFF",
+    theme_color: "#FFFFFF",
     icons: [
       {
-        src: "/brand/pwa/icon-192.png?v=8",
+        src: "/brand/pwa/icon-192.png?v=9",
         sizes: "192x192",
         type: "image/png",
       },
       {
-        src: "/brand/pwa/icon-512.png?v=8",
+        src: "/brand/pwa/icon-512.png?v=9",
         sizes: "512x512",
         type: "image/png",
       },
       {
-        src: "/brand/pwa/icon-maskable-512.png?v=8",
+        src: "/brand/pwa/icon-maskable-512.png?v=9",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
       },
       {
-        src: "/apple-touch-icon.png?v=8",
+        src: "/apple-touch-icon.png?v=9",
         sizes: "180x180",
         type: "image/png",
       },

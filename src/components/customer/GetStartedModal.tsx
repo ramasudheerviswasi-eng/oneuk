@@ -119,7 +119,7 @@ export function GetStartedModal({ isOpen, onClose }: GetStartedModalProps) {
               {/* Outer Glow Halo */}
               <div className="absolute inset-2 rounded-full bg-lime-400/20 blur-xl animate-pulse" />
               <img
-                src="/brand/infinity-leaf-mark.png?v=8"
+                src="/brand/infinity-leaf-mark.png?v=9"
                 alt="OneUK Logo"
                 className="relative w-full h-full object-contain drop-shadow-[0_0_25px_rgba(163,230,53,0.35)]"
               />

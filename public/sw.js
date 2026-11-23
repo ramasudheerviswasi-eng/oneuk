@@ -1,11 +1,11 @@
 // OneUK Progressive Web App Service Worker
-// Version: 1.0.8
+// Version: 1.0.9
 
-const CACHE_NAME = 'oneuk-pwa-v8';
+const CACHE_NAME = 'oneuk-pwa-v9';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
-  '/brand/infinity-leaf-mark.png?v=8',
+  '/brand/infinity-leaf-mark.png?v=9',
   '/brand/infinity-leaf-mark.png',
   '/brand/infinity-leaf-full.png',
   '/brand/pwa/icon-192.png',
@@ -17,6 +17,7 @@ const STATIC_ASSETS = [
   '/apple-touch-icon-precomposed.png',
   '/icon.png',
   '/favicon-32x32.png',
+  '/favicon.ico',
 ];
 
 // 1. Install & Cache Shell

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import { Download, X, Share } from "lucide-react";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -134,14 +133,13 @@ export function PWAInstallPrompt() {
     >
       <div className="flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-[#073B2E] p-1 flex items-center justify-center shrink-0 shadow-xs border border-emerald-800/30">
-            <Image
-              src="/brand/infinity-leaf-mark.png?v=8"
+          <div className="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-xs border border-slate-200/90">
+            <img
+              src="/brand/infinity-leaf-mark.png"
               alt="OneUK Logo"
-              width={34}
-              height={34}
-              className="object-contain"
-              priority
+              className="w-full h-full object-contain"
+              loading="eager"
+              decoding="async"
             />
           </div>
           <div className="min-w-0">
