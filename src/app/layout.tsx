@@ -33,13 +33,13 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.png?v=7", sizes: "64x64", type: "image/png" },
-      { url: "/favicon-32x32.png?v=7", sizes: "32x32", type: "image/png" },
+      { url: "/icon.png?v=8", sizes: "64x64", type: "image/png" },
+      { url: "/favicon-32x32.png?v=8", sizes: "32x32", type: "image/png" },
     ],
     apple: [
-      { url: "/brand/pwa/apple-touch-icon-v7.png", sizes: "180x180", type: "image/png" },
-      { url: "/apple-touch-icon.png?v=7", sizes: "180x180", type: "image/png" },
-      { url: "/apple-touch-icon-precomposed.png?v=7", sizes: "180x180", type: "image/png" },
+      { url: "/brand/pwa/apple-touch-icon-v7.png?v=8", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch-icon.png?v=8", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch-icon-precomposed.png?v=8", sizes: "180x180", type: "image/png" },
     ],
   },
 };

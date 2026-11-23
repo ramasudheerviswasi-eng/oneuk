@@ -42,7 +42,7 @@ export function OneUKLogo({
     >
       {/* Official Infinity Leaf Logo Mark */}
       <img
-        src="/brand/infinity-leaf-mark.png"
+        src="/brand/infinity-leaf-mark.png?v=8"
         alt="OneUK"
         className={`${markHeightClasses} w-auto object-contain flex-shrink-0 drop-shadow-2xs`}
         loading="eager"

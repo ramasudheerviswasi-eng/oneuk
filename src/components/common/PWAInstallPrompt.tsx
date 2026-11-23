@@ -136,8 +136,8 @@ export function PWAInstallPrompt() {
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-10 h-10 rounded-xl bg-[#073B2E] p-1 flex items-center justify-center shrink-0 shadow-xs border border-emerald-800/30">
             <Image
-              src="/brand/pwa/ring-badge.png"
-              alt="OneUK Emblem"
+              src="/brand/infinity-leaf-mark.png?v=8"
+              alt="OneUK Logo"
               width={34}
               height={34}
               className="object-contain"

@@ -1,14 +1,13 @@
 // OneUK Progressive Web App Service Worker
-// Version: 1.0.5
+// Version: 1.0.8
 
-const CACHE_NAME = 'oneuk-pwa-v7';
+const CACHE_NAME = 'oneuk-pwa-v8';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
+  '/brand/infinity-leaf-mark.png?v=8',
   '/brand/infinity-leaf-mark.png',
   '/brand/infinity-leaf-full.png',
-  '/brand/oneuk-wordmark-transparent.png',
-  '/brand/oneuk-wheel-transparent.png',
   '/brand/pwa/icon-192.png',
   '/brand/pwa/icon-512.png',
   '/brand/pwa/icon-maskable-512.png',
@@ -61,7 +60,7 @@ self.addEventListener('fetch', (event) => {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
   if (url.pathname.startsWith('/api/') || url.hostname.includes('supabase.co')) return;
 
-  // Cache-first for images, fonts, and static assets
+  // Stale-While-Revalidate for images, fonts, and static brand assets
   if (
     url.pathname.startsWith('/brand/') ||
     url.pathname.endsWith('.png') ||
@@ -70,16 +69,18 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.webp')
   ) {
     event.respondWith(
-      caches.match(event.request).then((cachedResponse) => {
-        if (cachedResponse) return cachedResponse;
-        return fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseToCache = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseToCache);
-            });
-          }
-          return networkResponse;
+      caches.open(CACHE_NAME).then((cache) => {
+        return cache.match(event.request).then((cachedResponse) => {
+          const fetchPromise = fetch(event.request)
+            .then((networkResponse) => {
+              if (networkResponse && networkResponse.status === 200) {
+                cache.put(event.request, networkResponse.clone());
+              }
+              return networkResponse;
+            })
+            .catch(() => cachedResponse);
+
+          return cachedResponse || fetchPromise;
         });
       })
     );
