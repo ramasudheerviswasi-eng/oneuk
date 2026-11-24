@@ -730,20 +730,6 @@ export function InventoryManager({
                     ))
                   )}
                 </div>
-
-                {/* Footer link to add custom */}
-                <div className="p-3 bg-slate-50 border-t border-slate-200 text-center">
-                  <button
-                    onClick={() => {
-                      setIsAddModalOpen(false);
-                      setIsCustomModalOpen(true);
-                    }}
-                    className="text-xs font-bold text-[#073B2E] hover:underline flex items-center justify-center gap-1 mx-auto cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    Item not listed? Add custom product
-                  </button>
-                </div>
               </>
             )}
           </div>
