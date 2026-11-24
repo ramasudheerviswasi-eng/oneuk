@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { X, Store, Zap, ShieldCheck, Clock, CheckCircle2 } from "lucide-react";
 import { OneUKLogo } from "@/components/brand/OneUKLogo";
+import { TermsAndPrivacyModal } from "@/components/common/TermsAndPrivacyModal";
 
 interface AboutModalProps {
   isOpen: boolean;
@@ -15,6 +16,7 @@ export function AboutModal({
   onClose,
   onOpenGetStarted,
 }: AboutModalProps) {
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
@@ -135,9 +137,34 @@ export function AboutModal({
                 Replay Get Started & Switch Portals
               </button>
             )}
+
+            {/* Terms & Privacy Footnote */}
+            <p className="text-[10.5px] text-slate-400 text-center pt-1">
+              <button
+                type="button"
+                onClick={() => setIsTermsOpen(true)}
+                className="hover:text-[#073B2E] hover:underline underline-offset-2 transition-colors cursor-pointer"
+              >
+                Terms &amp; Conditions
+              </button>
+              <span className="mx-1.5 text-slate-300">·</span>
+              <button
+                type="button"
+                onClick={() => setIsTermsOpen(true)}
+                className="hover:text-[#073B2E] hover:underline underline-offset-2 transition-colors cursor-pointer"
+              >
+                Privacy Policy
+              </button>
+            </p>
           </div>
         </div>
       </div>
+
+      <TermsAndPrivacyModal
+        isOpen={isTermsOpen}
+        onClose={() => setIsTermsOpen(false)}
+        initialSection="all"
+      />
     </div>
   );
 }

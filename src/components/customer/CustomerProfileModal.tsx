@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { X, User, Phone, MapPin, Check, Save, ArrowLeft } from "lucide-react";
 import { useLocation } from "@/context/LocationContext";
+import { TermsAndPrivacyModal } from "@/components/common/TermsAndPrivacyModal";
 
 export interface CustomerProfileData {
   name: string;
@@ -28,6 +29,7 @@ export function CustomerProfileModal({
   const [address, setAddress] = useState("");
   const [postcode, setPostcode] = useState("");
   const [isSavedNotice, setIsSavedNotice] = useState(false);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   // Load saved profile on open
   useEffect(() => {
@@ -217,10 +219,37 @@ export function CustomerProfileModal({
                 )}
               </button>
             </div>
+
+            {/* Terms & Privacy Footnote */}
+            <div className="pt-2 text-center">
+              <p className="text-[11px] text-slate-400">
+                <button
+                  type="button"
+                  onClick={() => setIsTermsOpen(true)}
+                  className="hover:text-[#073B2E] hover:underline underline-offset-2 transition-colors cursor-pointer"
+                >
+                  Terms &amp; Conditions
+                </button>
+                <span className="mx-1.5 text-slate-300">·</span>
+                <button
+                  type="button"
+                  onClick={() => setIsTermsOpen(true)}
+                  className="hover:text-[#073B2E] hover:underline underline-offset-2 transition-colors cursor-pointer"
+                >
+                  Privacy Policy
+                </button>
+              </p>
+            </div>
           </form>
           </div>
         </div>
       </div>
+
+      <TermsAndPrivacyModal
+        isOpen={isTermsOpen}
+        onClose={() => setIsTermsOpen(false)}
+        initialSection="customer"
+      />
     </div>
   );
 }

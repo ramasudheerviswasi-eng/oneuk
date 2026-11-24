@@ -7,6 +7,7 @@ import { useCart } from "@/context/CartContext";
 import { placeMultiStoreOrder, getMarketplaceSettings } from "./actions";
 import { geocodeUkPostcode } from "@/lib/geo";
 import { OneUKLogo } from "@/components/brand/OneUKLogo";
+import { TermsAndPrivacyModal } from "@/components/common/TermsAndPrivacyModal";
 import {
   ShoppingBag,
   Store,
@@ -41,6 +42,7 @@ export default function CheckoutPage() {
   const [deliveryPostcode, setDeliveryPostcode] = useState("");
   const [postcodeValidating, setPostcodeValidating] = useState(false);
   const [postcodeError, setPostcodeError] = useState<string | null>(null);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   // Marketplace settings (fee, threshold, radius)
   const [settings, setSettings] = useState({
@@ -483,7 +485,7 @@ export default function CheckoutPage() {
               </div>
 
               {/* Submit Button */}
-              <div className="pt-2">
+              <div className="pt-2 space-y-2.5">
                 <button
                   type="submit"
                   disabled={loading || isTooFarForDelivery}
@@ -505,6 +507,27 @@ export default function CheckoutPage() {
                     </>
                   )}
                 </button>
+
+                {/* Terms & Privacy Footnote */}
+                <p className="text-[11px] text-slate-500 text-center leading-normal px-2">
+                  By placing your order, you agree to OneUK&apos;s{" "}
+                  <button
+                    type="button"
+                    onClick={() => setIsTermsOpen(true)}
+                    className="font-bold text-[#073B2E] hover:underline underline-offset-2 cursor-pointer"
+                  >
+                    Terms &amp; Conditions
+                  </button>{" "}
+                  and{" "}
+                  <button
+                    type="button"
+                    onClick={() => setIsTermsOpen(true)}
+                    className="font-bold text-[#073B2E] hover:underline underline-offset-2 cursor-pointer"
+                  >
+                    Privacy Policy
+                  </button>
+                  .
+                </p>
               </div>
             </form>
           </div>
@@ -607,6 +630,12 @@ export default function CheckoutPage() {
           </div>
         </div>
       </main>
+
+      <TermsAndPrivacyModal
+        isOpen={isTermsOpen}
+        onClose={() => setIsTermsOpen(false)}
+        initialSection="customer"
+      />
     </div>
   );
 }

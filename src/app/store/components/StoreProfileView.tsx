@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { Store, MapPin, Phone, CheckCircle, ShieldCheck } from "lucide-react";
+import { TermsAndPrivacyModal } from "@/components/common/TermsAndPrivacyModal";
 
 interface StoreProfileViewProps {
   store: {
@@ -16,6 +17,7 @@ interface StoreProfileViewProps {
 }
 
 export function StoreProfileView({ store }: StoreProfileViewProps) {
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
   return (
     <div className="space-y-6">
       <div>
@@ -69,11 +71,26 @@ export function StoreProfileView({ store }: StoreProfileViewProps) {
           </div>
         </div>
 
-        <div className="pt-2 flex items-center gap-2 text-xs text-slate-500 border-t border-slate-100">
-          <ShieldCheck className="w-4 h-4 text-[#073B2E] flex-shrink-0" />
-          <span>Store profile is verified and active on OneUK.</span>
+        <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500 border-t border-slate-100">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[#073B2E] flex-shrink-0" />
+            <span>Store profile is verified and active on OneUK.</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsTermsOpen(true)}
+            className="text-[11px] font-bold text-[#073B2E] hover:underline underline-offset-2 cursor-pointer text-left sm:text-right"
+          >
+            Merchant Terms &amp; Privacy Policy
+          </button>
         </div>
       </div>
+
+      <TermsAndPrivacyModal
+        isOpen={isTermsOpen}
+        onClose={() => setIsTermsOpen(false)}
+        initialSection="store"
+      />
     </div>
   );
 }

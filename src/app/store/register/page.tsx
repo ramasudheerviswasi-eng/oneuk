@@ -6,11 +6,13 @@ import { useRouter } from "next/navigation";
 import { registerStoreOwner } from "../actions";
 import { Store, ArrowRight, AlertCircle, Loader2, MapPin, CheckCircle2 } from "lucide-react";
 import { OneUKLogo } from "@/components/brand/OneUKLogo";
+import { TermsAndPrivacyModal } from "@/components/common/TermsAndPrivacyModal";
 
 export default function StoreRegisterPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -182,6 +184,27 @@ export default function StoreRegisterPage() {
                 </>
               )}
             </button>
+
+            {/* Terms & Privacy Footnote */}
+            <p className="text-[11px] text-slate-500 text-center leading-normal pt-1.5 px-2">
+              By registering, you agree to OneUK&apos;s{" "}
+              <button
+                type="button"
+                onClick={() => setIsTermsOpen(true)}
+                className="font-bold text-[#073B2E] hover:underline underline-offset-2 cursor-pointer"
+              >
+                Terms &amp; Conditions
+              </button>{" "}
+              and{" "}
+              <button
+                type="button"
+                onClick={() => setIsTermsOpen(true)}
+                className="font-bold text-[#073B2E] hover:underline underline-offset-2 cursor-pointer"
+              >
+                Privacy Policy
+              </button>
+              .
+            </p>
           </form>
 
           <div className="mt-6 border-t border-slate-200 pt-6 text-center">
@@ -197,6 +220,12 @@ export default function StoreRegisterPage() {
           </div>
         </div>
       </div>
+
+      <TermsAndPrivacyModal
+        isOpen={isTermsOpen}
+        onClose={() => setIsTermsOpen(false)}
+        initialSection="store"
+      />
     </div>
   );
 }

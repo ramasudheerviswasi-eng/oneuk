@@ -43,3 +43,9 @@ next-env.d.ts
 
 supabase/.temp/
 scratch/
+
+# Agent skills
+.agents/
+.claude/
+agent/
+skills-lock.json
