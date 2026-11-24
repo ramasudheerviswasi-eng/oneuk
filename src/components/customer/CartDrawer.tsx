@@ -109,23 +109,23 @@ export function CartDrawer() {
                   >
                     {/* Store Info Card Matching Mockup */}
                     <div className="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-2xs flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center flex-shrink-0 text-[#073B2E]">
+                      <div className="flex items-center gap-3 min-w-0 flex-1">
+                        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center flex-shrink-0 text-[#073B2E]">
                           <Store className="w-5 h-5" />
                         </div>
-                        <div className="min-w-0">
-                          <h3 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-xs sm:text-sm font-bold text-slate-900 line-clamp-2 leading-snug" title={group.storeName}>
                             {group.storeName}
                           </h3>
-                          <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
-                            <span className="text-amber-500 font-bold">★ 4.7</span>
-                            <span>·</span>
-                            <span>{group.distanceMiles.toFixed(1)} miles away</span>
+                          <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-0.5 whitespace-nowrap">
+                            <span className="text-amber-500 font-bold whitespace-nowrap">★ 4.7</span>
+                            <span className="text-slate-300">·</span>
+                            <span className="whitespace-nowrap">{group.distanceMiles.toFixed(1)} mi away</span>
                           </div>
                         </div>
                       </div>
 
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10.5px] font-bold text-[#073B2E] flex-shrink-0">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10.5px] font-bold text-[#073B2E] flex-shrink-0 whitespace-nowrap">
                         Pickup Only
                       </span>
                     </div>
@@ -149,12 +149,12 @@ export function CartDrawer() {
                           >
                             {/* Product Info */}
                             <div className="flex items-center gap-3 min-w-0 flex-1">
-                              <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                              <div className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200/60 flex items-center justify-center flex-shrink-0 overflow-hidden">
                                 {item.imageUrl ? (
                                   <img
                                     src={item.imageUrl}
                                     alt={item.name}
-                                    className="w-full h-full object-contain p-1"
+                                    className="w-full h-full object-cover"
                                     onError={(e) => {
                                       (e.currentTarget as HTMLElement).style.display = "none";
                                     }}
@@ -166,7 +166,7 @@ export function CartDrawer() {
                                 )}
                               </div>
                               <div className="min-w-0 flex-1">
-                                <h4 className="text-xs font-bold text-slate-900 truncate leading-snug">
+                                <h4 className="text-xs font-bold text-slate-900 line-clamp-2 leading-snug" title={item.name}>
                                   {item.name}
                                 </h4>
                                 {item.packSize && (
