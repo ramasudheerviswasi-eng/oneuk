@@ -145,11 +145,11 @@ export function CartDrawer() {
                         {group.items.map((item) => (
                           <div
                             key={item.inventoryId}
-                            className="py-2.5 px-2 flex items-center justify-between gap-3"
+                            className="py-2.5 px-2 flex items-start justify-between gap-2.5 sm:gap-3"
                           >
                             {/* Product Info */}
-                            <div className="flex items-center gap-3 min-w-0 flex-1">
-                              <div className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200/60 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                            <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
+                              <div className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200/60 flex items-center justify-center flex-shrink-0 overflow-hidden mt-0.5">
                                 {item.imageUrl ? (
                                   <img
                                     src={item.imageUrl}
@@ -165,23 +165,24 @@ export function CartDrawer() {
                                   </span>
                                 )}
                               </div>
-                              <div className="min-w-0 flex-1">
-                                <h4 className="text-xs font-bold text-slate-900 line-clamp-2 leading-snug" title={item.name}>
+                              <div className="min-w-0 flex-1 pr-1">
+                                <h4 className="text-xs font-bold text-slate-900 line-clamp-2 leading-snug break-words" title={item.name}>
                                   {item.name}
                                 </h4>
-                                {item.packSize && (
-                                  <p className="text-[10px] text-slate-400 font-medium truncate">
-                                    {item.packSize}
-                                  </p>
-                                )}
-                                <span className="text-xs font-bold text-slate-700">
-                                  £{Number(item.price).toFixed(2)}
-                                </span>
+                                <div className="flex items-center gap-1.5 text-[10.5px] text-slate-500 font-medium mt-0.5">
+                                  {item.packSize && <span>{item.packSize}</span>}
+                                  {item.packSize && item.quantity > 1 && <span>·</span>}
+                                  {item.quantity > 1 && <span>£{Number(item.price).toFixed(2)} ea</span>}
+                                </div>
                               </div>
                             </div>
 
-                            {/* Mint Pill Stepper Controls */}
-                            <div className="flex items-center gap-1.5 flex-shrink-0">
+                            {/* Price & Mint Pill Stepper Controls */}
+                            <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
+                              <span className="text-xs font-black text-slate-900 tracking-tight">
+                                £{(Number(item.price) * item.quantity).toFixed(2)}
+                              </span>
+
                               <div className="flex items-center gap-1 h-7 bg-emerald-50/80 border border-emerald-200/70 text-[#073B2E] rounded-full px-1.5 shadow-2xs">
                                 <button
                                   onClick={() =>
@@ -205,10 +206,6 @@ export function CartDrawer() {
                                   <Plus className="w-2.5 h-2.5 text-[#073B2E]" />
                                 </button>
                               </div>
-
-                              <span className="text-xs font-black text-slate-900 min-w-[42px] text-right">
-                                £{(Number(item.price) * item.quantity).toFixed(2)}
-                              </span>
                             </div>
                           </div>
                         ))}
