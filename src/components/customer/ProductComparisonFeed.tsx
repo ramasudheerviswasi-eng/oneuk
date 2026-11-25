@@ -514,10 +514,8 @@ export function ProductComparisonFeed() {
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
+          <div className="grid grid-cols-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1.5 sm:gap-3.5">
             {displayedProducts.map((group) => {
-              const hasMultipleStores = group.listings.length > 1;
-              const maxSavings = group.maxPrice - group.minPrice;
               const lowestPrice = Number(group.listings[0]?.price || 0);
               const cheapestListing = group.listings[0];
               const cheapestQty = cheapestListing ? getItemQuantity(cheapestListing.inventory_id) : 0;
@@ -527,11 +525,10 @@ export function ProductComparisonFeed() {
                 <div
                   key={group.masterProductId}
                   onClick={() => setSelectedProductForDetails(group)}
-                  className="group/card bg-white rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col overflow-hidden relative cursor-pointer"
+                  className="group/card bg-white rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col overflow-hidden relative cursor-pointer"
                 >
-                  {/* Top Packshot Image Container with floating action button (Full-Bleed Canvas) */}
+                  {/* Packshot Image */}
                   <div className="relative w-full aspect-square bg-[#F8FAFC] overflow-hidden group-hover/card:bg-slate-50 transition-colors">
-                    {/* Product Image Packshot - Full-Bleed Edge-to-Edge */}
                     {group.imageUrl ? (
                       <img
                         src={group.imageUrl}
@@ -541,30 +538,57 @@ export function ProductComparisonFeed() {
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-slate-50 text-[#073B2E]/40 group-hover/card:scale-105 transition-transform duration-200">
-                        {getCategoryIcon(group.categoryIcon || "package", "w-10 h-10")}
+                        {getCategoryIcon(group.categoryIcon || "package", "w-7 h-7 sm:w-10 sm:h-10")}
                       </div>
                     )}
+                  </div>
 
-                    {/* Floating Circular Add Button in Bottom-Right */}
+                  {/* Details Section - Compact on mobile */}
+                  <div className="p-1.5 sm:p-3 flex flex-col flex-1 justify-between gap-0.5 sm:gap-1.5">
+                    {/* Product Name */}
+                    <h3
+                      className="text-[10px] sm:text-[13px] font-bold text-slate-900 leading-tight sm:leading-snug line-clamp-2 min-h-[26px] sm:min-h-[36px] group-hover/card:text-[#073B2E] transition-colors"
+                      title={group.name}
+                    >
+                      {group.name}
+                    </h3>
+
+                    {/* Price */}
+                    <span className="text-xs sm:text-base font-black text-[#073B2E] leading-none block">
+                      £{lowestPrice.toFixed(2)}
+                    </span>
+
+                    {/* Unit price - hidden on mobile, visible on sm+ */}
+                    {unitPriceText ? (
+                      <p className="hidden sm:block text-[11px] text-slate-400 font-medium truncate leading-tight">
+                        {unitPriceText}
+                      </p>
+                    ) : cheapestListing ? (
+                      <p className="hidden sm:block text-[11px] text-slate-400 font-medium truncate leading-tight">
+                        {cheapestListing.store_name}
+                      </p>
+                    ) : null}
+
+                    {/* Bottom "+ Add" Pill Button */}
                     {cheapestListing && (
                       <div
-                        className="absolute bottom-2 right-2 z-20"
+                        className="mt-1 sm:mt-1.5"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {cheapestQty > 0 ? (
-                          <div className="flex items-center gap-1 h-7 sm:h-8 bg-[#073B2E] text-white rounded-full px-1.5 shadow-md border border-[#073B2E] active:scale-95 transition-all">
+                          <div className="flex items-center justify-between h-6 sm:h-8 bg-[#073B2E] text-white rounded-lg sm:rounded-xl px-1 sm:px-1.5 active:scale-95 transition-all">
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 updateQuantity(cheapestListing.inventory_id, cheapestQty - 1);
                               }}
-                              className="w-5 h-5 rounded-full hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer active:scale-90"
+                              className="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center cursor-pointer active:scale-90"
                               aria-label="Decrease quantity"
                             >
                               <Minus className="w-3 h-3 text-white" />
                             </button>
-                            <span className="text-xs font-black min-w-[14px] text-center text-white">
+                            <span className="text-[10px] sm:text-xs font-black min-w-[12px] text-center text-white">
                               {cheapestQty}
                             </span>
                             <button
@@ -573,7 +597,7 @@ export function ProductComparisonFeed() {
                                 e.stopPropagation();
                                 updateQuantity(cheapestListing.inventory_id, cheapestQty + 1);
                               }}
-                              className="w-5 h-5 rounded-full hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer active:scale-90"
+                              className="w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center cursor-pointer active:scale-90"
                               aria-label="Increase quantity"
                             >
                               <Plus className="w-3 h-3 text-white" />
@@ -600,65 +624,15 @@ export function ProductComparisonFeed() {
                                 distanceMiles: cheapestListing.distance_miles,
                               });
                             }}
-                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-md flex items-center justify-center active:scale-90 transition-all cursor-pointer"
+                            className="w-full h-6 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center gap-0.5 active:scale-95 transition-all cursor-pointer"
                             aria-label="Add to basket"
                           >
-                            <Plus className="w-4 h-4 text-white stroke-[2.5]" />
+                            <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white stroke-[2.5]" />
+                            <span className="text-[10px] sm:text-xs font-bold">Add</span>
                           </button>
                         )}
                       </div>
                     )}
-                  </div>
-
-                  {/* Details Section */}
-                  <div className="p-2.5 sm:p-3 flex flex-col flex-1 justify-between gap-1.5">
-                    {/* Product Name (clamped to 2 lines with consistent min-height) */}
-                    <div>
-                      <h3
-                        className="text-xs sm:text-[13px] font-bold text-slate-900 leading-snug line-clamp-2 min-h-[32px] sm:min-h-[36px] group-hover/card:text-[#073B2E] transition-colors"
-                        title={group.name}
-                      >
-                        {group.name}
-                      </h3>
-                    </div>
-
-                    {/* Price & Unit Price Section - Clean Bold Price Only */}
-                    <div className="space-y-0.5">
-                      <span className="text-sm sm:text-base font-black text-[#073B2E] leading-none block">
-                        £{lowestPrice.toFixed(2)}
-                      </span>
-
-                      {unitPriceText ? (
-                        <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate leading-tight">
-                          {unitPriceText}
-                        </p>
-                      ) : cheapestListing ? (
-                        <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate leading-tight">
-                          {cheapestListing.store_name}
-                        </p>
-                      ) : null}
-                    </div>
-
-                    {/* Multi-Store Comparison Footer Indicator */}
-                    <div className="pt-1.5 border-t border-slate-100/90 mt-auto">
-                      {hasMultipleStores ? (
-                        <div className="flex items-center justify-between text-[10.5px] font-bold text-[#073B2E]">
-                          <span className="flex items-center gap-1 truncate">
-                            <Store className="w-3 h-3 text-[#073B2E] flex-shrink-0" />
-                            <span className="truncate">Compare {group.listings.length} stores</span>
-                          </span>
-                          <span className="text-[10px] text-[#073B2E] font-extrabold flex-shrink-0 pl-1">
-                            View &rarr;
-                          </span>
-                        </div>
-                      ) : cheapestListing ? (
-                        <div className="flex items-center gap-1 text-[10px] text-slate-400 truncate font-medium">
-                          <Store className="w-2.5 h-2.5 flex-shrink-0 text-slate-400" />
-                          <span className="truncate">{cheapestListing.store_name}</span>
-                          <span className="flex-shrink-0">· {cheapestListing.distance_miles.toFixed(1)} mi</span>
-                        </div>
-                      ) : null}
-                    </div>
                   </div>
                 </div>
               );
