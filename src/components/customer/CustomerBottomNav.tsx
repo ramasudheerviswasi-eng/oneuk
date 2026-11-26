@@ -2,26 +2,28 @@
 
 import React, { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useCart } from "@/context/CartContext";
-import { Home, ClipboardList, ShoppingBag, User, ChevronUp } from "lucide-react";
+import { Home, ClipboardList, Compass, User, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface CustomerBottomNavProps {
   onOpenOrders: () => void;
+  onOpenDiscover: () => void;
   onOpenProfile: () => void;
   onTogglePortals: () => void;
   isPortalsOpen?: boolean;
+  isDiscoverOpen?: boolean;
 }
 
 export function CustomerBottomNav({
   onOpenOrders,
+  onOpenDiscover,
   onOpenProfile,
   onTogglePortals,
   isPortalsOpen = false,
+  isDiscoverOpen = false,
 }: CustomerBottomNavProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { totalItemCount, grandTotal, setIsCartOpen } = useCart();
   const [hasRecentOrders, setHasRecentOrders] = useState(false);
 
   // Check if there are any recent orders stored locally for dot badge
@@ -50,9 +52,9 @@ export function CustomerBottomNav({
     }
   };
 
-  const handleBasketClick = (e: React.MouseEvent) => {
+  const handleDiscoverClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    setIsCartOpen(true);
+    onOpenDiscover();
   };
 
   const handleOrdersClick = (e: React.MouseEvent) => {
@@ -111,41 +113,32 @@ export function CustomerBottomNav({
           <span className="text-[11px] leading-none tracking-tight">Orders</span>
         </button>
 
-        {/* TAB 3: BASKET */}
+        {/* TAB 3: DISCOVER */}
         <button
           type="button"
-          onClick={handleBasketClick}
+          onClick={handleDiscoverClick}
           className={cn(
             "flex flex-col items-center justify-center gap-1 h-full py-1.5 rounded-2xl transition-all active:scale-95 cursor-pointer relative",
-            totalItemCount > 0
-              ? "text-[#073B2E] font-black"
+            isDiscoverOpen
+              ? "text-[#073B2E] font-bold"
               : "text-slate-500 hover:text-slate-900 font-medium"
           )}
-          aria-label={`Basket with ${totalItemCount} items`}
+          aria-label="Discover"
         >
           <div className="relative flex items-center justify-center -translate-y-[0.5px]">
-            <ShoppingBag
+            <Compass
               className={cn(
                 "w-5 h-5 transition-transform",
-                totalItemCount > 0
-                  ? "text-[#073B2E] scale-105 stroke-[2.5]"
-                  : "text-slate-400 stroke-2"
+                isDiscoverOpen ? "text-[#073B2E] scale-105 stroke-[2.5]" : "text-slate-400 stroke-2"
               )}
             />
-            {totalItemCount > 0 && (
-              <span className="absolute -top-1.5 -right-2.5 inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 rounded-full bg-[#073B2E] text-white text-[9px] font-black shadow-xs ring-2 ring-white">
-                {totalItemCount}
-              </span>
-            )}
           </div>
-          <span className="text-[11px] leading-none tracking-tight">
-            {totalItemCount > 0 ? `£${grandTotal.toFixed(2)}` : "Basket"}
-          </span>
+          <span className="text-[11px] leading-none tracking-tight">Discover</span>
         </button>
 
-        {/* TAB 4: PROFILE & PORTALS (Optically Aligned Single Axis) */}
+        {/* TAB 4: ACCOUNT & PORTALS (Optically Aligned Single Axis) */}
         <div className="relative flex items-center justify-center h-full">
-          {/* Main button: User icon & Profile text centered strictly on the exact same axis */}
+          {/* Main button: User icon & Account text centered strictly on the exact same axis */}
           <button
             type="button"
             onClick={handleProfileClick}
@@ -155,7 +148,7 @@ export function CustomerBottomNav({
             <div className="relative flex items-center justify-center -translate-y-[0.5px]">
               <User className="w-5 h-5 text-slate-400 stroke-2" />
             </div>
-            <span className="text-[11px] leading-none tracking-tight">Profile</span>
+            <span className="text-[11px] leading-none tracking-tight">Account</span>
           </button>
 
           {/* Dedicated Arrow Button: Placed to the right side as an extra accessory */}

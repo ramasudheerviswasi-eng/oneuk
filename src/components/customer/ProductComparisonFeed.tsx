@@ -301,16 +301,16 @@ export function ProductComparisonFeed() {
 
   return (
     <div className="flex-1 flex flex-col w-full">
-      {/* Top Forest Green (#073B2E) Area: Search Bar & Hero Promo */}
-      <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4 pb-4 sm:pb-5 space-y-3 sm:space-y-4">
+      {/* Top Forest Green (#073B2E) Area: Search Bar */}
+      <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 pt-3 sm:pt-4 pb-3 sm:pb-4">
         {/* Search Bar with Embedded Dark Green Button & Gold Icon matching reference */}
-        <div className="relative flex items-center h-12 sm:h-13 w-full bg-white rounded-full pl-4 pr-1.5 shadow-md transition-all focus-within:ring-2 focus-within:ring-[#C5A059]">
+        <div className="relative flex items-center h-11 sm:h-12 w-full bg-white rounded-full pl-4 pr-1.5 shadow-md transition-all focus-within:ring-2 focus-within:ring-[#C5A059]">
           <Search className="w-4 h-4 text-slate-400 flex-shrink-0 mr-2.5" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search for a product..."
+            placeholder="Search for groceries, brands or shops..."
             className="flex-1 bg-transparent text-xs sm:text-sm text-[#073B2E] placeholder:text-slate-400 font-medium focus:outline-none min-w-0"
           />
           {searchTerm && (
@@ -324,80 +324,17 @@ export function ProductComparisonFeed() {
             </button>
           )}
           {/* Embedded dark green button with gold search icon matching reference */}
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#073B2E] text-[#C5A059] flex items-center justify-center flex-shrink-0 shadow-xs cursor-default">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#073B2E] text-[#C5A059] flex items-center justify-center flex-shrink-0 shadow-xs cursor-default">
             <Search className="w-4 h-4 text-[#C5A059] stroke-[2.5]" />
           </div>
         </div>
-
-        {/* Hero Promotional Banner matching reference */}
-        {!searchTerm && (
-          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#C5A059]/70 bg-gradient-to-r from-[#05281E] via-[#073B2E] to-[#0A4D3B] p-4 sm:p-5 text-white shadow-lg flex items-center justify-between gap-3">
-            <div className="space-y-1 sm:space-y-1.5 max-w-[210px] sm:max-w-xs z-10 flex-shrink-0">
-              <h2 className="text-xl sm:text-2xl font-black text-white leading-tight tracking-tight">
-                Shop Local<br />Save More
-              </h2>
-              <p className="text-xs sm:text-sm text-white/80 leading-snug font-medium">
-                Compare prices at nearby independent shops.
-              </p>
-            </div>
-
-            {/* Rustic Harvest Basket Illustration */}
-            <div className="w-28 h-20 sm:w-36 sm:h-24 md:w-44 md:h-28 relative flex-shrink-0 flex items-center justify-end">
-              <img
-                src="/brand/grocery-basket-hero.jpg"
-                alt="Shop Local Save More"
-                className="max-h-full max-w-full object-contain drop-shadow-md rounded-lg"
-                loading="eager"
-              />
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* Pure White Body Container with Curved Top Corners directly below Hero Card */}
-      <div className="w-full flex-1 bg-white rounded-t-[32px] sm:rounded-t-[36px] shadow-2xl pt-4 sm:pt-5 px-3 sm:px-4 pb-24 md:pb-12">
-        <div className="max-w-5xl mx-auto space-y-4">
+      {/* Pure White Body Container with Curved Top Corners directly below Search Bar */}
+      <div className="w-full flex-1 bg-white rounded-t-[28px] sm:rounded-t-[36px] shadow-2xl pt-3.5 sm:pt-5 px-3 sm:px-4 pb-24 md:pb-12">
+        <div className="max-w-5xl mx-auto space-y-3.5">
 
-        {/* Quick Action Feature Highlights Matching Mockup */}
-        <div className="grid grid-cols-4 gap-2 pt-1 pb-1">
-          <div className="bg-emerald-50/70 border border-emerald-100/80 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center text-center gap-1 shadow-2xs">
-            <div className="w-8 h-8 rounded-full bg-white border border-emerald-200/60 flex items-center justify-center text-[#073B2E] shadow-2xs">
-              <Store className="w-4 h-4" />
-            </div>
-            <span className="text-[10px] sm:text-xs font-bold text-slate-800 leading-tight">
-              Local Shops
-            </span>
-          </div>
-
-          <div className="bg-emerald-50/70 border border-emerald-100/80 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center text-center gap-1 shadow-2xs">
-            <div className="w-8 h-8 rounded-full bg-white border border-emerald-200/60 flex items-center justify-center text-[#073B2E] shadow-2xs">
-              <ShoppingBag className="w-4 h-4" />
-            </div>
-            <span className="text-[10px] sm:text-xs font-bold text-slate-800 leading-tight">
-              Same-Day Pickup
-            </span>
-          </div>
-
-          <div className="bg-emerald-50/70 border border-emerald-100/80 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center text-center gap-1 shadow-2xs">
-            <div className="w-8 h-8 rounded-full bg-white border border-emerald-200/60 flex items-center justify-center text-[#073B2E] shadow-2xs">
-              <Tag className="w-4 h-4" />
-            </div>
-            <span className="text-[10px] sm:text-xs font-bold text-slate-800 leading-tight">
-              Great Deals
-            </span>
-          </div>
-
-          <div className="bg-emerald-50/70 border border-emerald-100/80 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center text-center gap-1 shadow-2xs">
-            <div className="w-8 h-8 rounded-full bg-white border border-emerald-200/60 flex items-center justify-center text-[#073B2E] shadow-2xs">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
-            <span className="text-[10px] sm:text-xs font-bold text-slate-800 leading-tight">
-              No Delivery Fee
-            </span>
-          </div>
-        </div>
-
-      {/* Screen 2 Visual Category Action Tiles */}
+      {/* Single-Row Scrollable Category Tiles */}
       <div className="space-y-2">
         <div className="flex items-center justify-between px-1">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -414,7 +351,7 @@ export function ProductComparisonFeed() {
           )}
         </div>
 
-        <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {categoryTiles.map((tile) => {
             const Icon = tile.icon;
             const isActive =
@@ -426,7 +363,7 @@ export function ProductComparisonFeed() {
                 key={tile.label}
                 type="button"
                 onClick={() => setSelectedCategory(tile.categoryMatch)}
-                className={`flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl transition-all active:scale-95 cursor-pointer border ${
+                className={`flex-shrink-0 w-[68px] sm:w-auto sm:flex-1 flex flex-col items-center justify-center py-2 px-1.5 rounded-2xl transition-all active:scale-95 cursor-pointer border ${
                   isActive
                     ? "bg-[#073B2E] text-white border-[#073B2E] shadow-xs"
                     : "bg-white text-slate-700 border-slate-200/80 hover:bg-[#F3F5F3] hover:border-slate-300 shadow-2xs"
