@@ -514,7 +514,7 @@ export function ProductComparisonFeed() {
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="grid grid-cols-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1.5 sm:gap-3.5">
+          <div className="grid grid-cols-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-[5px] sm:gap-3.5">
             {displayedProducts.map((group) => {
               const lowestPrice = Number(group.listings[0]?.price || 0);
               const cheapestListing = group.listings[0];
