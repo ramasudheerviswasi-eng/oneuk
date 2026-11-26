@@ -519,7 +519,6 @@ export function ProductComparisonFeed() {
               const lowestPrice = Number(group.listings[0]?.price || 0);
               const cheapestListing = group.listings[0];
               const cheapestQty = cheapestListing ? getItemQuantity(cheapestListing.inventory_id) : 0;
-              const unitPriceText = formatUnitPrice(lowestPrice, group.packSize);
 
               return (
                 <div
@@ -544,30 +543,26 @@ export function ProductComparisonFeed() {
                   </div>
 
                   {/* Details Section - Compact on mobile */}
-                  <div className="p-1.5 sm:p-3 flex flex-col flex-1 justify-between gap-0.5 sm:gap-1.5">
-                    {/* Product Name */}
+                  <div className="px-1.5 pt-1.5 pb-1 sm:p-3 flex flex-col flex-1 gap-0 sm:gap-1">
+                    {/* Product Name - 2 lines natural wrap, no ellipsis */}
                     <h3
-                      className="text-[10px] sm:text-[13px] font-bold text-slate-900 leading-tight sm:leading-snug line-clamp-2 min-h-[26px] sm:min-h-[36px] group-hover/card:text-[#073B2E] transition-colors"
-                      title={group.name}
+                      className="text-[10px] sm:text-[13px] font-semibold text-slate-800 leading-snug sm:leading-snug min-h-[28px] sm:min-h-[36px] group-hover/card:text-[#073B2E] transition-colors"
+                      style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', textOverflow: 'clip' }}
                     >
                       {group.name}
                     </h3>
 
+                    {/* Pack Size / Quantity - separate muted row */}
+                    {group.packSize && (
+                      <p className="text-[9px] sm:text-[11px] text-slate-400 font-medium leading-tight truncate">
+                        {group.packSize}
+                      </p>
+                    )}
+
                     {/* Price */}
-                    <span className="text-xs sm:text-base font-black text-[#073B2E] leading-none block">
+                    <span className="text-[11px] sm:text-base font-black text-[#073B2E] leading-none block mt-0.5 sm:mt-1">
                       £{lowestPrice.toFixed(2)}
                     </span>
-
-                    {/* Unit price - hidden on mobile, visible on sm+ */}
-                    {unitPriceText ? (
-                      <p className="hidden sm:block text-[11px] text-slate-400 font-medium truncate leading-tight">
-                        {unitPriceText}
-                      </p>
-                    ) : cheapestListing ? (
-                      <p className="hidden sm:block text-[11px] text-slate-400 font-medium truncate leading-tight">
-                        {cheapestListing.store_name}
-                      </p>
-                    ) : null}
 
                     {/* Bottom "+ Add" Pill Button */}
                     {cheapestListing && (
