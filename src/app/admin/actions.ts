@@ -40,7 +40,7 @@ export async function loginAdmin(formData: FormData): Promise<AdminActionResult>
     password,
   });
 
-  // If user does not exist yet in auth.users, auto-provision initial admin account
+  // If user does not exist yet in auth.users, auto-provision initial admin account once
   if (authError && (authError.message.includes("Invalid login credentials") || authError.status === 400)) {
     const { data: provResult, error: provError } = await supabase.rpc(
       "provision_admin_account",
@@ -51,8 +51,8 @@ export async function loginAdmin(formData: FormData): Promise<AdminActionResult>
       }
     );
 
-    const res = provResult as any;
-    if (!provError && res?.success) {
+    const res = provResult as { success?: boolean; is_new?: boolean } | null;
+    if (!provError && res?.success && res?.is_new) {
       const retry = await supabase.auth.signInWithPassword({
         email,
         password,
